@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Report abandoned shopping trolleys in Western Australia — it only takes 3 taps.">
     <title>WA Trolley Report - Find & Report Abandoned Trolleys</title>
-    <link rel="icon" href="favicon.svg?v=20261124g" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261124g">
+    <link rel="icon" href="favicon.svg?v=20261219c" type="image/svg+xml">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <link rel="stylesheet" href="map_my_location.css?v=20261219c" />
+    <link rel="stylesheet" href="styles.css?v=20261219c">
 <style>
     /* --- index.html page-specific styles --- */
     body { padding: 5px 5px 15px 5px; }
@@ -37,6 +41,15 @@
     .location-group span { font-size: 0.9em; min-height: 20px; }
     #location-display { display: none; }
     #location-display.visible { display: block; }
+    #report-location-map {
+        width: 100%;
+        height: 280px;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        z-index: 0;
+        background-color: #d9d9d9;
+    }
+    .location-map-hint { font-size: 0.85em; color: var(--text-color); margin: 0; }
 
     /* Brand button grid */
     .button-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -156,6 +169,7 @@
         .button-grid button.active { padding: 8px; }
         .condition-section .button-grid button.active { padding: 8px; }
         #char-counter { margin-top: 0px; font-size: 12px; }
+        #report-location-map { height: 240px; }
         p.notice { font-size: 12px; }
         .modal-content { width: 95%; margin-top: 10%; padding: 20px; }
         .modal-header { margin: -20px -20px 15px -20px; }
@@ -166,6 +180,11 @@
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    <script src="map_my_location.js?v=20261219c"></script>
+    <script src="report_location_map.js?v=20261219c"></script>
     <div class="container">
         <header>
             <h1>WA Trolley Report <icon>🛒</icon><span>Find & Report Abandoned Trolleys in WA</span></h1>
@@ -175,9 +194,11 @@
 
                 <section class="form-group">
                     <p id="location-section-label" class="field-label">Trolley Location*</p>
-                   <p class="notice">You must be at the same location as the trolley when reporting</p>
+                   <p class="notice">Stand near the trolley, then drag the pin onto its exact spot</p>
                     <div class="location-group">
                         <button type="button" id="get-location-btn" class="secondary full-width" aria-labelledby="location-section-label">Get Trolley Location</button>
+                        <div id="report-location-map" role="application" aria-label="Map for marking the trolley location"></div>
+                        <p class="location-map-hint">Tap the map or drag the pin to refine the trolley location. Use the target button to go to your current location.</p>
                         <span id="location-display"></span>
                         <p id="location-feedback" class="notice2" role="status" aria-live="polite"></p>
                     </div>
@@ -519,6 +540,51 @@
             });
          }
 
+        function ensureLocationTimestamp() {
+            if (timestampInput.value) {
+                return;
+            }
+            const now = new Date();
+            timestampInput.value = formatTimestampForInput(now);
+        }
+
+        function renderLocationDisplay(lat, lon) {
+            const stamp = timestampInput.value ? new Date(timestampInput.value) : new Date();
+            const displayTime = formatTimestampForDisplay(stamp);
+            locationDisplay.innerHTML = `Date/Time: ${displayTime}<br />Lat: <span class="latlon">${lat}</span>, Lon: <span class="latlon">${lon}</span>`;
+            locationDisplay.classList.add('visible');
+        }
+
+        function applyTrolleyLocation(lat, lon, feedbackMessage) {
+            latInput.value = lat;
+            lonInput.value = lon;
+            ensureLocationTimestamp();
+            renderLocationDisplay(lat, lon);
+            getLocationBtn.parentElement.classList.remove('error-group');
+            const locationLabel = document.getElementById('location-section-label');
+            if (locationLabel) locationLabel.classList.remove('error-label');
+            if (locationFeedback) locationFeedback.textContent = feedbackMessage;
+        }
+
+        if (typeof initReportLocationMap === 'function') {
+            initReportLocationMap({
+                onChange: (location) => {
+                    if (!location.insideWa) {
+                        applyTrolleyLocation(location.latitude, location.longitude, 'Move the pin inside Western Australia.');
+                        return;
+                    }
+                    const refined = location.source === 'drag' || location.source === 'tap';
+                    applyTrolleyLocation(
+                        location.latitude,
+                        location.longitude,
+                        refined
+                            ? 'Pin moved. Drag it onto the trolley if you need a more precise spot.'
+                            : 'Location captured. Drag the pin onto the trolley if needed, then submit.'
+                    );
+                }
+            });
+        }
+
         getLocationBtn.addEventListener('click', () => {
             const now = new Date();
             const displayTime = formatTimestampForDisplay(now);
@@ -534,16 +600,18 @@
 
             if (!navigator.geolocation) {
                 locationDisplay.innerHTML = `Date/Time: ${displayTime}<br />Lat: ---, Lon: --- (Geolocation not supported)`;
-                if (locationFeedback) locationFeedback.textContent = 'Geolocation is not supported in this browser.';
+                if (locationFeedback) locationFeedback.textContent = 'Geolocation is not supported in this browser. Tap the map to place the pin.';
                 return;
             }
             navigator.geolocation.getCurrentPosition(
                 (position) => {
                     const lat = position.coords.latitude.toFixed(6);
                     const lon = position.coords.longitude.toFixed(6);
-                    latInput.value = lat; lonInput.value = lon;
-                    locationDisplay.innerHTML = `Date/Time: ${displayTime}<br />Lat: <span class="latlon">${lat}</span>, Lon: <span class="latlon">${lon}</span>`;
-                    if (locationFeedback) locationFeedback.textContent = 'Location captured. You can submit when the form is complete.';
+                    if (typeof setReportTrolleyLocation === 'function') {
+                        setReportTrolleyLocation(Number(lat), Number(lon), { source: 'gps', zoom: 17 });
+                    } else {
+                        applyTrolleyLocation(lat, lon, 'Location captured. You can submit when the form is complete.');
+                    }
                 },
                 (error) => {
                     let message = 'Lat: ---, Lon: --- (';
@@ -554,7 +622,7 @@
                         default: message += "Unknown error)"; break;
                     }
                     locationDisplay.innerHTML = `Date/Time: ${displayTime}<br />${message}`;
-                    if (locationFeedback) locationFeedback.textContent = message.replace(/^\s*Lat:[^)]+\)\s*/, '') || 'Could not get location.';
+                    if (locationFeedback) locationFeedback.textContent = (message.replace(/^\s*Lat:[^)]+\)\s*/, '') || 'Could not get location.') + ' Tap the map to place the pin.';
                 },
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
             );
@@ -662,7 +730,7 @@
                 locationGroup.classList.add('error-group');
                 const locationLabel = document.getElementById('location-section-label');
                 if (locationLabel) locationLabel.classList.add('error-label');
-                 if (locationFeedback) locationFeedback.textContent = 'Tap “Get Trolley Location” and allow GPS access before submitting.';
+                 if (locationFeedback) locationFeedback.textContent = 'Set the trolley location on the map, or tap “Get Trolley Location”.';
             }
 
             // Validate brand selection

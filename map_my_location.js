@@ -149,8 +149,15 @@
 
             this._userMarker.bindPopup('You are here');
 
-            var targetZoom = Math.max(map.getZoom(), zoomForAccuracy(accuracyRadius));
+            var preferredZoom = typeof this.options.locateZoom === 'number'
+                ? this.options.locateZoom
+                : zoomForAccuracy(accuracyRadius);
+            var targetZoom = Math.max(map.getZoom(), preferredZoom);
             map.setView(latlng, targetZoom, { animate: true });
+
+            if (typeof this.options.onLocated === 'function') {
+                this.options.onLocated(lat, lng, accuracyRadius);
+            }
         },
 
         _requestLocation: function () {
@@ -191,12 +198,12 @@
         }
     });
 
-    function attachMapMyLocationControl(map) {
+    function attachMapMyLocationControl(map, options) {
         if (!map || typeof L === 'undefined') {
             console.warn('attachMapMyLocationControl: Leaflet map not available');
             return null;
         }
-        var control = new MyLocationControl();
+        var control = new MyLocationControl(options || {});
         control.addTo(map);
         return control;
     }

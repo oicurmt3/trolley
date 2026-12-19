@@ -443,9 +443,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // =====================================================================
 
     /** Fetch log data, filter by brand, populate map and table */
-    async function loadAndProcessData() {
-        loadingDiv.style.display = 'block';
-        tableContainer.style.display = 'none';
+    async function loadAndProcessData(options) {
+        const preserveView = !!(options && options.preserveView);
+        const keepRowId = options && options.rowId ? String(options.rowId) : '';
+        const savedPage = currentPage;
+        const savedScroll = window.scrollY || window.pageYOffset || 0;
+
+        if (!preserveView) {
+            loadingDiv.style.display = 'block';
+            tableContainer.style.display = 'none';
+        }
         errorDiv.style.display = 'none';
         markerClusterGroup.clearLayers();
 
@@ -464,20 +471,34 @@ document.addEventListener('DOMContentLoaded', () => {
             updateStats(filteredLogs);
 
             // Populate map
-            populateMap(filteredLogs);
+            populateMap(filteredLogs, { keepView: preserveView });
 
             // Populate table
             tableLogs = filteredLogs;
             sortLogs();
-            currentPage = 1;
+            currentPage = preserveView ? savedPage : 1;
             updateTable();
 
             loadingDiv.style.display = 'none';
             tableContainer.style.display = 'block';
 
+            if (preserveView) {
+                const keptRow = keepRowId ? findPortalRow(keepRowId) : null;
+                if (keptRow) {
+                    document.querySelectorAll('#logs-table tr.portal-row-focus').forEach(function (row) {
+                        row.classList.remove('portal-row-focus');
+                    });
+                    keptRow.classList.add('portal-row-focus');
+                }
+                window.scrollTo(0, savedScroll);
+            }
+
         } catch (error) {
             console.error('Error loading data:', error);
             loadingDiv.style.display = 'none';
+            if (preserveView) {
+                tableContainer.style.display = 'block';
+            }
             errorDiv.textContent = 'Error loading data: ' + error.message + '. Please try refreshing.';
             errorDiv.style.display = 'block';
         }
@@ -499,7 +520,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /** Create Leaflet markers */
-    function populateMap(logsToMap) {
+    function populateMap(logsToMap, options) {
+        const keepView = !!(options && options.keepView);
+        const savedCenter = keepView ? map.getCenter() : null;
+        const savedZoom = keepView ? map.getZoom() : null;
         const markerIcons = {
             blue: new L.Icon({
                 iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
@@ -586,7 +610,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        if (markersFound === 0) {
+        if (keepView && savedCenter) {
+            map.setView(savedCenter, savedZoom, { animate: false });
+        } else if (markersFound === 0) {
             map.setView(initialCenter, initialZoom);
         } else {
             const bounds = markerClusterGroup.getBounds();
@@ -878,6 +904,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const collectBtn = event.target.closest('.collect-btn');
         if (collectBtn) {
             const reportId = collectBtn.dataset.reportId;
+            const row = collectBtn.closest('tr[data-row-id]');
+            const rowId = row ? row.dataset.rowId : '';
             collectBtn.disabled = true;
             collectBtn.textContent = 'Saving...';
             try {
@@ -889,7 +917,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const result = await resp.json();
                 if (result.status === 'success') {
                     showToast('Marked as collected');
-                    loadAndProcessData();
+                    loadAndProcessData({ preserveView: true, rowId: rowId });
                 } else {
                     alert('Error: ' + result.message);
                     collectBtn.disabled = false;
@@ -907,6 +935,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const undoBtn = event.target.closest('.undo-btn');
         if (undoBtn) {
             const reportId = undoBtn.dataset.reportId;
+            const row = undoBtn.closest('tr[data-row-id]');
+            const rowId = row ? row.dataset.rowId : '';
             undoBtn.disabled = true;
             undoBtn.textContent = 'Undoing...';
             try {
@@ -918,7 +948,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const result = await resp.json();
                 if (result.status === 'success') {
                     showToast('Collection undone');
-                    loadAndProcessData();
+                    loadAndProcessData({ preserveView: true, rowId: rowId });
                 } else {
                     alert('Error: ' + result.message);
                     undoBtn.disabled = false;

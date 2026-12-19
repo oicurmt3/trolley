@@ -14,6 +14,18 @@ function brand_token_is_valid(string $token): bool
     return (bool) preg_match('/^[a-f0-9]{' . BRAND_TOKEN_HEX_LENGTH . '}$/i', $token);
 }
 
+function brand_token_normalize_name(string $name): string
+{
+    $compact = preg_replace('/\s+/', '', trim($name));
+    return strtolower(is_string($compact) ? $compact : '');
+}
+
+function brand_account_is_internal(array $account): bool
+{
+    $token = (string) ($account['token'] ?? '');
+    return $token === BRAND_INTERNAL_TOKEN || brand_token_normalize_name((string) ($account['brand_name'] ?? '')) === 'admin';
+}
+
 /**
  * @return array{updated: int, skipped: int, skip_reasons: array<string, int>, errors: list<string>}
  */
@@ -68,7 +80,7 @@ function fetchBrandAccountsMainTable(PDO $db): array
  */
 function brand_rotation_ineligible_reason(array $account): ?string
 {
-    if ((string) ($account['token'] ?? '') === BRAND_INTERNAL_TOKEN) {
+    if (brand_account_is_internal($account)) {
         return 'admin_internal';
     }
     if ((int) ($account['is_active'] ?? 0) !== 1) {
@@ -84,27 +96,27 @@ function brand_rotation_ineligible_reason(array $account): ?string
  */
 function fetchRotatableBrandAccounts(PDO $db): array
 {
-    $stmt = $db->prepare(
-        'SELECT id, brand_name, token FROM brand_accounts
-         WHERE token != :internal AND is_active = 1 ORDER BY id'
+    $stmt = $db->query(
+        'SELECT id, brand_name, token FROM brand_accounts WHERE is_active = 1 ORDER BY id'
     );
-    $stmt->execute([':internal' => BRAND_INTERNAL_TOKEN]);
     $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    return is_array($rows) ? $rows : [];
+    if (!is_array($rows)) {
+        return [];
+    }
+    $out = [];
+    foreach ($rows as $row) {
+        if (!brand_account_is_internal($row)) {
+            $out[] = $row;
+        }
+    }
+    return $out;
 }
 
 /**
  * @return array{generate_missing: bool, accounts: list<array<string, mixed>>}|null
  */
-function loadBrandTokensLocalFile(string $path): ?array
+function parseBrandTokensLocalJson(string $raw): ?array
 {
-    if (!is_file($path) || !is_readable($path)) {
-        return null;
-    }
-    $raw = file_get_contents($path);
-    if ($raw === false) {
-        return null;
-    }
     $data = json_decode($raw, true);
     if (!is_array($data)) {
         return null;
@@ -121,8 +133,55 @@ function loadBrandTokensLocalFile(string $path): ?array
 }
 
 /**
+ * @return array{generate_missing: bool, accounts: list<array<string, mixed>>}|null
+ */
+function loadBrandTokensLocalFile(string $path): ?array
+{
+    if (!is_file($path) || !is_readable($path)) {
+        return null;
+    }
+    $raw = file_get_contents($path);
+    if ($raw === false) {
+        return null;
+    }
+    return parseBrandTokensLocalJson($raw);
+}
+
+/**
+ * Read an uploaded token JSON file. Returns null when no file was sent.
+ *
+ * @return array{generate_missing: bool, accounts: list<array<string, mixed>>}|null|false
+ *         false means a file was sent but rejected
+ */
+function loadBrandTokensUploadedFile(string $field = 'token_file')
+{
+    if (!isset($_FILES[$field]) || !is_array($_FILES[$field])) {
+        return null;
+    }
+    $file = $_FILES[$field];
+    $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($error === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+    if ($error !== UPLOAD_ERR_OK) {
+        return false;
+    }
+    $tmp = (string) ($file['tmp_name'] ?? '');
+    $size = (int) ($file['size'] ?? 0);
+    if ($tmp === '' || !is_uploaded_file($tmp) || $size < 2 || $size > 65536) {
+        return false;
+    }
+    $raw = file_get_contents($tmp);
+    if ($raw === false) {
+        return false;
+    }
+    $parsed = parseBrandTokensLocalJson($raw);
+    return $parsed === null ? false : $parsed;
+}
+
+/**
  * @param list<array<string, mixed>> $fileAccounts
- * @return array{by_id: array<int, string>, by_name: array<string, string>}
+ * @return array{by_id: array<int, array{token: string, brand_name: string}>, by_name: array<string, string>}
  */
 function parseBrandTokenFileEntries(array $fileAccounts): array
 {
@@ -137,11 +196,16 @@ function parseBrandTokenFileEntries(array $fileAccounts): array
             continue;
         }
         $token = strtolower($token);
+        $brandName = isset($entry['brand_name']) ? trim((string) $entry['brand_name']) : '';
         if (isset($entry['id']) && (int) $entry['id'] > 0) {
-            $byId[(int) $entry['id']] = $token;
+            $byId[(int) $entry['id']] = [
+                'token' => $token,
+                'brand_name' => $brandName,
+            ];
         }
-        if (!empty($entry['brand_name'])) {
-            $byName[trim((string) $entry['brand_name'])] = $token;
+        $norm = brand_token_normalize_name($brandName);
+        if ($norm !== '') {
+            $byName[$norm] = $token;
         }
     }
     return ['by_id' => $byId, 'by_name' => $byName];
@@ -169,15 +233,21 @@ function rotateBrandPortalTokens(PDO $db, ?array $byId, ?array $byName, bool $ge
         }
 
         $brandName = (string) ($acc['brand_name'] ?? '');
+        $normName = brand_token_normalize_name($brandName);
         $newToken = null;
 
-        if (isset($byId[$id])) {
-            $newToken = $byId[$id];
-        } elseif ($brandName !== '' && isset($byName[$brandName])) {
-            $newToken = $byName[$brandName];
-        } elseif (!$hasFile || $generateWhenUnassigned) {
+        if ($normName !== '' && isset($byName[$normName])) {
+            $newToken = $byName[$normName];
+        } elseif (isset($byId[$id])) {
+            $fileName = brand_token_normalize_name((string) ($byId[$id]['brand_name'] ?? ''));
+            if ($fileName === '' || $fileName === $normName) {
+                $newToken = $byId[$id]['token'];
+            }
+        }
+
+        if ($newToken === null && (!$hasFile || $generateWhenUnassigned)) {
             $newToken = bin2hex(random_bytes(32));
-        } else {
+        } elseif ($newToken === null) {
             brand_rotation_record_skip($result, 'no_token_in_file');
             continue;
         }

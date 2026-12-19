@@ -154,6 +154,8 @@ function initTables(PDO $db) {
         ");
     }
 
+    ensureInternalAdminAccount($db);
+
     // Collection records -- audit trail of brand collection claims
     // Migration: verify FK integrity by checking the stored CREATE SQL.
     // If the table exists but was created without proper FK references (or with
@@ -599,13 +601,59 @@ function toggleBrandAccount(PDO $db, int $accountId, bool $isActive) {
 }
 
 /**
+ * Internal admin row used to attribute admin collection actions.
+ * It is not a brand portal login.
+ */
+function brandAccountIsInternal(array $account): bool
+{
+    $token = (string) ($account['token'] ?? '');
+    $name = strtolower(trim((string) ($account['brand_name'] ?? '')));
+    return $token === 'ADMIN_INTERNAL' || $name === 'admin';
+}
+
+/**
+ * Keep one Admin row on the ADMIN_INTERNAL sentinel.
+ * A previous New Token / rotate could replace that sentinel with a portal token.
+ */
+function ensureInternalAdminAccount(PDO $db): void
+{
+    try {
+        $rows = $db->query("SELECT id, token FROM brand_accounts WHERE lower(brand_name) = 'admin' ORDER BY id")->fetchAll();
+        if (!$rows) {
+            $stmt = $db->prepare("INSERT INTO brand_accounts (brand_name, token, is_active) VALUES ('Admin', 'ADMIN_INTERNAL', 1)");
+            $stmt->execute();
+            return;
+        }
+        $keepId = (int) $rows[0]['id'];
+        if ((string) $rows[0]['token'] === 'ADMIN_INTERNAL') {
+            return;
+        }
+        $taken = $db->prepare("SELECT id FROM brand_accounts WHERE token = 'ADMIN_INTERNAL' AND id != :id");
+        $taken->execute([':id' => $keepId]);
+        if ($taken->fetch()) {
+            return;
+        }
+        $upd = $db->prepare("UPDATE brand_accounts SET token = 'ADMIN_INTERNAL', is_active = 1 WHERE id = :id");
+        $upd->execute([':id' => $keepId]);
+    } catch (PDOException $e) {
+        error_log('PHP Database Error: Could not restore internal admin account.');
+    }
+}
+
+/**
  * Delete a brand account.
  */
 function deleteBrandAccount(PDO $db, int $accountId) {
     try {
-        $stmt = $db->prepare("DELETE FROM brand_accounts WHERE id = :id");
+        $stmt = $db->prepare('SELECT id, brand_name, token FROM brand_accounts WHERE id = :id');
         $stmt->execute([':id' => $accountId]);
-        return $stmt->rowCount() > 0;
+        $account = $stmt->fetch();
+        if (!$account || brandAccountIsInternal($account)) {
+            return false;
+        }
+        $del = $db->prepare('DELETE FROM brand_accounts WHERE id = :id');
+        $del->execute([':id' => $accountId]);
+        return $del->rowCount() > 0;
     } catch (PDOException $e) {
         return false;
     }
@@ -616,10 +664,16 @@ function deleteBrandAccount(PDO $db, int $accountId) {
  */
 function regenerateBrandToken(PDO $db, int $accountId) {
     try {
+        $stmt = $db->prepare('SELECT id, brand_name, token FROM brand_accounts WHERE id = :id');
+        $stmt->execute([':id' => $accountId]);
+        $account = $stmt->fetch();
+        if (!$account || brandAccountIsInternal($account)) {
+            return false;
+        }
         $newToken = bin2hex(random_bytes(32));
-        $stmt = $db->prepare("UPDATE brand_accounts SET token = :token WHERE id = :id");
-        $stmt->execute([':token' => $newToken, ':id' => $accountId]);
-        return $newToken;
+        $upd = $db->prepare('UPDATE brand_accounts SET token = :token WHERE id = :id');
+        $upd->execute([':token' => $newToken, ':id' => $accountId]);
+        return $upd->rowCount() > 0 ? $newToken : false;
     } catch (PDOException $e) {
         return false;
     }

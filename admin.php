@@ -329,15 +329,28 @@ if ($isAuthenticated && isset($_GET['action'])) {
             exit;
         }
         require_once __DIR__ . '/includes/brand_token_rotation.php';
-        $result = regenerateAllBrandTokens($db);
+        try {
+            $result = regenerateAllBrandTokens($db);
+        } catch (Throwable $e) {
+            error_log('PHP Error: brand token regeneration failed.');
+            echo json_encode(['status' => 'error', 'message' => 'Failed to regenerate tokens.']);
+            exit;
+        }
         $summary = brand_rotation_skip_summary($result['skip_reasons']);
         if ($result['errors'] !== [] && $result['updated'] === 0) {
             echo json_encode(['status' => 'error', 'message' => 'Failed to regenerate tokens.', 'errors' => $result['errors']]);
+        } elseif ($result['updated'] < 1) {
+            $message = 'No brand portal tokens were regenerated.';
+            if ($summary !== '') {
+                $message .= ' Skipped ' . $result['skipped'] . ' (' . $summary . ').';
+            }
+            echo json_encode(['status' => 'error', 'message' => $message, 'skipped' => $result['skipped']]);
         } else {
             $message = 'Rotated ' . $result['updated'] . ', skipped ' . $result['skipped'];
             if ($summary !== '') {
                 $message .= ' (' . $summary . ')';
             }
+            $message .= '. Copy the new portal links from the table and send them to each brand.';
             echo json_encode([
                 'status' => 'success',
                 'message' => $message,
@@ -361,22 +374,44 @@ if ($isAuthenticated && isset($_GET['action'])) {
             echo json_encode(['status' => 'error', 'message' => 'Database unavailable.']);
             exit;
         }
-        $localPath = __DIR__ . '/brand_tokens.local.json';
-        $fileData = loadBrandTokensLocalFile($localPath);
-        if ($fileData === null) {
+        $uploaded = loadBrandTokensUploadedFile('token_file');
+        if ($uploaded === false) {
             echo json_encode([
                 'status' => 'error',
-                'message' => 'brand_tokens.local.json not found or invalid. Copy brand_tokens.local.example.json and upload as brand_tokens.local.json.',
+                'message' => 'The uploaded token file was rejected. Use a JSON file under 64 KB with an accounts list.',
             ]);
             exit;
         }
-        $result = rotateBrandPortalTokensFromFile($db, $fileData);
-        if ($result['updated'] < 1 && $result['errors'] !== []) {
-            echo json_encode(['status' => 'error', 'message' => 'No tokens applied.', 'errors' => $result['errors']]);
+        $fileData = $uploaded;
+        if ($fileData === null) {
+            $localPath = __DIR__ . '/brand_tokens.local.json';
+            $fileData = loadBrandTokensLocalFile($localPath);
+        }
+        if ($fileData === null) {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'No token file to apply. Choose brand_tokens.local.json below, or place that file in the trolley folder on the server.',
+            ]);
+            exit;
+        }
+        try {
+            $result = rotateBrandPortalTokensFromFile($db, $fileData);
+        } catch (Throwable $e) {
+            error_log('PHP Error: applying brand token file failed.');
+            echo json_encode(['status' => 'error', 'message' => 'Failed to apply tokens.']);
+            exit;
+        }
+        if ($result['updated'] < 1) {
+            $summary = brand_rotation_skip_summary($result['skip_reasons']);
+            $message = 'No tokens applied.';
+            if ($summary !== '') {
+                $message .= ' Skipped ' . $result['skipped'] . ' (' . $summary . ').';
+            }
+            echo json_encode(['status' => 'error', 'message' => $message, 'errors' => $result['errors']]);
         } else {
             echo json_encode([
                 'status' => 'success',
-                'message' => 'Applied tokens for ' . $result['updated'] . ' account(s). Skipped ' . $result['skipped'] . '.',
+                'message' => 'Applied tokens for ' . $result['updated'] . ' account(s). Skipped ' . $result['skipped'] . '. Copy the portal links from the table.',
                 'count' => $result['updated'],
                 'skipped' => $result['skipped'],
             ]);
@@ -855,9 +890,13 @@ if ($isAuthenticated && isset($_GET['action'])) {
             </div>
         </div>
         <div style="margin-bottom:15px;">
-            <button type="button" id="regen-all-tokens-btn" class="destructive" style="padding:8px 14px; font-size:0.85em; border-radius:4px; border:none; cursor:pointer;">Regenerate all brand tokens</button>
+            <button type="button" id="regen-all-tokens-btn" class="destructive" style="padding:8px 14px; font-size:0.85em; border-radius:4px; border:none; cursor:pointer; background-color:var(--error-color); color:#fff;">Regenerate all brand tokens</button>
             <button type="button" id="apply-local-tokens-btn" class="secondary" style="padding:8px 14px; font-size:0.85em; border-radius:4px; border:none; cursor:pointer; margin-left:8px;">Apply brand_tokens.local.json</button>
-            <p style="font-size:0.8em;color:#aaa;margin-top:6px;">Rotates every portal link at once (except the internal admin account). Existing links stop working immediately. Optional: upload <code>brand_tokens.local.json</code> (from the example file) and use Apply.</p>
+            <div style="margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <label for="brand-tokens-file" style="font-size:0.8em; color:#aaa;">Token file</label>
+                <input type="file" id="brand-tokens-file" accept=".json,application/json" style="font-size:0.8em; max-width:100%;">
+            </div>
+            <p style="font-size:0.8em;color:#aaa;margin-top:6px;">Rotates every portal link at once (except the internal admin account). Existing links stop working immediately. Apply uses the chosen JSON file, or <code>brand_tokens.local.json</code> already on the server. Names are matched first, so <code>Big W</code> and <code>BigW</code> are the same account.</p>
         </div>
 
         <div class="log-table-container">
@@ -1564,26 +1603,36 @@ document.addEventListener('DOMContentLoaded', () => {
             const tbody = document.getElementById('brand-accounts-body');
             tbody.innerHTML = '';
 
+            if (!Array.isArray(accounts)) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#f44336;">Could not load brand accounts. Reload the admin page and try again.</td></tr>';
+                return;
+            }
+
             const baseUrl = window.location.origin + '/trolley/brand_portal.php?token=';
 
             accounts.forEach(acc => {
                 const tr = document.createElement('tr');
+                const isInternal = String(acc.token || '') === 'ADMIN_INTERNAL' || String(acc.brand_name || '').trim().toLowerCase() === 'admin';
                 const portalUrl = baseUrl + acc.token;
                 const isActive = parseInt(acc.is_active) === 1;
                 const lastLogin = acc.last_login ? new Date(acc.last_login + 'Z').toLocaleString('en-AU', { timeZone: 'Australia/Perth', dateStyle: 'short', timeStyle: 'short', hour12: true }) : 'Never';
+                const linkCell = isInternal
+                    ? '<span style="color:#aaa;font-size:0.8em;">Internal admin account</span>'
+                    : '<input type="text" value="' + esc(portalUrl) + '" readonly style="width:200px;padding:3px 6px;font-size:0.75em;border:1px solid var(--border-color);border-radius:3px;background:var(--input-bg);color:var(--input-text);">'
+                    + ' <button onclick="copyToClipboard(\'' + esc(portalUrl) + '\')" style="padding:3px 8px;font-size:0.7em;border:none;border-radius:3px;cursor:pointer;background:var(--copy-button-bg);color:white;">Copy</button>';
+                const actions = isInternal
+                    ? '<span style="color:#aaa;font-size:0.8em;">Protected</span>'
+                    : '<button onclick="toggleBrand(' + acc.id + ',' + (isActive ? '0' : '1') + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:' + (isActive ? 'var(--error-color)' : '#28a745') + ';color:white;margin-right:4px;">' + (isActive ? 'Suspend' : 'Activate') + '</button>'
+                    + '<button onclick="regenToken(' + acc.id + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:var(--button-bg);color:white;margin-right:4px;">New Token</button>'
+                    + '<button onclick="deleteBrand(' + acc.id + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:#666;color:white;">Delete</button>';
 
                 tr.innerHTML = '<td>' + esc(acc.brand_name) + '</td>'
                     + '<td><span style="padding:2px 6px;border-radius:3px;font-size:0.75em;font-weight:bold;'
                     + (isActive ? 'background:#103010;color:#4caf50;"' : 'background:#401010;color:#f44336;"')
                     + '>' + (isActive ? 'Active' : 'Suspended') + '</span></td>'
-                    + '<td><input type="text" value="' + esc(portalUrl) + '" readonly style="width:200px;padding:3px 6px;font-size:0.75em;border:1px solid var(--border-color);border-radius:3px;background:var(--input-bg);color:var(--input-text);">'
-                    + ' <button onclick="copyToClipboard(\'' + esc(portalUrl) + '\')" style="padding:3px 8px;font-size:0.7em;border:none;border-radius:3px;cursor:pointer;background:var(--copy-button-bg);color:white;">Copy</button></td>'
+                    + '<td>' + linkCell + '</td>'
                     + '<td style="font-size:0.8em;">' + lastLogin + '</td>'
-                    + '<td>'
-                    + '<button onclick="toggleBrand(' + acc.id + ',' + (isActive ? '0' : '1') + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:' + (isActive ? 'var(--error-color)' : '#28a745') + ';color:white;margin-right:4px;">' + (isActive ? 'Suspend' : 'Activate') + '</button>'
-                    + '<button onclick="regenToken(' + acc.id + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:var(--button-bg);color:white;margin-right:4px;">New Token</button>'
-                    + '<button onclick="deleteBrand(' + acc.id + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:#666;color:white;">Delete</button>'
-                    + '</td>';
+                    + '<td>' + actions + '</td>';
                 tbody.appendChild(tr);
             });
 
@@ -1591,7 +1640,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#aaa;">No brand accounts created yet.</td></tr>';
             }
             brandAccountsLoaded = true;
-        } catch (e) { console.error('Brand accounts load error:', e); }
+        } catch (e) {
+            console.error('Brand accounts load error:', e);
+            const tbody = document.getElementById('brand-accounts-body');
+            if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#f44336;">Could not load brand accounts. Reload the admin page and try again.</td></tr>';
+        }
     }
 
     // Copy portal link to clipboard with toast feedback
@@ -1659,15 +1712,36 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) { alert('Error: ' + e.message); }
     };
 
+    async function readAdminResult(resp) {
+        const text = await resp.text();
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            throw new Error(resp.ok ? 'The server did not return JSON. Reload the admin page and try again.' : ('Request failed (' + resp.status + '). Reload the admin page and try again.'));
+        }
+    }
+
     const applyLocalBtn = document.getElementById('apply-local-tokens-btn');
     if (applyLocalBtn) applyLocalBtn.addEventListener('click', async () => {
-        const msg = 'Apply tokens from brand_tokens.local.json on the server?\n\nAccounts without a valid token in the file will be auto-generated if generate_missing is true. Existing links stop working for updated accounts.';
+        const fileInput = document.getElementById('brand-tokens-file');
+        const chosen = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+        const msg = chosen
+            ? ('Apply tokens from ' + chosen.name + '?\n\nAccounts are matched by brand name. Accounts without a valid token will be auto-generated if generate_missing is true. Existing links stop working for updated accounts.')
+            : 'Apply tokens from brand_tokens.local.json on the server?\n\nAccounts without a valid token in the file will be auto-generated if generate_missing is true. Existing links stop working for updated accounts.';
         if (!confirm(msg)) return;
         try {
-            const resp = await adminPost('apply_brand_tokens_local', {});
-            const result = await resp.json();
+            let resp;
+            if (chosen) {
+                const body = new FormData();
+                body.append('token_file', chosen);
+                resp = await adminMutate('admin.php?action=apply_brand_tokens_local', { method: 'POST', body: body });
+            } else {
+                resp = await adminPost('apply_brand_tokens_local', {});
+            }
+            const result = await readAdminResult(resp);
             if (result.status === 'success') {
                 alert(result.message);
+                if (fileInput) fileInput.value = '';
                 brandAccountsLoaded = false;
                 loadBrandAccounts();
             } else {
@@ -1682,7 +1756,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!confirm(msg)) return;
         try {
             const resp = await adminPost('regen_all_tokens', {});
-            const result = await resp.json();
+            const result = await readAdminResult(resp);
             if (result.status === 'success') {
                 alert(result.message || ('Rotated ' + (result.count || 0) + ' token(s).'));
                 brandAccountsLoaded = false;

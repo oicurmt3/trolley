@@ -32,4 +32,11 @@ return [
      * Used by CLI token export (portal link map) — not shown to reporters.
      */
     'site_public_base' => 'https://sandgroper.net/trolley',
+
+    /**
+     * portal_mail_from (optional)
+     * From address for admin emails that send a brand its portal link.
+     * Default when omitted: trolley@sandgroper.net
+     */
+    'portal_mail_from' => 'trolley@sandgroper.net',
 ];

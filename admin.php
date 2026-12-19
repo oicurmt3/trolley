@@ -419,6 +419,87 @@ if ($isAuthenticated && isset($_GET['action'])) {
         exit;
     }
 
+    // --- Email a brand its portal link ---
+    if ($_GET['action'] === 'email_portal_link') {
+        admin_require_post();
+        admin_api_require_csrf();
+        header('Content-Type: application/json');
+        require_once __DIR__ . '/db.php';
+        require_once __DIR__ . '/includes/portal_mail.php';
+        $db = getDatabase();
+        if ($db === null) {
+            echo json_encode(['status' => 'error', 'message' => 'Database unavailable.']);
+            exit;
+        }
+
+        $input = admin_read_json_body();
+        $id = filter_var($input['id'] ?? 0, FILTER_VALIDATE_INT);
+        if (!$id || $id < 1) {
+            echo json_encode(['status' => 'error', 'message' => 'Invalid account.']);
+            exit;
+        }
+
+        $stmt = $db->prepare('SELECT id, brand_name, token, is_active FROM brand_accounts WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        $account = $stmt->fetch();
+        if (!$account) {
+            echo json_encode(['status' => 'error', 'message' => 'Brand account not found.']);
+            exit;
+        }
+        if (brandAccountIsInternal($account)) {
+            echo json_encode(['status' => 'error', 'message' => 'The internal admin account has no portal email.']);
+            exit;
+        }
+        if ((int) $account['is_active'] !== 1) {
+            echo json_encode(['status' => 'error', 'message' => 'Activate this account before emailing its portal link.']);
+            exit;
+        }
+        $token = (string) $account['token'];
+        if (strlen($token) !== 64 || !ctype_xdigit($token)) {
+            echo json_encode(['status' => 'error', 'message' => 'This account does not have a usable portal link.']);
+            exit;
+        }
+
+        ensure_brand_contacts_file($brandContactsFilePath, $brandContactsExamplePath);
+        $contacts = read_json_file($brandContactsFilePath);
+        if ($contacts === null) {
+            echo json_encode(['status' => 'error', 'message' => 'Brand contact emails could not be read.']);
+            exit;
+        }
+        $recipients = portal_mail_recipients_for_account((string) $account['brand_name'], $contacts);
+        if ($recipients === []) {
+            echo json_encode(['status' => 'error', 'message' => 'No valid email is saved for this brand. Add one on the Brand Contacts tab.']);
+            exit;
+        }
+
+        $throttle = portal_mail_throttle_check();
+        if (!$throttle['allowed']) {
+            $mins = (int) ceil(($throttle['retry_after'] ?? PORTAL_MAIL_WINDOW_SECONDS) / 60);
+            echo json_encode(['status' => 'error', 'message' => 'Too many portal emails. Try again in about ' . $mins . ' minute(s).']);
+            exit;
+        }
+
+        $brandName = (string) $account['brand_name'];
+        $portalUrl = portal_mail_portal_url($token);
+        $sent = portal_mail_send(
+            $recipients,
+            portal_mail_subject($brandName),
+            portal_mail_body($brandName, $portalUrl)
+        );
+        if (!$sent) {
+            error_log('PHP Error: portal link email failed for account id ' . (int) $account['id']);
+            echo json_encode(['status' => 'error', 'message' => 'The server could not send the email from ' . portal_mail_from_address() . '.']);
+            exit;
+        }
+
+        echo json_encode([
+            'status' => 'success',
+            'message' => 'Portal email sent to ' . implode(', ', $recipients) . '.',
+            'recipients' => $recipients,
+        ]);
+        exit;
+    }
+
     // --- Get brand accounts list ---
     if ($_GET['action'] === 'brand_accounts') {
         header('Content-Type: application/json');
@@ -1622,7 +1703,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     + ' <button onclick="copyToClipboard(\'' + esc(portalUrl) + '\')" style="padding:3px 8px;font-size:0.7em;border:none;border-radius:3px;cursor:pointer;background:var(--copy-button-bg);color:white;">Copy</button>';
                 const actions = isInternal
                     ? '<span style="color:#aaa;font-size:0.8em;">Protected</span>'
-                    : '<button onclick="toggleBrand(' + acc.id + ',' + (isActive ? '0' : '1') + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:' + (isActive ? 'var(--error-color)' : '#28a745') + ';color:white;margin-right:4px;">' + (isActive ? 'Suspend' : 'Activate') + '</button>'
+                    : '<button onclick="emailPortalLink(' + acc.id + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:#097969;color:white;margin-right:4px;">Email link</button>'
+                    + '<button onclick="toggleBrand(' + acc.id + ',' + (isActive ? '0' : '1') + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:' + (isActive ? 'var(--error-color)' : '#28a745') + ';color:white;margin-right:4px;">' + (isActive ? 'Suspend' : 'Activate') + '</button>'
                     + '<button onclick="regenToken(' + acc.id + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:var(--button-bg);color:white;margin-right:4px;">New Token</button>'
                     + '<button onclick="deleteBrand(' + acc.id + ')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:#666;color:white;">Delete</button>';
 
@@ -1698,6 +1780,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 brandAccountsLoaded = false;
                 loadBrandAccounts();
             } else { alert('Error: ' + result.message); }
+        } catch (e) { alert('Error: ' + e.message); }
+    };
+
+    window.emailPortalLink = async function(id) {
+        if (!confirm('Email this brand its portal link and usage instructions from trolley@sandgroper.net?')) return;
+        try {
+            const resp = await adminPost('email_portal_link', { id: id });
+            const result = await readAdminResult(resp);
+            if (result.status === 'success') {
+                alert(result.message);
+            } else {
+                alert('Error: ' + (result.message || 'Unknown error'));
+            }
         } catch (e) { alert('Error: ' + e.message); }
     };
 

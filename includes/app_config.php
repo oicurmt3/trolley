@@ -10,6 +10,7 @@ function app_config_defaults(): array
             'https://www.sandgroper.net',
         ],
         'site_public_base' => 'https://sandgroper.net/trolley',
+        'portal_mail_from' => 'trolley@sandgroper.net',
     ];
 }
 
@@ -40,6 +41,9 @@ function loadAppConfig(): array
             }
             if (!empty($local['site_public_base']) && is_string($local['site_public_base'])) {
                 $config['site_public_base'] = rtrim($local['site_public_base'], '/');
+            }
+            if (!empty($local['portal_mail_from']) && is_string($local['portal_mail_from'])) {
+                $config['portal_mail_from'] = trim($local['portal_mail_from']);
             }
         }
     }

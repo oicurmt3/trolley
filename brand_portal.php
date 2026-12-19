@@ -78,6 +78,9 @@ if ($account) {
 <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"
  integrity="sha256-WL6HHfYfbFEkZOFdsJQeY7lJG/E5airjvqbznghUzRw="
  crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="<?php echo trolley_asset_href('map_my_location.css'); ?>">
+<script src="<?php echo trolley_asset_href('map_my_location.js'); ?>"></script>
 <?php endif; ?>
 
     <link rel="stylesheet" href="<?php echo trolley_asset_href('styles.css'); ?>">
@@ -92,6 +95,18 @@ if ($account) {
         }
         h1 { color: var(--text-color); margin-bottom: 15px; font-size: 1.8em; text-align: center; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
         h1 span { display: block; font-size: 0.5em; font-weight: normal; }
+
+        .portal-warning {
+            margin: 0 0 16px 0;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid #c47b16;
+            background-color: #3a2a12;
+            color: #ffe8c2;
+            font-size: 0.92em;
+            line-height: 1.45;
+        }
+        .portal-warning strong { color: #ffd089; }
 
         /* Stats cards */
         .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
@@ -111,6 +126,11 @@ if ($account) {
         th.sortable:hover { background-color: #555; }
         td { background-color: var(--card-bg); vertical-align: middle; }
         tr.detail-row td { background-color: var(--detail-row-bg); white-space: normal; }
+        tr.portal-row-focus td {
+            background-color: #1f3d52;
+            box-shadow: inset 0 0 0 2px var(--highlight);
+        }
+        tr.portal-row-focus .collect-btn { box-shadow: 0 0 0 2px #fff; }
         .sortable::after { content: var(--sort-icon, " \2195"); font-size: 1em; opacity: 0.8; margin-left: 4px; }
         .map-btn { padding: 5px 8px; background-color: var(--button-bg); color: var(--button-text); border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1em; text-align: center; line-height: 1.2; min-width: 70px; }
         .map-btn:hover { background-color: var(--button-hover-bg); }
@@ -186,6 +206,7 @@ if ($account) {
                 display: inline-flex; align-items: center; justify-content: center;
             }
             .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .portal-warning { font-size: 0.88em; padding: 10px 12px; }
         }
 
         /* MarkerCluster overrides */
@@ -216,6 +237,10 @@ if ($account) {
     <h1><?php echo htmlspecialchars($account['brand_name']); ?> Portal &#x1F6D2;
         <span>Trolley Collection Management</span>
     </h1>
+
+    <div class="portal-warning" role="alert">
+        <strong>Warning:</strong> If a trolley is falsely marked as collected, this portal may be revoked and abandoned trolley reports will be sent directly to the Local Government Authority instead.
+    </div>
 
     <!-- Stats -->
     <div class="stat-grid" id="stat-cards"></div>
@@ -357,6 +382,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const markerClusterGroup = L.markerClusterGroup();
     map.addLayer(markerClusterGroup);
+    if (typeof attachMapMyLocationControl === 'function') {
+        attachMapMyLocationControl(map);
+    }
     setTimeout(() => { map.invalidateSize(); }, 200);
 
 
@@ -472,6 +500,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return markerIcons.blue;
         }
 
+        Object.keys(markerMap).forEach(function (key) { delete markerMap[key]; });
+
         let markersFound = 0;
         logsToMap.forEach(log => {
             const lat = parseFloat(log.latitude);
@@ -516,6 +546,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     popupContent += '<b>Comments:</b> ' + escapeHtml(log.comments);
                 }
                 marker.bindPopup(popupContent);
+                if (log._rowId) {
+                    marker.on('click', function () {
+                        showPortalRowForAction(log._rowId);
+                    });
+                }
                 markerClusterGroup.addLayer(marker);
                 // Store marker reference for table-to-map interaction
                 if (log._rowId) { markerMap[log._rowId] = marker; }
@@ -647,6 +682,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         updatePagination(totalPages);
         updateSortIndicators();
+    }
+
+    function findPortalRow(rowId) {
+        if (!rowId) return null;
+        const escaped = (typeof CSS !== 'undefined' && typeof CSS.escape === 'function')
+            ? CSS.escape(rowId)
+            : String(rowId).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        return document.querySelector('#logs-table tr[data-row-id="' + escaped + '"]');
+    }
+
+    /** Jump the table to the report for a tapped map marker so Mark Collected is available. */
+    function showPortalRowForAction(rowId) {
+        const index = tableLogs.findIndex(function (log) { return log && log._rowId === rowId; });
+        if (index < 0) return;
+
+        const targetPage = Math.floor(index / itemsPerPage) + 1;
+        if (targetPage !== currentPage) {
+            currentPage = targetPage;
+            renderTable();
+        }
+
+        const mainRow = findPortalRow(rowId);
+        if (!mainRow) return;
+
+        document.querySelectorAll('#logs-table tr.portal-row-focus').forEach(function (row) {
+            row.classList.remove('portal-row-focus');
+        });
+        mainRow.classList.add('portal-row-focus');
+        mainRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        const actionBtn = mainRow.querySelector('.collect-btn, .undo-btn');
+        if (actionBtn && typeof actionBtn.focus === 'function') {
+            actionBtn.focus({ preventScroll: true });
+        }
     }
 
     /** Toggle detail row showing conditions and comments */

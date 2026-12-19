@@ -131,6 +131,23 @@ if ($account) {
             box-shadow: inset 0 0 0 2px var(--highlight);
         }
         tr.portal-row-focus .collect-btn { box-shadow: 0 0 0 2px #fff; }
+        .leaflet-popup-content { margin: 12px 14px; }
+        .leaflet-popup-content .popup-row-btn {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            margin: 10px 0 0 0;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 4px;
+            background-color: #28a745;
+            color: #fff;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        .leaflet-popup-content .popup-row-btn:hover { background-color: #218838; }
         .sortable::after { content: var(--sort-icon, " \2195"); font-size: 1em; opacity: 0.8; margin-left: 4px; }
         .map-btn { padding: 5px 8px; background-color: var(--button-bg); color: var(--button-text); border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1em; text-align: center; line-height: 1.2; min-width: 70px; }
         .map-btn:hover { background-color: var(--button-hover-bg); }
@@ -382,6 +399,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const markerClusterGroup = L.markerClusterGroup();
     map.addLayer(markerClusterGroup);
+    map.on('popupopen', function (event) {
+        const popupEl = event.popup && event.popup.getElement();
+        const btn = popupEl ? popupEl.querySelector('.popup-row-btn') : null;
+        if (!btn) return;
+        btn.addEventListener('click', function (clickEvent) {
+            clickEvent.preventDefault();
+            clickEvent.stopPropagation();
+            const rowId = btn.getAttribute('data-row-id');
+            map.closePopup();
+            showPortalRowForAction(rowId);
+        });
+    });
     if (typeof attachMapMyLocationControl === 'function') {
         attachMapMyLocationControl(map);
     }
@@ -545,12 +574,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (log.comments) {
                     popupContent += '<b>Comments:</b> ' + escapeHtml(log.comments);
                 }
-                marker.bindPopup(popupContent);
                 if (log._rowId) {
-                    marker.on('click', function () {
-                        showPortalRowForAction(log._rowId);
-                    });
+                    const actionLabel = isCollected ? 'Show this report' : 'Go to Mark Collected';
+                    popupContent += '<button type="button" class="popup-row-btn" data-row-id="' + escapeHtml(log._rowId) + '">' + actionLabel + '</button>';
                 }
+                marker.bindPopup(popupContent);
                 markerClusterGroup.addLayer(marker);
                 // Store marker reference for table-to-map interaction
                 if (log._rowId) { markerMap[log._rowId] = marker; }

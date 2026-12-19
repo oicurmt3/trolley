@@ -523,8 +523,16 @@ if ($isAuthenticated && isset($_GET['action'])) {
         foreach ($input as $brand => $details) {
             $b = trim(strip_tags($brand));
             if (empty($b)) continue;
+            $email = sanitize_brand_contact_emails((string)($details['email'] ?? ''));
+            if ($email === null) {
+                echo json_encode([
+                    'status' => 'error',
+                    'message' => 'Invalid email for ' . $b . '. Separate multiple addresses with ;'
+                ]);
+                exit;
+            }
             $clean[$b] = [
-                'email' => filter_var($details['email'] ?? '', FILTER_SANITIZE_EMAIL),
+                'email' => $email,
                 'phone' => trim(strip_tags($details['phone'] ?? ''))
             ];
         }
@@ -871,7 +879,7 @@ if ($isAuthenticated && isset($_GET['action'])) {
     <!-- BRANDS TAB -->
     <div class="tab-content" id="tab-brands">
         <h2>Brand Contact Details</h2>
-        <p style="font-size:0.85em;color:#aaa;margin-bottom:10px;">Edit brand email and phone details below. Changes auto-save on edit.</p>
+        <p style="font-size:0.85em;color:#aaa;margin-bottom:10px;">Edit brand email and phone details below. Separate multiple email addresses with a semicolon (;). Changes auto-save on edit.</p>
         <div class="log-table-container">
             <table id="brand-contacts-table">
                 <thead><tr><th>Brand</th><th>Email</th><th>Phone</th><th>Action</th></tr></thead>
@@ -881,7 +889,7 @@ if ($isAuthenticated && isset($_GET['action'])) {
         <div style="margin-top:10px; padding:10px; background-color:#333; border-radius:5px; border:1px solid var(--border-color);">
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                 <input type="text" id="new-bc-brand" placeholder="Brand name" style="padding:5px 8px; font-size:0.85em; border-radius:4px; border:1px solid var(--border-color); background:var(--input-bg); color:var(--input-text); width:120px;">
-                <input type="email" id="new-bc-email" placeholder="Email" style="padding:5px 8px; font-size:0.85em; border-radius:4px; border:1px solid var(--border-color); background:var(--input-bg); color:var(--input-text); width:200px;">
+                <input type="text" id="new-bc-email" inputmode="email" autocomplete="off" placeholder="Email; email" style="padding:5px 8px; font-size:0.85em; border-radius:4px; border:1px solid var(--border-color); background:var(--input-bg); color:var(--input-text); width:280px;">
                 <input type="text" id="new-bc-phone" placeholder="Phone (optional)" style="padding:5px 8px; font-size:0.85em; border-radius:4px; border:1px solid var(--border-color); background:var(--input-bg); color:var(--input-text); width:150px;">
                 <button type="button" id="add-brand-contact-btn" style="padding:5px 12px; font-size:0.85em; border-radius:4px; border:none; cursor:pointer; background:#28a745; color:white;">Add</button>
             </div>
@@ -1429,7 +1437,7 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.entries(brandContactsData).forEach(([key, info]) => {
             const tr = document.createElement('tr');
             tr.innerHTML = '<td>' + esc(info.displayName || key) + '</td>'
-                + '<td><input type="email" value="' + esc(info.email || '') + '" data-brand="' + esc(key) + '" data-field="email" style="width:200px;padding:3px 6px;font-size:0.8em;border:1px solid var(--border-color);border-radius:3px;background:var(--input-bg);color:var(--input-text);"></td>'
+                + '<td><input type="text" inputmode="email" autocomplete="off" value="' + esc(info.email || '') + '" data-brand="' + esc(key) + '" data-field="email" placeholder="Email; email" style="width:280px;padding:3px 6px;font-size:0.8em;border:1px solid var(--border-color);border-radius:3px;background:var(--input-bg);color:var(--input-text);"></td>'
                 + '<td><input type="text" value="' + esc(info.phone || '') + '" data-brand="' + esc(key) + '" data-field="phone" style="width:140px;padding:3px 6px;font-size:0.8em;border:1px solid var(--border-color);border-radius:3px;background:var(--input-bg);color:var(--input-text);"></td>'
                 + '<td><button onclick="deleteBrandContact(\'' + esc(key) + '\')" style="padding:3px 8px;font-size:0.75em;border:none;border-radius:3px;cursor:pointer;background:var(--error-color);color:white;">Del</button></td>';
             tbody.appendChild(tr);
@@ -1452,7 +1460,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const resp = await adminPost('save_brand_contacts', brandContactsData);
             const result = await resp.json();
             if (result.status === 'success') { showToast('Saved'); }
-            else { console.error('Save brand contacts failed:', result.message); showToast('Save failed'); }
+            else { console.error('Save brand contacts failed:', result.message); showToast(result.message || 'Save failed'); }
         } catch (e) { console.error('Save brand contacts error:', e); showToast('Save error'); }
     }
 
@@ -1468,7 +1476,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const email = document.getElementById('new-bc-email').value.trim();
         const phone = document.getElementById('new-bc-phone').value.trim();
         if (!brand || !email) { alert('Brand name and email are required.'); return; }
-        brandContactsData[brand] = { displayName: brand, email: email, phone: phone };
+        const emailParts = email.split(/[;,]+/).map(s => s.trim()).filter(Boolean);
+        const emailOk = emailParts.length > 0 && emailParts.every(part => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(part));
+        if (!emailOk) { alert('Enter valid email addresses separated by ;'); return; }
+        brandContactsData[brand] = { displayName: brand, email: emailParts.join(';'), phone: phone };
         saveBrandContacts();
         renderBrandContacts();
         document.getElementById('new-bc-brand').value = '';

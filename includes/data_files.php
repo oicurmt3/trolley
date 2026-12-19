@@ -20,6 +20,36 @@ function normalize_mailto_recipients(string $emailField): string
     return implode(',', $clean);
 }
 
+/**
+ * Sanitise brand contact emails. Multiple addresses may be separated by ; or ,.
+ * Stored form uses ; between addresses. Returns null if any address is invalid.
+ */
+function sanitize_brand_contact_emails(string $emailField): ?string
+{
+    $emailField = trim($emailField);
+    if ($emailField === '') {
+        return '';
+    }
+
+    $parts = preg_split('/[;,]+/', $emailField) ?: [];
+    $clean = [];
+    foreach ($parts as $part) {
+        $part = trim($part);
+        if ($part === '') {
+            continue;
+        }
+        $email = filter_var($part, FILTER_SANITIZE_EMAIL);
+        if (!is_string($email) || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return null;
+        }
+        if (!in_array($email, $clean, true)) {
+            $clean[] = $email;
+        }
+    }
+
+    return implode(';', $clean);
+}
+
 function reporter_safe_brand_contacts($contacts): array
 {
     if (!is_array($contacts)) {

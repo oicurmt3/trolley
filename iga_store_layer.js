@@ -9,7 +9,7 @@
         IGA: {
             file: 'iga_wa_stores.json',
             pinText: 'IGA',
-            listedLabel: 'Listed IGA store',
+            listedLabel: 'IGA store',
             legendLabel: 'IGA store',
             nearestLabel: 'Likely nearest IGA',
             pinClass: 'iga-store-pin'
@@ -18,7 +18,6 @@
             file: 'coles_wa_stores.json',
             pinText: 'CO',
             listedLabel: 'Coles store',
-            showListedLabel: false,
             legendLabel: 'Coles store',
             nearestLabel: 'Likely nearest Coles',
             pinClass: 'brand-store-pin store-coles'
@@ -26,7 +25,7 @@
         Woolworths: {
             file: 'woolworths_wa_stores.json',
             pinText: 'WO',
-            listedLabel: 'Listed Woolworths store',
+            listedLabel: 'Woolworths store',
             legendLabel: 'Woolworths store',
             nearestLabel: 'Likely nearest Woolworths',
             pinClass: 'brand-store-pin store-woolworths'
@@ -34,7 +33,7 @@
         Aldi: {
             file: 'aldi_wa_stores.json',
             pinText: 'AL',
-            listedLabel: 'Listed Aldi store',
+            listedLabel: 'Aldi store',
             legendLabel: 'Aldi store',
             nearestLabel: 'Likely nearest Aldi',
             pinClass: 'brand-store-pin store-aldi'
@@ -114,9 +113,6 @@
         var html = '<b>' + escapeHtml(store.name || config.listedLabel) + '</b>';
         var line = [store.address, store.suburb, store.postcode].filter(Boolean).join(', ');
         if (line) html += '<br>' + escapeHtml(line);
-        if (config.showListedLabel !== false) {
-            html += '<br><i>' + escapeHtml(config.listedLabel) + '</i>';
-        }
         return html;
     }
 

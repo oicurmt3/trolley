@@ -724,8 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     popupContent += '<b>Comments:</b> ' + escapeHtml(log.comments) + '<br>';
                 }
                 if (log._nearestIga) {
-                    popupContent += '<b>Likely nearest IGA:</b> ' + escapeHtml(TrolleyIgaStores.nearestSummary(log._nearestIga));
-                    popupContent += '<br><i>Closest listed store, not proof of ownership.</i><br>';
+                    popupContent += '<b>Likely nearest IGA:</b> ' + escapeHtml(TrolleyIgaStores.nearestSummary(log._nearestIga)) + '<br>';
                 }
                 if (log._rowId) {
                     const actionLabel = isCollected ? 'Show this report' : 'Go to Mark Collected';

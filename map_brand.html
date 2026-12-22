@@ -483,8 +483,7 @@
                         popupContent += '<b>Comments:</b> ' + escapeHtml(log.comments) + '<br>';
                     }
                     if (log._nearestIga) {
-                        popupContent += '<b>Likely nearest IGA:</b> ' + escapeHtml(TrolleyIgaStores.nearestSummary(log._nearestIga));
-                        popupContent += '<br><i>Closest listed store, not proof of ownership.</i>';
+                        popupContent += '<b>Likely nearest IGA:</b> ' + escapeHtml(TrolleyIgaStores.nearestSummary(log._nearestIga)) + '<br>';
                     }
                     marker.bindPopup(popupContent);
                     markerClusterGroup.addLayer(marker);

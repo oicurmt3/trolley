@@ -2,8 +2,8 @@
     "generated": "2026-12-22",
     "source": "IGA Western Australia store directory. Coordinates are WGS84. Pins checked against OpenStreetMap and published store locations on 2026-12-22.",
     "state": "WA",
-    "count": 239,
-    "geocoded": 239,
+    "count": 238,
+    "geocoded": 238,
     "stores": [
         {
             "name": "IGA Cowaramup",
@@ -1743,16 +1743,6 @@
             "state": "WA",
             "latitude": -32.287767,
             "longitude": 115.9889914,
-            "precision": "street"
-        },
-        {
-            "name": "Thornlie IGA - Market Place",
-            "address": "Shop M2, 320 Spencer Road",
-            "suburb": "Thornlie",
-            "postcode": "6108",
-            "state": "WA",
-            "latitude": -32.0615663,
-            "longitude": 115.9665753,
             "precision": "street"
         },
         {

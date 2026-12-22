@@ -508,6 +508,11 @@ $finalLogEntry['state'] = $stateName;
 $finalLogEntry['lgaName'] = $lgaName;
 $finalLogEntry['lgaEmail'] = $lgaEmail;
 
+if (in_array('IGA', $cleanedClientData['brands'] ?? [], true)) {
+    require_once __DIR__ . '/includes/iga_stores.php';
+    $finalLogEntry = iga_attach_nearest_store($finalLogEntry, (float)$latitude, (float)$longitude);
+}
+
 // Server-side timestamp (UTC, ATOM format)
 try {
     $dateTime = new DateTime('now', new DateTimeZone('UTC'));

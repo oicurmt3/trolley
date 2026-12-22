@@ -28,6 +28,7 @@
  crossorigin="anonymous"></script>
     <link rel="stylesheet" href="map_my_location.css?v=20261219c" />
     <script src="map_my_location.js?v=20261219c"></script>
+    <script src="iga_store_layer.js?v=20261222a"></script>
 
     <link rel="stylesheet" href="styles.css?v=20261219c">
     <style>
@@ -108,6 +109,27 @@
         .marker-cluster-large div { background-color: rgba(241, 128, 23, 0.6); }
         .marker-cluster div { width: 30px; height: 30px; margin-left: 5px; margin-top: 5px; text-align: center; border-radius: 15px; font: 12px "Helvetica Neue", Arial, Helvetica, sans-serif; color: #fff; line-height: 30px; text-shadow: 1px 1px 1px #000; }
         .marker-cluster { border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+        .iga-store-pin { background: none; border: none; }
+        .iga-store-pin span {
+            display: flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: #d4a017; color: #1a1a1a; border: 2px solid #fff;
+            font: 700 9px/1 Arial, Helvetica, sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,0.45);
+        }
+        .map-legend {
+            display: none; gap: 14px; flex-wrap: wrap; margin: -8px 0 16px 0;
+            font-size: 0.9em; color: var(--text-color);
+        }
+        .map-legend.show { display: flex; }
+        .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .legend-store-dot {
+            width: 14px; height: 14px; border-radius: 50%; background: #d4a017;
+            border: 2px solid #fff; display: inline-block;
+        }
+        .legend-report-dot {
+            width: 12px; height: 12px; border-radius: 50%; background: #2a81cb;
+            border: 2px solid #fff; display: inline-block;
+        }
     </style>
 </head>
 <body class="map-page">
@@ -117,6 +139,10 @@
          <h1 id="brand-heading">Loading...</h1>
 
          <div id="map"></div>
+         <div id="map-legend" class="map-legend" aria-hidden="true">
+             <span><i class="legend-report-dot"></i> Trolley report</span>
+             <span><i class="legend-store-dot"></i> IGA store</span>
+         </div>
          <div class="table-section">
              <div id="loading" class="loading-message">Loading data...</div>
              <div id="table-container" style="display: none;">
@@ -283,6 +309,10 @@
         attachMapMyLocationControl(map);
         setTimeout(() => { map.invalidateSize(); }, 200);
 
+        let igaStores = [];
+        let igaStoreLayer = null;
+        const showIgaStores = targetBrand === 'IGA' && window.TrolleyIgaStores;
+
 
         // =====================================================================
         // TABLE STATE
@@ -322,9 +352,28 @@
                 let allLogs = await response.json();
                 if (!Array.isArray(allLogs)) throw new Error('Invalid data format received.');
 
+                if (showIgaStores) {
+                    try {
+                        igaStores = await TrolleyIgaStores.loadStores();
+                        if (igaStoreLayer) { map.removeLayer(igaStoreLayer); }
+                        igaStoreLayer = TrolleyIgaStores.addStoreLayer(map, igaStores);
+                        const legend = document.getElementById('map-legend');
+                        if (legend) {
+                            legend.classList.add('show');
+                            legend.setAttribute('aria-hidden', 'false');
+                        }
+                    } catch (storeError) {
+                        console.error('Error loading IGA stores:', storeError);
+                        igaStores = [];
+                    }
+                }
+
                 // API already filters by brand; just add row IDs
                 const filteredLogs = allLogs.map((log, index) => {
                     log._rowId = generateStableRowId(log, index);
+                    if (showIgaStores && igaStores.length) {
+                        log._nearestIga = TrolleyIgaStores.nearestStore(igaStores, log.latitude, log.longitude);
+                    }
                     return log;
                 });
 
@@ -431,7 +480,11 @@
                         popupContent += '<b>Condition(s):</b> ' + escapeHtml(conditionsText) + '<br>';
                     }
                     if (log.comments) {
-                        popupContent += '<b>Comments:</b> ' + escapeHtml(log.comments);
+                        popupContent += '<b>Comments:</b> ' + escapeHtml(log.comments) + '<br>';
+                    }
+                    if (log._nearestIga) {
+                        popupContent += '<b>Likely nearest IGA:</b> ' + escapeHtml(TrolleyIgaStores.nearestSummary(log._nearestIga));
+                        popupContent += '<br><i>Closest listed store, not proof of ownership.</i>';
                     }
                     marker.bindPopup(popupContent);
                     markerClusterGroup.addLayer(marker);
@@ -442,8 +495,17 @@
             });
 
             if (markersFound === 0) {
-                document.getElementById('map').innerHTML = '<p style="text-align:center; padding-top: 20px;">No map locations found for \'' + escapeHtml(targetBrand) + '\'.</p>';
-                map.setView(initialCenter, initialZoom);
+                if (showIgaStores && igaStoreLayer && igaStores.length) {
+                    const storeBounds = igaStoreLayer.getBounds();
+                    if (storeBounds.isValid()) {
+                        map.fitBounds(storeBounds, { padding: [40, 40], maxZoom: 12 });
+                    } else {
+                        map.setView(initialCenter, initialZoom);
+                    }
+                } else {
+                    document.getElementById('map').innerHTML = '<p style="text-align:center; padding-top: 20px;">No map locations found for \'' + escapeHtml(targetBrand) + '\'.</p>';
+                    map.setView(initialCenter, initialZoom);
+                }
             } else {
                 const bounds = markerClusterGroup.getBounds();
                 if (bounds.isValid()) {
@@ -639,6 +701,9 @@
                 }
                 if (statusParts.length > 0) {
                     html += '<span class="report_status"><strong>Status:</strong> ' + statusParts.join('; ') + '</span>';
+                }
+                if (logData._nearestIga) {
+                    html += '<span class="report_status"><strong>Likely nearest IGA:</strong> ' + escapeHtml(TrolleyIgaStores.nearestSummary(logData._nearestIga)) + '</span>';
                 }
 
                 html += '</div>';

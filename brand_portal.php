@@ -81,6 +81,9 @@ if ($account) {
 
 <link rel="stylesheet" href="<?php echo trolley_asset_href('map_my_location.css'); ?>">
 <script src="<?php echo trolley_asset_href('map_my_location.js'); ?>"></script>
+<?php if ($baseBrand === 'IGA'): ?>
+<script src="<?php echo trolley_asset_href('iga_store_layer.js'); ?>"></script>
+<?php endif; ?>
 <?php endif; ?>
 
     <link rel="stylesheet" href="<?php echo trolley_asset_href('styles.css'); ?>">
@@ -196,6 +199,38 @@ if ($account) {
         }
         .portal-toast.show { opacity: 1; }
 
+        .iga-store-pin { background: none; border: none; }
+        .iga-store-pin span {
+            display: flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: #d4a017; color: #1a1a1a; border: 2px solid #fff;
+            font: 700 9px/1 Arial, Helvetica, sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,0.45);
+        }
+        .store-filter-bar {
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+            margin: 0 0 12px 0;
+        }
+        .store-filter-bar label { font-weight: 600; }
+        .store-filter-bar select {
+            min-height: 44px; padding: 8px 10px; border-radius: 5px;
+            border: 1px solid var(--border-color); background: var(--input-bg);
+            color: var(--input-text); font-size: 1em; max-width: 100%;
+        }
+        .store-filter-note { margin: 0 0 14px 0; font-size: 0.9em; color: #ccc; }
+        .map-legend {
+            display: flex; gap: 14px; flex-wrap: wrap; margin: -8px 0 16px 0;
+            font-size: 0.9em;
+        }
+        .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .legend-store-dot {
+            width: 14px; height: 14px; border-radius: 50%; background: #d4a017;
+            border: 2px solid #fff; display: inline-block;
+        }
+        .legend-report-dot {
+            width: 12px; height: 12px; border-radius: 50%; background: #2a81cb;
+            border: 2px solid #fff; display: inline-block;
+        }
+
         .back-link { display: inline-block; padding: 10px 15px; background-color: var(--button-bg); color: var(--button-text); border-radius: 5px; text-decoration: none; transition: background-color 0.2s ease; margin: 5px; }
         .back-link:hover { background-color: var(--button-secondary-hover-bg); text-decoration: none; color: var(--button-text); }
 
@@ -264,6 +299,19 @@ if ($account) {
 
     <!-- Map -->
     <div id="map"></div>
+    <?php if ($baseBrand === 'IGA'): ?>
+    <div class="map-legend" aria-hidden="false">
+        <span><i class="legend-report-dot"></i> Trolley report</span>
+        <span><i class="legend-store-dot"></i> IGA store</span>
+    </div>
+    <div class="store-filter-bar">
+        <label for="store-filter">Show reports nearest to</label>
+        <select id="store-filter">
+            <option value="">All listed IGA stores</option>
+        </select>
+    </div>
+    <p class="store-filter-note">Nearest store is the closest listed IGA, not proof the trolley belongs to that shop.</p>
+    <?php endif; ?>
 
     <!-- Table -->
     <div class="table-section">
@@ -373,6 +421,58 @@ document.addEventListener('DOMContentLoaded', () => {
         return [...new Set(brandConds)].join(', ');
     }
 
+    function logsForSelectedStore(logs) {
+        if (!selectedStoreName) return logs;
+        return logs.filter(function (log) {
+            return log._nearestIga && log._nearestIga.name === selectedStoreName;
+        });
+    }
+
+    function populateStoreFilter(logs) {
+        const select = document.getElementById('store-filter');
+        if (!select) return;
+        const counts = {};
+        logs.forEach(function (log) {
+            if (log._nearestIga && log._nearestIga.name) {
+                counts[log._nearestIga.name] = (counts[log._nearestIga.name] || 0) + 1;
+            }
+        });
+        const previous = selectedStoreName || select.value;
+        select.innerHTML = '';
+        const allOpt = document.createElement('option');
+        allOpt.value = '';
+        allOpt.textContent = 'All listed IGA stores';
+        select.appendChild(allOpt);
+        igaStores.slice().sort(function (a, b) {
+            return String(a.name || '').localeCompare(String(b.name || ''));
+        }).forEach(function (store) {
+            const opt = document.createElement('option');
+            opt.value = store.name;
+            const count = counts[store.name] || 0;
+            opt.textContent = store.name
+                + (store.suburb ? ' — ' + store.suburb : '')
+                + (count ? ' (' + count + ')' : '');
+            select.appendChild(opt);
+        });
+        if (previous) {
+            select.value = previous;
+            if (select.value === previous) {
+                selectedStoreName = previous;
+            } else {
+                selectedStoreName = '';
+                select.value = '';
+            }
+        }
+    }
+
+    function selectedStoreBounds() {
+        const store = igaStores.find(function (item) { return item.name === selectedStoreName; });
+        if (!store) return igaStoreLayer ? igaStoreLayer.getBounds() : null;
+        const lat = parseFloat(store.latitude);
+        const lon = parseFloat(store.longitude);
+        return L.latLngBounds([[lat - 0.04, lon - 0.04], [lat + 0.04, lon + 0.04]]);
+    }
+
     /** Show toast notification */
     function showToast(msg, duration) {
         duration = duration || 1500;
@@ -399,6 +499,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const markerClusterGroup = L.markerClusterGroup();
     map.addLayer(markerClusterGroup);
+    const isIgaPortal = baseBrand === 'IGA' && window.TrolleyIgaStores;
+    let igaStores = [];
+    let igaStoreLayer = null;
+    let allPortalLogs = [];
+    let selectedStoreName = '';
     map.on('popupopen', function (event) {
         const popupEl = event.popup && event.popup.getElement();
         const btn = popupEl ? popupEl.querySelector('.popup-row-btn') : null;
@@ -467,14 +572,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 return log;
             });
 
+            if (isIgaPortal) {
+                try {
+                    if (!igaStores.length) {
+                        igaStores = await TrolleyIgaStores.loadStores();
+                    }
+                    if (igaStoreLayer) { map.removeLayer(igaStoreLayer); }
+                    igaStoreLayer = TrolleyIgaStores.addStoreLayer(map, igaStores);
+                    filteredLogs.forEach(function (log) {
+                        log._nearestIga = TrolleyIgaStores.nearestStore(igaStores, log.latitude, log.longitude);
+                    });
+                    populateStoreFilter(filteredLogs);
+                } catch (storeError) {
+                    console.error('Error loading IGA stores:', storeError);
+                }
+            }
+
+            allPortalLogs = filteredLogs;
+            const visibleLogs = logsForSelectedStore(filteredLogs);
+
             // Update stats cards
-            updateStats(filteredLogs);
+            updateStats(visibleLogs);
 
             // Populate map
-            populateMap(filteredLogs, { keepView: preserveView });
+            populateMap(visibleLogs, { keepView: preserveView });
 
             // Populate table
-            tableLogs = filteredLogs;
+            tableLogs = visibleLogs;
             sortLogs();
             currentPage = preserveView ? savedPage : 1;
             updateTable();
@@ -524,6 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const keepView = !!(options && options.keepView);
         const savedCenter = keepView ? map.getCenter() : null;
         const savedZoom = keepView ? map.getZoom() : null;
+        markerClusterGroup.clearLayers();
         const markerIcons = {
             blue: new L.Icon({
                 iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
@@ -596,7 +721,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     popupContent += '<b>Condition(s):</b> ' + escapeHtml(conditionsText) + '<br>';
                 }
                 if (log.comments) {
-                    popupContent += '<b>Comments:</b> ' + escapeHtml(log.comments);
+                    popupContent += '<b>Comments:</b> ' + escapeHtml(log.comments) + '<br>';
+                }
+                if (log._nearestIga) {
+                    popupContent += '<b>Likely nearest IGA:</b> ' + escapeHtml(TrolleyIgaStores.nearestSummary(log._nearestIga));
+                    popupContent += '<br><i>Closest listed store, not proof of ownership.</i><br>';
                 }
                 if (log._rowId) {
                     const actionLabel = isCollected ? 'Show this report' : 'Go to Mark Collected';
@@ -613,7 +742,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (keepView && savedCenter) {
             map.setView(savedCenter, savedZoom, { animate: false });
         } else if (markersFound === 0) {
-            map.setView(initialCenter, initialZoom);
+            if (isIgaPortal && igaStoreLayer && igaStores.length) {
+                const storeBounds = selectedStoreName
+                    ? selectedStoreBounds()
+                    : igaStoreLayer.getBounds();
+                if (storeBounds && storeBounds.isValid()) {
+                    map.fitBounds(storeBounds, { padding: [40, 40], maxZoom: selectedStoreName ? 13 : 12 });
+                } else {
+                    map.setView(initialCenter, initialZoom);
+                }
+            } else {
+                map.setView(initialCenter, initialZoom);
+            }
         } else {
             const bounds = markerClusterGroup.getBounds();
             if (bounds.isValid()) {
@@ -844,6 +984,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (statusParts.length > 0) {
                 html += '<span class="report_status"><strong>Status:</strong> ' + statusParts.join('; ') + '</span>';
             }
+            if (logData._nearestIga) {
+                html += '<span class="report_status"><strong>Likely nearest IGA:</strong> ' + escapeHtml(TrolleyIgaStores.nearestSummary(logData._nearestIga)) + '</span>';
+            }
 
             html += '</div>';
             detailCell.innerHTML = html;
@@ -966,6 +1109,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // =====================================================================
     // INITIAL LOAD
     // =====================================================================
+
+    const storeFilter = document.getElementById('store-filter');
+    if (storeFilter) {
+        storeFilter.addEventListener('change', function () {
+            selectedStoreName = storeFilter.value || '';
+            const visibleLogs = logsForSelectedStore(allPortalLogs);
+            updateStats(visibleLogs);
+            populateMap(visibleLogs, { keepView: false });
+            tableLogs = visibleLogs;
+            currentPage = 1;
+            updateTable();
+        });
+    }
 
     loadAndProcessData();
 });

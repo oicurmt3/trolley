@@ -979,6 +979,9 @@
             } else if (state === '[State Not Available]') {
                 locationString = suburb;
             }
+            if (suburb === '[Suburb Not Available]' && submissionData.locationHint) {
+                locationString = submissionData.locationHint + (state === '[State Not Available]' ? ', WA' : ', ' + state);
+            }
 
             let trolleyBrandInfo = "";
             if (submissionData.brands && submissionData.brands.length > 0) {
@@ -1007,7 +1010,22 @@
                  if (submissionData.lgaName && entityType !== "LGA") { // Add LGA info if known and not emailing the LGA itself
                     body += ` (LGA: ${submissionData.lgaName})`;
                  }
+             } else if (submissionData.locationHint) {
+                 body += `\n• Approx. Area: ${submissionData.locationHint}`;
              }
+
+            if (entityType === "Brand" && entityName === "IGA" && submissionData.nearestIgaStore && submissionData.nearestIgaStore.name) {
+                const store = submissionData.nearestIgaStore;
+                const storeBits = [store.name, store.address, store.suburb].filter(Boolean).join(', ');
+                let storeLine = storeBits;
+                if (typeof store.distanceKm === 'number') {
+                    storeLine += store.distanceKm < 1
+                        ? ` (about ${Math.round(store.distanceKm * 1000)} m)`
+                        : ` (about ${store.distanceKm.toFixed(store.distanceKm < 10 ? 1 : 0)} km)`;
+                }
+                body += `\n• Likely nearest IGA store: ${storeLine}`;
+                body += `\n  This is the closest listed store, not proof the trolley belongs to that shop.`;
+            }
 
             // Conditions: Check for the specific brand if emailing a brand, or list all if emailing LGA
             let conditionsListed = false;
@@ -1071,11 +1089,23 @@
             appendSummaryLine('GPS:', `Lat: ${submissionData.latitude}, Lon: ${submissionData.longitude}`);
             if (submissionData.suburb && submissionData.state) {
                 appendSummaryLine('Location:', `${submissionData.suburb}, ${submissionData.state}`);
+            } else if (submissionData.locationHint) {
+                appendSummaryLine('Approx. Area:', submissionData.locationHint);
             } else {
                 appendSummaryLine('Approx. Area:', 'Suburb/State not determined.');
             }
             if (submissionData.lgaName) {
                 appendSummaryLine('LGA:', submissionData.lgaName);
+            }
+            if (submissionData.nearestIgaStore && submissionData.nearestIgaStore.name) {
+                const store = submissionData.nearestIgaStore;
+                let storeText = store.name + (store.suburb ? ', ' + store.suburb : '');
+                if (typeof store.distanceKm === 'number') {
+                    storeText += store.distanceKm < 1
+                        ? ` (${Math.round(store.distanceKm * 1000)} m)`
+                        : ` (${store.distanceKm.toFixed(store.distanceKm < 10 ? 1 : 0)} km)`;
+                }
+                appendSummaryLine('Likely nearest IGA:', storeText);
             }
             if (submissionData.comments) {
                 const preview = submissionData.comments.length > 70
@@ -1108,7 +1138,7 @@
                         emailButton.className = 'brand-email-btn'; // Class for styling
                         emailButton.onclick = () => {
                             const dateForSubject = formatDateForEmail(submissionData.timestamp, true);
-                            const suburbForSubject = submissionData.suburb || '[Suburb]';
+                            const suburbForSubject = submissionData.suburb || submissionData.locationHint || '[Suburb]';
                             const subject = `Abandoned ${brand} Trolley in ${suburbForSubject} ${dateForSubject}`;
                             const body = generateTrolleyEmailBody(brand, submissionData, "Brand");
                             const mailtoLink = `mailto:${mailtoRecipients(brandEmailAddresses[brand])}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1167,13 +1197,17 @@
                 };
                 emailOptionsContainerModalDiv.appendChild(lgaEmailButton);
                 hasEmailableBrand = true; // Consider LGA as an emailable option for the purpose of the "No, thanks" button text
-            } else if (submissionData.suburb && (!submissionData.lgaName || !submissionData.lgaEmail)) {
+            } else if ((submissionData.suburb || submissionData.locationHint) && (!submissionData.lgaName || !submissionData.lgaEmail)) {
                 // If suburb is known but LGA email is not, provide info.
                 const lgaHeader = document.createElement('h3');
                 lgaHeader.textContent = "Local Council (LGA)";
                 emailOptionsContainerModalDiv.appendChild(lgaHeader);
                 const noLgaEmailInfo = document.createElement('p');
-                noLgaEmailInfo.innerHTML = `LGA contact details for <strong>${submissionData.suburb}</strong> are not currently in our system. You may need to look them up manually.`;
+                const placeName = submissionData.suburb || submissionData.locationHint;
+                noLgaEmailInfo.textContent = 'LGA contact details for ' + placeName + ' are not currently in our system. You may need to look them up manually.';
+                if (selectedBrands.includes('IGA') && submissionData.nearestIgaStore && submissionData.nearestIgaStore.name) {
+                    noLgaEmailInfo.textContent += ' Emailing IGA will include the likely nearest listed store: ' + submissionData.nearestIgaStore.name + (submissionData.nearestIgaStore.suburb ? ', ' + submissionData.nearestIgaStore.suburb : '') + '.';
+                }
                 noLgaEmailInfo.style.fontSize = "0.9em";
                 noLgaEmailInfo.style.marginTop = "5px";
                 emailOptionsContainerModalDiv.appendChild(noLgaEmailInfo);

@@ -1,0 +1,2399 @@
+{
+    "generated": "2026-12-22",
+    "source": "IGA Western Australia store directory. Coordinates are WGS84. Pins checked against OpenStreetMap and published store locations on 2026-12-22.",
+    "state": "WA",
+    "count": 239,
+    "geocoded": 239,
+    "stores": [
+        {
+            "name": "IGA Cowaramup",
+            "address": "5 Hasluck St",
+            "suburb": "Cowaramup",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.8534534,
+            "longitude": 115.1014883,
+            "precision": "street"
+        },
+        {
+            "name": "Boyanup IGA Local Grocer",
+            "address": "Lot 16 South Western Hwy",
+            "suburb": "Boyanup",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.4984374,
+            "longitude": 115.729539,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Maddington",
+            "address": "134 Westfield St",
+            "suburb": "Maddington",
+            "postcode": "6109",
+            "state": "WA",
+            "latitude": -32.053492,
+            "longitude": 116.001324,
+            "precision": "store"
+        },
+        {
+            "name": "Naturally Fresh IGA Greenwood",
+            "address": "Shop 2, 130 Coolibah Drive",
+            "suburb": "Greenwood",
+            "postcode": "6024",
+            "state": "WA",
+            "latitude": -31.8262363,
+            "longitude": 115.7894671,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Tucker Fresh Piara Waters",
+            "address": "Cnr Warton and Nicholson Rd",
+            "suburb": "Piara Waters",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.1171015,
+            "longitude": 115.9156746,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Esperance Fresh Food",
+            "address": "97 Dempster Street",
+            "suburb": "Esperance",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.8603749,
+            "longitude": 121.8922637,
+            "precision": "street"
+        },
+        {
+            "name": "Tucker Fresh IGA Nicholson Road",
+            "address": "459 Nicholson Rd",
+            "suburb": "Canning Vale",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.0633283,
+            "longitude": 115.9356064,
+            "precision": "store"
+        },
+        {
+            "name": "The Good Grocer Leederville IGA",
+            "address": "313 Vincent Street",
+            "suburb": "Leederville",
+            "postcode": "6007",
+            "state": "WA",
+            "latitude": -31.9366502,
+            "longitude": 115.8405416,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Coolgardie",
+            "address": "28-30 Bayley Street",
+            "suburb": "Coolgardie",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -30.9546615,
+            "longitude": 121.16315,
+            "precision": "street"
+        },
+        {
+            "name": "The Good Grocer Shenton Park IGA",
+            "address": "159 Onslow Road",
+            "suburb": "Shenton Park",
+            "postcode": "6008",
+            "state": "WA",
+            "latitude": -31.9610622,
+            "longitude": 115.8134827,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Tuckerbox Kununurra",
+            "address": "1 Whitegum Street",
+            "suburb": "Kununurra",
+            "postcode": "6743",
+            "state": "WA",
+            "latitude": -15.7724169,
+            "longitude": 128.740091,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Wiluna",
+            "address": "37 Wotton Street",
+            "suburb": "Wiluna",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -26.5940147,
+            "longitude": 120.2242289,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Dawesville",
+            "address": "3 Dawesville Road",
+            "suburb": "Dawesville",
+            "postcode": "6211",
+            "state": "WA",
+            "latitude": -32.6337897,
+            "longitude": 115.6414732,
+            "precision": "street"
+        },
+        {
+            "name": "The Good Grocer IGA Karratha",
+            "address": "2 Cockatoo",
+            "suburb": "Nickol",
+            "postcode": "6714",
+            "state": "WA",
+            "latitude": -20.7471623,
+            "longitude": 116.8074614,
+            "precision": "street"
+        },
+        {
+            "name": "The Good Grocer Wembley IGA",
+            "address": "320 Cambridge Street",
+            "suburb": "Wembley",
+            "postcode": "6014",
+            "state": "WA",
+            "latitude": -31.94039,
+            "longitude": 115.812528,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Rostrata + Bottlemart Willetton",
+            "address": "Shop 1, Willetton",
+            "suburb": "Willetton",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.0497673,
+            "longitude": 115.8981359,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Safety Bay",
+            "address": "Cnr Safety Bay Road",
+            "suburb": "Safety Bay",
+            "postcode": "6169",
+            "state": "WA",
+            "latitude": -32.3045405,
+            "longitude": 115.7186076,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Wundowie",
+            "address": "46-48 Boronia Avenue",
+            "suburb": "Wundowie",
+            "postcode": "6560",
+            "state": "WA",
+            "latitude": -31.7607421,
+            "longitude": 116.382654,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Old Bridge",
+            "address": "4 Old Coast Road",
+            "suburb": "Halls Head",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.536995,
+            "longitude": 115.714462,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Hamilton Hill",
+            "address": "1 Southwell Crescent",
+            "suburb": "Hamilton Hill",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.0898552,
+            "longitude": 115.7914345,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Gingin",
+            "address": "2 Brockman Street",
+            "suburb": "Gingin",
+            "postcode": "6503",
+            "state": "WA",
+            "latitude": -31.342322,
+            "longitude": 115.9036713,
+            "precision": "street"
+        },
+        {
+            "name": "Thornlie IGA X-Press",
+            "address": "12-14/200 Spencer Road",
+            "suburb": "Thornlie",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.0454848,
+            "longitude": 115.9527195,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Bayswater",
+            "address": "81 Whatley Crescent",
+            "suburb": "Bayswater",
+            "postcode": "6053",
+            "state": "WA",
+            "latitude": -31.9186739,
+            "longitude": 115.9129969,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Xpress Willetton (Apsley Road)",
+            "address": "61 Apsley Road",
+            "suburb": "Willetton",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.0485275,
+            "longitude": 115.8915648,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Lancelin",
+            "address": "109 Gingin Road",
+            "suburb": "Lancelin",
+            "postcode": "6044",
+            "state": "WA",
+            "latitude": -31.019547,
+            "longitude": 115.332632,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Kelmscott",
+            "address": "2838 Albany Highway",
+            "suburb": "Kelmscott",
+            "postcode": "6111",
+            "state": "WA",
+            "latitude": -32.1121294,
+            "longitude": 116.0136162,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Armadale",
+            "address": "61 Seventh Road",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.157647,
+            "longitude": 116.008424,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Xpress Newdegate",
+            "address": "5 Maley Street",
+            "suburb": "Newdegate",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.0914514,
+            "longitude": 119.0214215,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Swanbourne Market",
+            "address": "127 Claremont Cres",
+            "suburb": "Swanbourne",
+            "postcode": "6010",
+            "state": "WA",
+            "latitude": -31.9828305,
+            "longitude": 115.770217,
+            "precision": "street"
+        },
+        {
+            "name": "Dowerin IGA X-press",
+            "address": "6 Stewart Street",
+            "suburb": "Dowerin",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.1934281,
+            "longitude": 117.030811,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Xpress Goomalling",
+            "address": "11-13 Railway Terrace",
+            "suburb": "Goomalling",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.2963678,
+            "longitude": 116.83109,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Denham",
+            "address": "97 Knight Terrace",
+            "suburb": "Denham",
+            "postcode": "6537",
+            "state": "WA",
+            "latitude": -25.9296123,
+            "longitude": 113.5380705,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Xpress Muchea",
+            "address": "Brand Highway",
+            "suburb": "Muchea",
+            "postcode": "6501",
+            "state": "WA",
+            "latitude": -31.5806665,
+            "longitude": 115.9807341,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Halls Creek",
+            "address": "Lot 82 Great Northern Highway",
+            "suburb": "Halls Creek",
+            "postcode": "6770",
+            "state": "WA",
+            "latitude": -18.223633,
+            "longitude": 127.669391,
+            "precision": "store"
+        },
+        {
+            "name": "Busselton Fresh Local Grocer",
+            "address": "170 Bussell Highway",
+            "suburb": "Busselton",
+            "postcode": "6280",
+            "state": "WA",
+            "latitude": -33.656216,
+            "longitude": 115.322089,
+            "precision": "store"
+        },
+        {
+            "name": "Koondoola IGA X-press",
+            "address": "Koondoola Avenue",
+            "suburb": "Koondoola",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.8390337,
+            "longitude": 115.8648344,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Xpress Maylands",
+            "address": "5/89 Eighth Avenue",
+            "suburb": "Maylands",
+            "postcode": "6051",
+            "state": "WA",
+            "latitude": -31.9327624,
+            "longitude": 115.8967048,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Mount Magnet",
+            "address": "36 Hepburn Street",
+            "suburb": "Mount Magnet",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -28.0647667,
+            "longitude": 117.848477,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Broome",
+            "address": "Reid Road",
+            "suburb": "Broome",
+            "postcode": "6725",
+            "state": "WA",
+            "latitude": -17.9540825,
+            "longitude": 122.2150234,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Denmark",
+            "address": "59 South Coast Highway",
+            "suburb": "Denmark",
+            "postcode": "6333",
+            "state": "WA",
+            "latitude": -34.96158,
+            "longitude": 117.35245,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer BIBRA LAKE",
+            "address": "Shop 7/134 Parkway Road",
+            "suburb": "Bibra Lake",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.0914061,
+            "longitude": 115.8467278,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Eastgate",
+            "address": "Cnr Great Eastern Highway & Kooyong Road",
+            "suburb": "Rivervale",
+            "postcode": "6103",
+            "state": "WA",
+            "latitude": -31.9559854,
+            "longitude": 115.9073089,
+            "precision": "street"
+        },
+        {
+            "name": "Manjimup IGA X-press",
+            "address": "37 Giblett Street",
+            "suburb": "Manjimup",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -34.2432605,
+            "longitude": 116.1453761,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Xpress Willagee",
+            "address": "73 Leach Highway",
+            "suburb": "Willagee",
+            "postcode": "6156",
+            "state": "WA",
+            "latitude": -32.0496143,
+            "longitude": 115.7942862,
+            "precision": "address"
+        },
+        {
+            "name": "IGA Xpress Rockingham",
+            "address": "12 Belgravia Terrace",
+            "suburb": "Rockingham",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.2942866,
+            "longitude": 115.7220909,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Xpress Wyalkatchem",
+            "address": "45 Railway Terrace",
+            "suburb": "Wyalkatchem",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.1791863,
+            "longitude": 117.3790988,
+            "precision": "street"
+        },
+        {
+            "name": "Wollaston IGA X-press",
+            "address": "1 Henley Drive",
+            "suburb": "East Bunbury",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.3449681,
+            "longitude": 115.6633266,
+            "precision": "street"
+        },
+        {
+            "name": "Dalwallinu IGA X-press",
+            "address": "47 Johnson Street",
+            "suburb": "Dalwallinu",
+            "postcode": "6609",
+            "state": "WA",
+            "latitude": -30.276628,
+            "longitude": 116.662048,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Miami",
+            "address": "619 Old Coast Road",
+            "suburb": "Falcon",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.5824192,
+            "longitude": 115.6610252,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Kensington",
+            "address": "45-47 George Street",
+            "suburb": "Kensington",
+            "postcode": "6151",
+            "state": "WA",
+            "latitude": -31.9818777,
+            "longitude": 115.8896223,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Nourish Brookton",
+            "address": "113 Robinson Road",
+            "suburb": "Brookton",
+            "postcode": "6306",
+            "state": "WA",
+            "latitude": -32.368673,
+            "longitude": 117.0107759,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Xpress Perenjori",
+            "address": "Fowler Street",
+            "suburb": "Perenjori",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -29.4414156,
+            "longitude": 116.2863805,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Wagin",
+            "address": "30 Tudhoe Street",
+            "suburb": "Wagin",
+            "postcode": "6315",
+            "state": "WA",
+            "latitude": -33.3093959,
+            "longitude": 117.3428308,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Westminster",
+            "address": "31 Canara Road",
+            "suburb": "Westminster",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.8698018,
+            "longitude": 115.8367458,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Xpress Dampier",
+            "address": "Shop 1, 7-15 High Street",
+            "suburb": "Dampier",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -20.6620253,
+            "longitude": 116.7072859,
+            "precision": "street"
+        },
+        {
+            "name": "Findlay's Fresh IGA Xpress Utakarra",
+            "address": "112 Eastward Road",
+            "suburb": "Utakarra",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -28.7780563,
+            "longitude": 114.6389186,
+            "precision": "address"
+        },
+        {
+            "name": "Seaview IGA X-press Lotteries and News",
+            "address": "Robinson Street",
+            "suburb": "Broome",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -17.9588323,
+            "longitude": 122.2376477,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Esperance",
+            "address": "67 Goldfields Road",
+            "suburb": "Esperance",
+            "postcode": "6450",
+            "state": "WA",
+            "latitude": -33.8373144,
+            "longitude": 121.9083803,
+            "precision": "store"
+        },
+        {
+            "name": "Maylands IGA X-Press",
+            "address": "Cnr Eighth Ave & Whatley Crescent",
+            "suburb": "Maylands",
+            "postcode": "6051",
+            "state": "WA",
+            "latitude": -31.9304308,
+            "longitude": 115.8894089,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Xpress Brunswick",
+            "address": "38 Ommaney Rd",
+            "suburb": "Brunswick",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.2536132,
+            "longitude": 115.8386742,
+            "precision": "store"
+        },
+        {
+            "name": "Merredin IGA X-press",
+            "address": "31A Frenah Avenue",
+            "suburb": "Merredin",
+            "postcode": "6415",
+            "state": "WA",
+            "latitude": -31.48742,
+            "longitude": 118.2775,
+            "precision": "store"
+        },
+        {
+            "name": "Tarcoola IGA X-press",
+            "address": "Paringa Street",
+            "suburb": "Mount Tarcoola",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -28.8004595,
+            "longitude": 114.6255685,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Hyden",
+            "address": "Lot 21 Marshall St",
+            "suburb": "Hyden",
+            "postcode": "6359",
+            "state": "WA",
+            "latitude": -32.449298,
+            "longitude": 118.8640784,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Aubin Grove",
+            "address": "6/5 Talisker Gate",
+            "suburb": "Aubin Grove",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.1678487,
+            "longitude": 115.8616113,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Kondinin",
+            "address": "45 Jones Street",
+            "suburb": "Kondinin",
+            "postcode": "6367",
+            "state": "WA",
+            "latitude": -32.493308,
+            "longitude": 118.26787,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Leda",
+            "address": "6-8 Fieldman Avenue",
+            "suburb": "Leda",
+            "postcode": "6170",
+            "state": "WA",
+            "latitude": -32.25972,
+            "longitude": 115.80694,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Stirling",
+            "address": "Sanderling Street",
+            "suburb": "Stirling",
+            "postcode": "6021",
+            "state": "WA",
+            "latitude": -31.8809444,
+            "longitude": 115.8106048,
+            "precision": "store"
+        },
+        {
+            "name": "Lakeside Fresh IGA",
+            "address": "D3, 15 Covenant Lane",
+            "suburb": "Byford",
+            "postcode": "6122",
+            "state": "WA",
+            "latitude": -32.2251217,
+            "longitude": 115.9880521,
+            "precision": "street"
+        },
+        {
+            "name": "Austin Lakes IGA South Yunderup",
+            "address": "159 Inlet Blvd (Cnr Schoales Bend)",
+            "suburb": "South Yunderup",
+            "postcode": "6208",
+            "state": "WA",
+            "latitude": -32.5909043,
+            "longitude": 115.8057701,
+            "precision": "street"
+        },
+        {
+            "name": "Scarvaci's IGA Hamilton Hill",
+            "address": "5/51-57 Rockingham Road",
+            "suburb": "Hamilton Hill",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.0842174,
+            "longitude": 115.7739815,
+            "precision": "street"
+        },
+        {
+            "name": "York IGA",
+            "address": "138 Avon Terrace",
+            "suburb": "York",
+            "postcode": "6302",
+            "state": "WA",
+            "latitude": -31.8881928,
+            "longitude": 116.7686782,
+            "precision": "store"
+        },
+        {
+            "name": "Jurien IGA",
+            "address": "White St (Cnr Bashford)",
+            "suburb": "Jurien Bay",
+            "postcode": "6516",
+            "state": "WA",
+            "latitude": -30.3053241,
+            "longitude": 115.0381341,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Willagee",
+            "address": "70 Archibald Street",
+            "suburb": "Willagee",
+            "postcode": "6156",
+            "state": "WA",
+            "latitude": -32.0529511,
+            "longitude": 115.8071047,
+            "precision": "store"
+        },
+        {
+            "name": "Denmark IGA",
+            "address": "Cnr Strickland & North Sts",
+            "suburb": "Denmark",
+            "postcode": "6333",
+            "state": "WA",
+            "latitude": -34.960708,
+            "longitude": 117.3552636,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Pemberton",
+            "address": "Guppy & Dean Sts",
+            "suburb": "Pemberton",
+            "postcode": "6260",
+            "state": "WA",
+            "latitude": -34.4461219,
+            "longitude": 116.0341622,
+            "precision": "store"
+        },
+        {
+            "name": "Boyup Brook IGA",
+            "address": "13 Bridge Street",
+            "suburb": "Boyup Brook",
+            "postcode": "6244",
+            "state": "WA",
+            "latitude": -33.8343076,
+            "longitude": 116.3894039,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Beeliar",
+            "address": "28 Lakefront Avenue",
+            "suburb": "Beeliar",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.1307769,
+            "longitude": 115.8175543,
+            "precision": "street"
+        },
+        {
+            "name": "Noranda IGA",
+            "address": "Wellington Road",
+            "suburb": "Morley",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.879807,
+            "longitude": 115.880899,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Ellenbrook",
+            "address": "20 Sunray Circle",
+            "suburb": "Ellenbrook",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.7920135,
+            "longitude": 115.9737497,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Yangebup",
+            "address": "31 Moorhen Drive",
+            "suburb": "Yangebup",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.1189396,
+            "longitude": 115.8183891,
+            "precision": "address"
+        },
+        {
+            "name": "The Boulevard IGA",
+            "address": "31 Gayton Rd",
+            "suburb": "City Beach",
+            "postcode": "6015",
+            "state": "WA",
+            "latitude": -31.926408,
+            "longitude": 115.766751,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Morawa",
+            "address": "34 Winfield Street",
+            "suburb": "Morawa",
+            "postcode": "6623",
+            "state": "WA",
+            "latitude": -29.2136908,
+            "longitude": 116.0092366,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Lesmurdie",
+            "address": "241 Lesmurdie Road",
+            "suburb": "Lesmurdie",
+            "postcode": "6076",
+            "state": "WA",
+            "latitude": -31.9994832,
+            "longitude": 116.0526559,
+            "precision": "store"
+        },
+        {
+            "name": "Northampton IGA Plus Liquor",
+            "address": "229 Hampton Road",
+            "suburb": "Northampton",
+            "postcode": "6535",
+            "state": "WA",
+            "latitude": -28.3489688,
+            "longitude": 114.6311376,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Gnowangerup",
+            "address": "41 Yougenup Road",
+            "suburb": "Gnowangerup",
+            "postcode": "6335",
+            "state": "WA",
+            "latitude": -33.9320014,
+            "longitude": 118.0029442,
+            "precision": "street"
+        },
+        {
+            "name": "The Market Place Ballajura IGA",
+            "address": "12 Illawarra Crescent North",
+            "suburb": "North Ballajura",
+            "postcode": "6064",
+            "state": "WA",
+            "latitude": -31.8269276,
+            "longitude": 115.8783637,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Bindoon",
+            "address": "7 Binda Pl",
+            "suburb": "Bindoon",
+            "postcode": "6502",
+            "state": "WA",
+            "latitude": -31.3852551,
+            "longitude": 116.0956127,
+            "precision": "store"
+        },
+        {
+            "name": "Pearsall IGA",
+            "address": "Shop 1/155 Willespie Drive",
+            "suburb": "Pearsall",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.781085,
+            "longitude": 115.818615,
+            "precision": "store"
+        },
+        {
+            "name": "Glen Forrest IGA",
+            "address": "6/1320 Great Eastern Highway",
+            "suburb": "Glen Forrest",
+            "postcode": "6071",
+            "state": "WA",
+            "latitude": -31.9034502,
+            "longitude": 116.1038238,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer East Perth",
+            "address": "81 Royal Street",
+            "suburb": "East Perth",
+            "postcode": "6004",
+            "state": "WA",
+            "latitude": -31.9533634,
+            "longitude": 115.8773036,
+            "precision": "store"
+        },
+        {
+            "name": "Exmouth IGA",
+            "address": "4 Ross St",
+            "suburb": "Exmouth",
+            "postcode": "6707",
+            "state": "WA",
+            "latitude": -21.9310609,
+            "longitude": 114.1226586,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Ballajura City",
+            "address": "225 Illawarra Crescent",
+            "suburb": "Ballajura",
+            "postcode": "6066",
+            "state": "WA",
+            "latitude": -31.8399677,
+            "longitude": 115.8945283,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Glenfield",
+            "address": "582 Chapman Road",
+            "suburb": "Glenfield",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.7227986,
+            "longitude": 114.6277551,
+            "precision": "store"
+        },
+        {
+            "name": "Fusions IGA Fremantle",
+            "address": "Shop G18/2 Newman Court",
+            "suburb": "Fremantle",
+            "postcode": "6160",
+            "state": "WA",
+            "latitude": -32.0544981,
+            "longitude": 115.749252,
+            "precision": "store"
+        },
+        {
+            "name": "Parnawarri IGA",
+            "address": "1 Lee Lane",
+            "suburb": "Newman",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -23.3571956,
+            "longitude": 119.7307848,
+            "precision": "store"
+        },
+        {
+            "name": "South Perth Fresh IGA",
+            "address": "19/4 Harpers Terrace",
+            "suburb": "South Perth",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.9718801,
+            "longitude": 115.8516443,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Darch",
+            "address": "225 Kingsway",
+            "suburb": "Darch",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.812645,
+            "longitude": 115.844423,
+            "precision": "store"
+        },
+        {
+            "name": "Rigters IGA",
+            "address": "177/179 Durlacher Street",
+            "suburb": "Geraldton",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.7878957,
+            "longitude": 114.6183985,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Woodvale",
+            "address": "153 Trappers Drive",
+            "suburb": "Woodvale",
+            "postcode": "6026",
+            "state": "WA",
+            "latitude": -31.780369,
+            "longitude": 115.7870789,
+            "precision": "street"
+        },
+        {
+            "name": "North Road IGA",
+            "address": "216-218 North Road",
+            "suburb": "Albany",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -35.0050194,
+            "longitude": 117.8745857,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Lionel St",
+            "address": "58-60 Lionel Street",
+            "suburb": "South Kalgoorlie",
+            "postcode": "6430",
+            "state": "WA",
+            "latitude": -30.771532,
+            "longitude": 121.483693,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Wittenoom Road",
+            "address": "120 Wittenoom Street",
+            "suburb": "High Wycombe",
+            "postcode": "6057",
+            "state": "WA",
+            "latitude": -31.9397744,
+            "longitude": 115.9924607,
+            "precision": "store"
+        },
+        {
+            "name": "Ravensthorpe IGA",
+            "address": "77-80 Morgan Street",
+            "suburb": "Ravensthorpe",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.5816907,
+            "longitude": 120.0416315,
+            "precision": "street"
+        },
+        {
+            "name": "Merredin IGA",
+            "address": "96 Barrack Street",
+            "suburb": "Merredin",
+            "postcode": "6415",
+            "state": "WA",
+            "latitude": -31.4820433,
+            "longitude": 118.2793426,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Swan View",
+            "address": "6/309 Morrison Road",
+            "suburb": "Swan View",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.8859359,
+            "longitude": 116.0445586,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Northbridge",
+            "address": "150 Newcastle Street",
+            "suburb": "Northbridge",
+            "postcode": "6000",
+            "state": "WA",
+            "latitude": -31.945703,
+            "longitude": 115.8598059,
+            "precision": "street"
+        },
+        {
+            "name": "Lynwood IGA",
+            "address": "Shop 1, Lynwood Village Shopping Centre, 6-12 Lynwood Avenue",
+            "suburb": "Lynwood",
+            "postcode": "6147",
+            "state": "WA",
+            "latitude": -32.035457,
+            "longitude": 115.9280011,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Maida Vale",
+            "address": "31 Maida Vale Road",
+            "suburb": "Maida Vale",
+            "postcode": "6057",
+            "state": "WA",
+            "latitude": -31.9518174,
+            "longitude": 116.0149158,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Canning Vale",
+            "address": "Cnr Ranford and Campbell Road",
+            "suburb": "Canning Vale",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.0941684,
+            "longitude": 115.9252729,
+            "precision": "store"
+        },
+        {
+            "name": "Malibu IGA",
+            "address": "6 Malibu Road",
+            "suburb": "Safety Bay",
+            "postcode": "6169",
+            "state": "WA",
+            "latitude": -32.309272,
+            "longitude": 115.732138,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Cottesloe",
+            "address": "Shop 1/36 Eric Street",
+            "suburb": "Cottesloe",
+            "postcode": "6011",
+            "state": "WA",
+            "latitude": -31.9896936,
+            "longitude": 115.7627393,
+            "precision": "street"
+        },
+        {
+            "name": "Spearwood Progressive SUPA IGA",
+            "address": "432 Rockingham Road",
+            "suburb": "Spearwood",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.115355,
+            "longitude": 115.783356,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Mirrabooka",
+            "address": "Shop 6/73 Honeywell Boulevard",
+            "suburb": "Mirrabooka",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.85254,
+            "longitude": 115.8666873,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Westfield",
+            "address": "Westfield Road",
+            "suburb": "Westfield",
+            "postcode": "6111",
+            "state": "WA",
+            "latitude": -32.118315,
+            "longitude": 116.0033244,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Paraburdoo",
+            "address": "Ashburton Avenue",
+            "suburb": "Paraburdoo",
+            "postcode": "6754",
+            "state": "WA",
+            "latitude": -23.1997724,
+            "longitude": 117.6637706,
+            "precision": "street"
+        },
+        {
+            "name": "Lake Grace Plaza IGA",
+            "address": "Stubbs Street",
+            "suburb": "Lake Grace",
+            "postcode": "6353",
+            "state": "WA",
+            "latitude": -33.101043,
+            "longitude": 118.460733,
+            "precision": "store"
+        },
+        {
+            "name": "Stratton IGA",
+            "address": "3 Jecks Pl",
+            "suburb": "Stratton",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.8692377,
+            "longitude": 116.0349755,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Albany",
+            "address": "100 York St",
+            "suburb": "Albany",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -35.0274061,
+            "longitude": 117.8842006,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Bertram",
+            "address": "1 Hero Crescent",
+            "suburb": "Bertram",
+            "postcode": "6167",
+            "state": "WA",
+            "latitude": -32.2462658,
+            "longitude": 115.8466483,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Two Rocks",
+            "address": "Shop 1, Two Rocks Shopping Centre",
+            "suburb": "Two Rocks",
+            "postcode": "6037",
+            "state": "WA",
+            "latitude": -31.4955504,
+            "longitude": 115.5848141,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Manning",
+            "address": "13 Welwyn Ave",
+            "suburb": "Manning",
+            "postcode": "6152",
+            "state": "WA",
+            "latitude": -32.0182001,
+            "longitude": 115.8691061,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Bedford",
+            "address": "174 Grand Promenade",
+            "suburb": "Bedford",
+            "postcode": "6052",
+            "state": "WA",
+            "latitude": -31.9102834,
+            "longitude": 115.8878788,
+            "precision": "store"
+        },
+        {
+            "name": "Walpole IGA Pioneer Store",
+            "address": "10-12 Nockolds Street",
+            "suburb": "Walpole",
+            "postcode": "6398",
+            "state": "WA",
+            "latitude": -34.9760287,
+            "longitude": 116.7323985,
+            "precision": "street"
+        },
+        {
+            "name": "Riverton Fresh IGA",
+            "address": "189 High Rd",
+            "suburb": "Riverton",
+            "postcode": "6148",
+            "state": "WA",
+            "latitude": -32.03928,
+            "longitude": 115.88727,
+            "precision": "store"
+        },
+        {
+            "name": "All Foods Market Padbury IGA",
+            "address": "Padbury Shopping Centre",
+            "suburb": "Padbury",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.8108441,
+            "longitude": 115.7670947,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Winthrop Gardens",
+            "address": "Cnr Jackson Ave & Somerville Blvd",
+            "suburb": "Winthrop",
+            "postcode": "6150",
+            "state": "WA",
+            "latitude": -32.0585137,
+            "longitude": 115.8316331,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Mount Barker",
+            "address": "14 Lowood Road",
+            "suburb": "Mount Barker",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -34.6269444,
+            "longitude": 117.6625608,
+            "precision": "store"
+        },
+        {
+            "name": "Pink Lake IGA",
+            "address": "72 Pink Lake Road",
+            "suburb": "Esperance",
+            "postcode": "6450",
+            "state": "WA",
+            "latitude": -33.8614342,
+            "longitude": 121.884873,
+            "precision": "street"
+        },
+        {
+            "name": "Donnybrook Fresh IGA",
+            "address": "38 South West Highway",
+            "suburb": "Donnybrook",
+            "postcode": "6239",
+            "state": "WA",
+            "latitude": -33.569916,
+            "longitude": 115.82378,
+            "precision": "store"
+        },
+        {
+            "name": "Naturally Fresh IGA Mosman Park",
+            "address": "1/130 Wellington Street",
+            "suburb": "Mosman Park",
+            "postcode": "6012",
+            "state": "WA",
+            "latitude": -32.01482,
+            "longitude": 115.765011,
+            "precision": "street"
+        },
+        {
+            "name": "Naturally Fresh IGA Mt Hawthorn",
+            "address": "173 Scarborough Beach Road",
+            "suburb": "Mt Hawthorn",
+            "postcode": "6016",
+            "state": "WA",
+            "latitude": -31.921053,
+            "longitude": 115.83786,
+            "precision": "store"
+        },
+        {
+            "name": "Tarunda IGA",
+            "address": "Lot 246 Forrest Road",
+            "suburb": "Fitzroy Crossing",
+            "postcode": "6765",
+            "state": "WA",
+            "latitude": -18.194784,
+            "longitude": 125.568374,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Boddington",
+            "address": "34-36 Bannister Road",
+            "suburb": "Boddington",
+            "postcode": "6390",
+            "state": "WA",
+            "latitude": -32.8020197,
+            "longitude": 116.4745089,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Moora",
+            "address": "61 Roberts Street",
+            "suburb": "Moora",
+            "postcode": "6510",
+            "state": "WA",
+            "latitude": -30.6432808,
+            "longitude": 116.0065548,
+            "precision": "street"
+        },
+        {
+            "name": "Waterhall IGA South Guildford",
+            "address": "9 Waterhall Road",
+            "suburb": "South Guildford",
+            "postcode": "6055",
+            "state": "WA",
+            "latitude": -31.905341,
+            "longitude": 115.988108,
+            "precision": "store"
+        },
+        {
+            "name": "Fusions IGA Shoalwater",
+            "address": "Coventry Rd & Safety Bay Rd",
+            "suburb": "Shoalwater",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.2934658,
+            "longitude": 115.7104837,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Harvey",
+            "address": "80 Uduc Street",
+            "suburb": "Harvey",
+            "postcode": "6220",
+            "state": "WA",
+            "latitude": -33.080384,
+            "longitude": 115.8949558,
+            "precision": "address"
+        },
+        {
+            "name": "IGA Carnamah",
+            "address": "6 Yarra Street",
+            "suburb": "Carnamah",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -29.6893276,
+            "longitude": 115.8854819,
+            "precision": "address"
+        },
+        {
+            "name": "The Good Grocer Mt Pleasant IGA",
+            "address": "80 Cranford Ave",
+            "suburb": "Mt Pleasant",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.0410508,
+            "longitude": 115.8516457,
+            "precision": "street"
+        },
+        {
+            "name": "City Beach IGA",
+            "address": "Kilpa Court",
+            "suburb": "City Beach",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.9126274,
+            "longitude": 115.7656102,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Waroona",
+            "address": "14 Fouracre Street",
+            "suburb": "Waroona",
+            "postcode": "6215",
+            "state": "WA",
+            "latitude": -32.843483,
+            "longitude": 115.921268,
+            "precision": "store"
+        },
+        {
+            "name": "Nollamara IGA",
+            "address": "63 Nollamara Avenue",
+            "suburb": "Nollamara",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.8808544,
+            "longitude": 115.8416482,
+            "precision": "store"
+        },
+        {
+            "name": "Naturally Fresh IGA South Fremantle",
+            "address": "195 Hampton Road",
+            "suburb": "South Fremantle",
+            "postcode": "6162",
+            "state": "WA",
+            "latitude": -32.070499,
+            "longitude": 115.7575342,
+            "precision": "store"
+        },
+        {
+            "name": "Rusty's IGA Derby",
+            "address": "52 Clarendon Street",
+            "suburb": "Derby",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -17.3056407,
+            "longitude": 123.6300084,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Koorda",
+            "address": "26 Allenby St",
+            "suburb": "Koorda",
+            "postcode": "6475",
+            "state": "WA",
+            "latitude": -30.8235871,
+            "longitude": 117.4837328,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Edgewater",
+            "address": "Shop 1, 1 Wisteria Parade",
+            "suburb": "Edgewater",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7734302,
+            "longitude": 115.7856485,
+            "precision": "street"
+        },
+        {
+            "name": "All Foods Market Craigie IGA",
+            "address": "15 Perilya Road",
+            "suburb": "Craigie",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.784188,
+            "longitude": 115.7668206,
+            "precision": "store"
+        },
+        {
+            "name": "Mukinbudin IGA",
+            "address": "27 Shadbolt Street",
+            "suburb": "Mukinbudin",
+            "postcode": "6479",
+            "state": "WA",
+            "latitude": -30.9146504,
+            "longitude": 118.2069244,
+            "precision": "store"
+        },
+        {
+            "name": "Glendalough IGA",
+            "address": "4-8 Jon Sanders Drive",
+            "suburb": "Glendalough",
+            "postcode": "6016",
+            "state": "WA",
+            "latitude": -31.920114,
+            "longitude": 115.8141664,
+            "precision": "street"
+        },
+        {
+            "name": "The Good Grocer 2nd Ave IGA",
+            "address": "755 Beaufort St (cnr Second Ave)",
+            "suburb": "Mt Lawley",
+            "postcode": "6050",
+            "state": "WA",
+            "latitude": -31.9275142,
+            "longitude": 115.8781945,
+            "precision": "store"
+        },
+        {
+            "name": "Capel Fresh IGA",
+            "address": "26 Forrest Road",
+            "suburb": "Capel",
+            "postcode": "6271",
+            "state": "WA",
+            "latitude": -33.5571939,
+            "longitude": 115.5633045,
+            "precision": "street"
+        },
+        {
+            "name": "O'Connor Fresh IGA",
+            "address": "Cnr O'Connor St & Maguire St",
+            "suburb": "O'connor",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -30.7755415,
+            "longitude": 121.4608446,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Connolly",
+            "address": "Connolly Shopping Centre",
+            "suburb": "Connolly",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.7539346,
+            "longitude": 115.7503719,
+            "precision": "address"
+        },
+        {
+            "name": "Wanneroo Supa IGA",
+            "address": "Cnr Conlan Drive & Wanneroo Rd",
+            "suburb": "Wanneroo",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.7528,
+            "longitude": 115.80537,
+            "precision": "store"
+        },
+        {
+            "name": "Geographe IGA",
+            "address": "Marine Terrace",
+            "suburb": "Geographe",
+            "postcode": "6280",
+            "state": "WA",
+            "latitude": -33.638192,
+            "longitude": 115.376349,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Hamilton Hill",
+            "address": "2 Simms Road",
+            "suburb": "Hamilton Hill",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.0753114,
+            "longitude": 115.7815943,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Jerramungup",
+            "address": "31 Tobruk Road",
+            "suburb": "Jerramungup",
+            "postcode": "6337",
+            "state": "WA",
+            "latitude": -33.9404575,
+            "longitude": 118.91964,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Medina",
+            "address": "14-16 Pace Road",
+            "suburb": "Medina",
+            "postcode": "6167",
+            "state": "WA",
+            "latitude": -32.2362116,
+            "longitude": 115.8089151,
+            "precision": "street"
+        },
+        {
+            "name": "Kelmscott SUPA IGA",
+            "address": "2784 Albany Highway",
+            "suburb": "Kelmscott",
+            "postcode": "6111",
+            "state": "WA",
+            "latitude": -32.1125237,
+            "longitude": 116.0147812,
+            "precision": "address"
+        },
+        {
+            "name": "IGA Local Grocer Bullsbrook",
+            "address": "2544 Great Northern Highway",
+            "suburb": "Bullsbrook",
+            "postcode": "6084",
+            "state": "WA",
+            "latitude": -31.672481,
+            "longitude": 116.0311544,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Beaumaris",
+            "address": "Constellation Drive",
+            "suburb": "Ocean Reef",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7507481,
+            "longitude": 115.7343508,
+            "precision": "store"
+        },
+        {
+            "name": "Toodyay IGA",
+            "address": "Lot 303 Piesse Street",
+            "suburb": "Toodyay",
+            "postcode": "6566",
+            "state": "WA",
+            "latitude": -31.5509306,
+            "longitude": 116.4661064,
+            "precision": "store"
+        },
+        {
+            "name": "Preston Street IGA",
+            "address": "25 Preston Street",
+            "suburb": "Como",
+            "postcode": "6152",
+            "state": "WA",
+            "latitude": -31.9942973,
+            "longitude": 115.8654637,
+            "precision": "street"
+        },
+        {
+            "name": "The Good Grocer Myaree IGA",
+            "address": "67 North Lake Road",
+            "suburb": "Myaree",
+            "postcode": "6154",
+            "state": "WA",
+            "latitude": -32.0390071,
+            "longitude": 115.8148293,
+            "precision": "store"
+        },
+        {
+            "name": "IGA South Lake",
+            "address": "Cnr South Lake Drive & Berrigan Rd",
+            "suburb": "South Lake",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.1098812,
+            "longitude": 115.8377103,
+            "precision": "street"
+        },
+        {
+            "name": "All Foods Market Leeming IGA",
+            "address": "Cnr Farrington Road",
+            "suburb": "Leeming",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.0787411,
+            "longitude": 115.8519364,
+            "precision": "street"
+        },
+        {
+            "name": "Morley IGA",
+            "address": "238 Walter Road",
+            "suburb": "Morley",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.8972463,
+            "longitude": 115.8926135,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Vale",
+            "address": "77 Swanleigh Parade",
+            "suburb": "Aveley",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.7932726,
+            "longitude": 115.9855061,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Partons",
+            "address": "83 Uduc Road",
+            "suburb": "Harvey",
+            "postcode": "6220",
+            "state": "WA",
+            "latitude": -33.0790566,
+            "longitude": 115.8880419,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Mosman Fresh",
+            "address": "568 Stirling Hwy",
+            "suburb": "Mosman Park",
+            "postcode": "6012",
+            "state": "WA",
+            "latitude": -32.0046186,
+            "longitude": 115.7597718,
+            "precision": "address"
+        },
+        {
+            "name": "The Downs IGA",
+            "address": "The Downs Shopping Centre, 3 Bournemouth Crescent",
+            "suburb": "Wembley Downs",
+            "postcode": "6019",
+            "state": "WA",
+            "latitude": -31.9110455,
+            "longitude": 115.7741882,
+            "precision": "street"
+        },
+        {
+            "name": "Naturally Fresh IGA Kalamunda",
+            "address": "12 Canning Road",
+            "suburb": "Kalamunda",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.9716424,
+            "longitude": 116.0563878,
+            "precision": "store"
+        },
+        {
+            "name": "River Fresh IGA",
+            "address": "1 Bussell Highway",
+            "suburb": "Margaret River",
+            "postcode": "6285",
+            "state": "WA",
+            "latitude": -33.949194,
+            "longitude": 115.073829,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Mundijong",
+            "address": "Lot 20 Paterson Street",
+            "suburb": "Mundijong",
+            "postcode": "6123",
+            "state": "WA",
+            "latitude": -32.287767,
+            "longitude": 115.9889914,
+            "precision": "street"
+        },
+        {
+            "name": "Thornlie IGA - Market Place",
+            "address": "Shop M2, 320 Spencer Road",
+            "suburb": "Thornlie",
+            "postcode": "6108",
+            "state": "WA",
+            "latitude": -32.0615663,
+            "longitude": 115.9665753,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Dongara",
+            "address": "17 Moreton Terrace",
+            "suburb": "Dongara",
+            "postcode": "6525",
+            "state": "WA",
+            "latitude": -29.251339,
+            "longitude": 114.9330957,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Katanning",
+            "address": "72/78 Austral Terrace",
+            "suburb": "Katanning",
+            "postcode": "6317",
+            "state": "WA",
+            "latitude": -33.6896994,
+            "longitude": 117.5538221,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Tucker Fresh Iluka",
+            "address": "90 O'Mara Blvd",
+            "suburb": "Iluka",
+            "postcode": "6028",
+            "state": "WA",
+            "latitude": -31.7339706,
+            "longitude": 115.7288849,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Cunderdin",
+            "address": "69-72 Main Street",
+            "suburb": "Cunderdin",
+            "postcode": "6407",
+            "state": "WA",
+            "latitude": -31.6509534,
+            "longitude": 117.2405819,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Bentley",
+            "address": "11 Hill View Place",
+            "suburb": "Bentley",
+            "postcode": "6102",
+            "state": "WA",
+            "latitude": -32.0090841,
+            "longitude": 115.9023283,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Narembeen",
+            "address": "14 Churchill Road",
+            "suburb": "Narembeen",
+            "postcode": "6369",
+            "state": "WA",
+            "latitude": -32.0650507,
+            "longitude": 118.3940151,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Midland",
+            "address": "295 Great Eastern Highway",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.8909404,
+            "longitude": 116.0040084,
+            "precision": "store"
+        },
+        {
+            "name": "Corfield Fresh IGA",
+            "address": "292 Corfield Street",
+            "suburb": "Gosnells",
+            "postcode": "6110",
+            "state": "WA",
+            "latitude": -32.093128,
+            "longitude": 116.00465,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Marmion",
+            "address": "Marmion Village Shopping Centre, 19 Sheppard Way",
+            "suburb": "Marmion",
+            "postcode": "6020",
+            "state": "WA",
+            "latitude": -31.8432123,
+            "longitude": 115.7574513,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Rivervale",
+            "address": "126 Kooyong Road",
+            "suburb": "Rivervale",
+            "postcode": "6103",
+            "state": "WA",
+            "latitude": -31.9677046,
+            "longitude": 115.9208664,
+            "precision": "street"
+        },
+        {
+            "name": "The Park Hive IGA",
+            "address": "Shop 1A/1 Macquarie Boulevard",
+            "suburb": "Hammond Park",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.1669551,
+            "longitude": 115.848022,
+            "precision": "street"
+        },
+        {
+            "name": "All Foods Market Cooloongup IGA",
+            "address": "Grange Drive",
+            "suburb": "Cooloongup",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.2991844,
+            "longitude": 115.7584312,
+            "precision": "street"
+        },
+        {
+            "name": "Roleystone Fresh IGA",
+            "address": "21 Jarrah Road",
+            "suburb": "Roleystone",
+            "postcode": "6111",
+            "state": "WA",
+            "latitude": -32.1082463,
+            "longitude": 116.0697006,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Kulin",
+            "address": "5 High Street",
+            "suburb": "Kulin",
+            "postcode": "6365",
+            "state": "WA",
+            "latitude": -32.6689164,
+            "longitude": 118.155206,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Wongan Hills Plus Liquor",
+            "address": "Lot 200",
+            "suburb": "Wongan Hills",
+            "postcode": "6603",
+            "state": "WA",
+            "latitude": -30.8916241,
+            "longitude": 116.7166768,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Local Grocer Bunbury",
+            "address": "Shop 1/10 Mondak Place",
+            "suburb": "Carey Park",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.3487531,
+            "longitude": 115.6572878,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Merriwa",
+            "address": "Shop 5/44 Baltimore Parade",
+            "suburb": "Merriwa",
+            "postcode": "6030",
+            "state": "WA",
+            "latitude": -31.6641641,
+            "longitude": 115.7134936,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Hilton",
+            "address": "285 South Street",
+            "suburb": "Hilton",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.063714,
+            "longitude": 115.781751,
+            "precision": "store"
+        },
+        {
+            "name": "Duncraig Fresh IGA",
+            "address": "Shop 15/50 Marri Road",
+            "suburb": "Duncraig",
+            "postcode": "6023",
+            "state": "WA",
+            "latitude": -31.8314443,
+            "longitude": 115.7694218,
+            "precision": "store"
+        },
+        {
+            "name": "Foodies Market IGA Claremont",
+            "address": "1 Davies Road",
+            "suburb": "Claremont",
+            "postcode": "6017",
+            "state": "WA",
+            "latitude": -31.9728109,
+            "longitude": 115.7817085,
+            "precision": "street"
+        },
+        {
+            "name": "Alkimos Fresh IGA",
+            "address": "Shop 1, Alkimos Gateway, Corner of Marmion Avenue & 2 Graceful Boulevard",
+            "suburb": "Alkimos",
+            "postcode": "6038",
+            "state": "WA",
+            "latitude": -31.6154224,
+            "longitude": 115.6926511,
+            "precision": "street"
+        },
+        {
+            "name": "PK Fresh IGA Plus Liquor",
+            "address": "Warnbro South Ave",
+            "suburb": "Port Kennedy",
+            "postcode": "6172",
+            "state": "WA",
+            "latitude": -32.367213,
+            "longitude": 115.754706,
+            "precision": "store"
+        },
+        {
+            "name": "Wonthella IGA",
+            "address": "252 Fifth Street",
+            "suburb": "Wonthella",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.76525,
+            "longitude": 114.6301827,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Beckenham",
+            "address": "190 William Street",
+            "suburb": "Beckenham",
+            "postcode": "6107",
+            "state": "WA",
+            "latitude": -32.0142042,
+            "longitude": 115.9655108,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Candlewood",
+            "address": "9/45 Candlewood Boulevard",
+            "suburb": "Joondalup",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7283422,
+            "longitude": 115.764633,
+            "precision": "store"
+        },
+        {
+            "name": "All Foods Market Belmont IGA",
+            "address": "40 Belvidere Street",
+            "suburb": "Belmont",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.9464247,
+            "longitude": 115.9403955,
+            "precision": "store"
+        },
+        {
+            "name": "Doubleview Fresh IGA",
+            "address": "187 Scarborough Beach Road",
+            "suburb": "Doubleview",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.8943826,
+            "longitude": 115.7772813,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Three Springs",
+            "address": "92 Railway Road",
+            "suburb": "Three Springs",
+            "postcode": "6519",
+            "state": "WA",
+            "latitude": -29.5382325,
+            "longitude": 115.7676779,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Beverley Plus Liquor",
+            "address": "122 Vincent Street",
+            "suburb": "Beverley",
+            "postcode": "6304",
+            "state": "WA",
+            "latitude": -32.108589,
+            "longitude": 116.925663,
+            "precision": "store"
+        },
+        {
+            "name": "Waikiki IGA",
+            "address": "78 Charthouse Road",
+            "suburb": "Waikiki",
+            "postcode": "6169",
+            "state": "WA",
+            "latitude": -32.3128661,
+            "longitude": 115.7454139,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Mandurah",
+            "address": "Shop 10, 175 Mandurah Terrace",
+            "suburb": "Mandurah",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.5206714,
+            "longitude": 115.7310453,
+            "precision": "store"
+        },
+        {
+            "name": "All Foods Market Kingsley IGA",
+            "address": "6/100 Kingsley Drive",
+            "suburb": "Kingsley",
+            "postcode": "6026",
+            "state": "WA",
+            "latitude": -31.807912,
+            "longitude": 115.789864,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Baldivis",
+            "address": "Shop 1, 61 Makybe Drive",
+            "suburb": "Baldivis",
+            "postcode": "6171",
+            "state": "WA",
+            "latitude": -32.3410797,
+            "longitude": 115.8184185,
+            "precision": "street"
+        },
+        {
+            "name": "Taylor Road IGA",
+            "address": "152 Stirling Highway (corner Taylor Road)",
+            "suburb": "Nedlands",
+            "postcode": "6009",
+            "state": "WA",
+            "latitude": -31.9802508,
+            "longitude": 115.7973986,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Seascapes",
+            "address": "141 Boardwalk Boulevard",
+            "suburb": "Halls Head",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.55378,
+            "longitude": 115.678507,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Local Grocer Bull Creek",
+            "address": "8/118 Parry Avenue",
+            "suburb": "Bull Creek",
+            "postcode": "6149",
+            "state": "WA",
+            "latitude": -32.057233,
+            "longitude": 115.864625,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Osborne Park",
+            "address": "212 Main Street",
+            "suburb": "Osborne Park",
+            "postcode": "6017",
+            "state": "WA",
+            "latitude": -31.897678,
+            "longitude": 115.828754,
+            "precision": "store"
+        },
+        {
+            "name": "The Market Place Mt Lawley IGA",
+            "address": "629 Beaufort Street",
+            "suburb": "Mount Lawley",
+            "postcode": "6050",
+            "state": "WA",
+            "latitude": -31.9349931,
+            "longitude": 115.871463,
+            "precision": "store"
+        },
+        {
+            "name": "Maylands IGA",
+            "address": "238 Guildford Road",
+            "suburb": "Maylands",
+            "postcode": "6051",
+            "state": "WA",
+            "latitude": -31.9302452,
+            "longitude": 115.8959565,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Heathridge",
+            "address": "89 Caridean Street",
+            "suburb": "Heathridge",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7621869,
+            "longitude": 115.7675163,
+            "precision": "street"
+        },
+        {
+            "name": "Huntingdale IGA",
+            "address": "Shop 1/5 Pipit Close",
+            "suburb": "Huntingdale",
+            "postcode": "6110",
+            "state": "WA",
+            "latitude": -32.0819239,
+            "longitude": 115.9674809,
+            "precision": "store"
+        },
+        {
+            "name": "Queens IGA",
+            "address": "79 Durlacher Street",
+            "suburb": "Geraldton",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.7737158,
+            "longitude": 114.6139809,
+            "precision": "store"
+        },
+        {
+            "name": "Progressive Supa IGA Busselton",
+            "address": "30 Kent Street",
+            "suburb": "Busselton",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.6507811,
+            "longitude": 115.3426523,
+            "precision": "address"
+        },
+        {
+            "name": "Ningaloo Harvest IGA",
+            "address": "Cnr Ross Street & Maidstone Cres",
+            "suburb": "Exmouth",
+            "postcode": "6707",
+            "state": "WA",
+            "latitude": -21.9307868,
+            "longitude": 114.1229681,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Kalbarri",
+            "address": "47-49 Grey Street",
+            "suburb": "Kalbarri",
+            "postcode": "6536",
+            "state": "WA",
+            "latitude": -27.7037781,
+            "longitude": 114.1683953,
+            "precision": "store"
+        },
+        {
+            "name": "Hopetoun IGA Veal Street",
+            "address": "30 Veal St",
+            "suburb": "Hopetoun",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -33.9459051,
+            "longitude": 120.1263592,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Balga",
+            "address": "108 Princess Road",
+            "suburb": "Balga",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.8561756,
+            "longitude": 115.83806,
+            "precision": "store"
+        },
+        {
+            "name": "Tucker Fresh IGA Dalkeith",
+            "address": "81 Waratah Avenue",
+            "suburb": "Dalkeith",
+            "postcode": "6009",
+            "state": "WA",
+            "latitude": -31.9944499,
+            "longitude": 115.7983929,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Quinn's Rocks Fresh",
+            "address": "Quinns Rock Shopping Centre",
+            "suburb": "Quinns Rocks",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.6723085,
+            "longitude": 115.7077782,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Spencer Park Albany",
+            "address": "1 Hardie Road",
+            "suburb": "Albany",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -35.002743,
+            "longitude": 117.9025255,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Kiara",
+            "address": "Cnr Aussat Drive",
+            "suburb": "Kiara",
+            "postcode": "6054",
+            "state": "WA",
+            "latitude": -31.8863665,
+            "longitude": 115.9372292,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Kojonup",
+            "address": "116 Albany Highway",
+            "suburb": "Kojonup",
+            "postcode": "6395",
+            "state": "WA",
+            "latitude": -33.834493,
+            "longitude": 117.159222,
+            "precision": "store"
+        },
+        {
+            "name": "Hambley's IGA",
+            "address": "193 Sevenoaks Street",
+            "suburb": "Queens Park",
+            "postcode": "6107",
+            "state": "WA",
+            "latitude": -32.0078472,
+            "longitude": 115.9379555,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Dunsborough",
+            "address": "5/42 Dunn Bay Road",
+            "suburb": "Dunsborough",
+            "postcode": "6281",
+            "state": "WA",
+            "latitude": -33.6146031,
+            "longitude": 115.1093404,
+            "precision": "street"
+        },
+        {
+            "name": "Captain Stirling IGA",
+            "address": "Cnr Florence Rd & Stirling Hwy",
+            "suburb": "Nedlands",
+            "postcode": "6009",
+            "state": "WA",
+            "latitude": -31.9826185,
+            "longitude": 115.8038741,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Mullaloo",
+            "address": "1/11 Koorana Road",
+            "suburb": "Mullaloo",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7796535,
+            "longitude": 115.7476168,
+            "precision": "street"
+        },
+        {
+            "name": "Sanderson Road IGA",
+            "address": "Cnr Sanderson & Willoughby Rds",
+            "suburb": "Lesmurdie",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.0056818,
+            "longitude": 116.0453216,
+            "precision": "store"
+        },
+        {
+            "name": "The Stables IGA Bridgetown",
+            "address": "109 Hampton Street",
+            "suburb": "Bridgetown",
+            "postcode": "6255",
+            "state": "WA",
+            "latitude": -33.959439,
+            "longitude": 116.136499,
+            "precision": "store"
+        },
+        {
+            "name": "Helena Valley IGA",
+            "address": "1 Torquata Boulevard",
+            "suburb": "Helena Valley",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.9156695,
+            "longitude": 116.0288814,
+            "precision": "store"
+        },
+        {
+            "name": "IGA Beechboro",
+            "address": "161 Amazon Drive",
+            "suburb": "Beechboro",
+            "postcode": "6063",
+            "state": "WA",
+            "latitude": -31.8671742,
+            "longitude": 115.9291992,
+            "precision": "address"
+        },
+        {
+            "name": "IGA The Beach Rock",
+            "address": "15-17 Railway Terrace & Cnr Parkin St",
+            "suburb": "Rockingham",
+            "postcode": "6168",
+            "state": "WA",
+            "latitude": -32.2769286,
+            "longitude": 115.7290751,
+            "precision": "store"
+        },
+        {
+            "name": "Progressive Supa IGA Armadale",
+            "address": "42 Fourth Road",
+            "suburb": "Armadale",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -32.1546802,
+            "longitude": 116.0144889,
+            "precision": "street"
+        },
+        {
+            "name": "IGA Kellerberrin",
+            "address": "62 Massingham Street",
+            "suburb": "Kellerberrin",
+            "postcode": null,
+            "state": "WA",
+            "latitude": -31.6339442,
+            "longitude": 117.7191303,
+            "precision": "store"
+        },
+        {
+            "name": "Carnarvon Fresh IGA",
+            "address": "427 Robinson Street",
+            "suburb": "Carnarvon",
+            "postcode": "6701",
+            "state": "WA",
+            "latitude": -24.866334,
+            "longitude": 113.684987,
+            "precision": "store"
+        }
+    ]
+}

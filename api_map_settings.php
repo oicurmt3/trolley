@@ -6,6 +6,7 @@
  *   { "greyMarkerAgeDays": 0 }
  *
  * 0 means report markers always use the normal pin.
+ * A positive value shows reports that old, or older, as a red dot.
  */
 
 declare(strict_types=1);

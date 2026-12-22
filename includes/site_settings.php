@@ -20,7 +20,7 @@ function ensure_site_settings_table(PDO $db): void
 }
 
 /**
- * Days after which a report marker becomes a grey dot.
+ * Days after which a report marker becomes a red dot.
  * 0 means every report keeps its normal marker.
  */
 function get_grey_marker_age_days(PDO $db): int

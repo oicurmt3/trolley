@@ -1,6 +1,6 @@
 /**
  * Shared report-marker ageing for trolley maps.
- * Reports at or older than the admin day count render as a grey dot.
+ * Reports at or older than the admin day count render as a red dot.
  */
 (function (global) {
     'use strict';
@@ -15,7 +15,7 @@
         style.textContent =
             '.aged-trolley-marker{background:transparent;border:0;}' +
             '.aged-trolley-marker span{display:block;width:12px;height:12px;border-radius:50%;' +
-            'background:#8a8f98;border:2px solid #fff;box-shadow:0 0 2px rgba(0,0,0,0.45);box-sizing:border-box;}';
+            'background:#d32f2f;border:2px solid #fff;box-shadow:0 0 2px rgba(0,0,0,0.45);box-sizing:border-box;}';
         document.head.appendChild(style);
     }
 

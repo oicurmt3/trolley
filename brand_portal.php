@@ -301,7 +301,7 @@ if ($account) {
 
     <!-- Map -->
     <div id="map"></div>
-    <div id="aged-marker-legend" class="aged-marker-legend" hidden>Grey dots are reports at least <span id="aged-marker-days">0</span> days old.</div>
+    <div id="aged-marker-legend" class="aged-marker-legend" hidden>Red dots are reports at least <span id="aged-marker-days">0</span> days old.</div>
     <?php if ($baseBrand === 'IGA'): ?>
     <div class="map-legend" aria-hidden="false">
         <span><i class="legend-report-dot"></i> Trolley report</span>

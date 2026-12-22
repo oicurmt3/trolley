@@ -703,7 +703,7 @@ if ($isAuthenticated && isset($_GET['action'])) {
             'status' => 'success',
             'message' => $days === 0
                 ? 'Normal markers will be used for every report.'
-                : 'Reports ' . $days . ' day' . ($days === 1 ? '' : 's') . ' old or more will show as a grey dot.',
+                : 'Reports ' . $days . ' day' . ($days === 1 ? '' : 's') . ' old or more will show as a red dot.',
             'greyMarkerAgeDays' => $days,
         ]);
         exit;
@@ -1002,7 +1002,7 @@ if ($isAuthenticated && isset($_GET['action'])) {
     <div class="tab-content" id="tab-logs">
         <h2>Map markers</h2>
         <form class="map-age-setting" id="map-age-form">
-            <label for="grey-marker-age-days">Show a grey dot when a report is this many days old</label>
+            <label for="grey-marker-age-days">Show a red dot when a report is this many days old</label>
             <input type="number" id="grey-marker-age-days" name="grey_marker_age_days" min="0" max="3650" step="1" value="0" inputmode="numeric">
             <button type="submit">Save</button>
         </form>

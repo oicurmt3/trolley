@@ -1,0 +1,549 @@
+{
+    "generated": "2026-12-22",
+    "source": "Pantry Partner Western Australia supermarket directory, ALDI stores listed on https://pantrypartner.com.au/supermarkets/wa town pages. Addresses and WGS84 map pins were read from those public pages on 2026-12-22.",
+    "state": "WA",
+    "count": 54,
+    "geocoded": 54,
+    "stores": [
+        {
+            "name": "ALDI Albany",
+            "address": "70-80 Albany Highway",
+            "suburb": "Albany",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -35.01812,
+            "longitude": 117.8816,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Armadale",
+            "address": "1270 Armadale Road",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.148212,
+            "longitude": 115.987634,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Armadale",
+            "address": "224 Jull Street",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.15341,
+            "longitude": 116.01565,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Australind",
+            "address": "5 Mardo Avenue",
+            "suburb": "Australind",
+            "postcode": "6233",
+            "state": "WA",
+            "latitude": -33.28072,
+            "longitude": 115.71568,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Baldivis",
+            "address": "26 Safety Bay Road",
+            "suburb": "Baldivis",
+            "postcode": "6171",
+            "state": "WA",
+            "latitude": -32.33315,
+            "longitude": 115.81643,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Banksia Grove",
+            "address": "3 Jewel Way",
+            "suburb": "Banksia Grove",
+            "postcode": "6031",
+            "state": "WA",
+            "latitude": -31.70495,
+            "longitude": 115.80142,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Beechboro",
+            "address": "161 Altone Park Road",
+            "suburb": "Beechboro",
+            "postcode": "6063",
+            "state": "WA",
+            "latitude": -31.8704,
+            "longitude": 115.94583,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Beeliar",
+            "address": "283 Beeliar Drive",
+            "suburb": "Beeliar",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.12638,
+            "longitude": 115.79843,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Bunbury",
+            "address": "9 Edward Street",
+            "suburb": "Bunbury",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.32834,
+            "longitude": 115.63895,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Busselton",
+            "address": "West Street",
+            "suburb": "Busselton",
+            "postcode": "6280",
+            "state": "WA",
+            "latitude": -33.655508,
+            "longitude": 115.340987,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Butler",
+            "address": "77 Butler Boulevard",
+            "suburb": "Butler",
+            "postcode": "6036",
+            "state": "WA",
+            "latitude": -31.63796,
+            "longitude": 115.69631,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Byford",
+            "address": "845 South Western Highway",
+            "suburb": "Byford",
+            "postcode": "6122",
+            "state": "WA",
+            "latitude": -32.21994,
+            "longitude": 116.0084,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Camillo",
+            "address": "131 Westfield Road",
+            "suburb": "Camillo",
+            "postcode": "6111",
+            "state": "WA",
+            "latitude": -32.11931,
+            "longitude": 116.00115,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Cannington",
+            "address": "1383 Albany Highway",
+            "suburb": "Cannington",
+            "postcode": "6107",
+            "state": "WA",
+            "latitude": -32.02165,
+            "longitude": 115.93661,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Clarkson",
+            "address": "36 Ocean Keys Boulevard",
+            "suburb": "Clarkson",
+            "postcode": "6030",
+            "state": "WA",
+            "latitude": -31.69087,
+            "longitude": 115.71763,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Cloverdale",
+            "address": "227 Belmont Avenue",
+            "suburb": "Cloverdale",
+            "postcode": "6105",
+            "state": "WA",
+            "latitude": -31.96577,
+            "longitude": 115.93502,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Currambine",
+            "address": "86 Delamere Avenue",
+            "suburb": "Currambine",
+            "postcode": "6028",
+            "state": "WA",
+            "latitude": -31.74119,
+            "longitude": 115.74107,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Dalyellup",
+            "address": "8 Portobello Road",
+            "suburb": "Dalyellup",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.397923,
+            "longitude": 115.633851,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI East Victoria Park",
+            "address": "1009,1013 Albany Highway",
+            "suburb": "East Victoria Park",
+            "postcode": "6101",
+            "state": "WA",
+            "latitude": -31.99232,
+            "longitude": 115.91095,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Ellenbrook",
+            "address": "Pinaster Parade",
+            "suburb": "Ellenbrook",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.781949,
+            "longitude": 115.974169,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Halls Head",
+            "address": "14 Guava Way",
+            "suburb": "Halls Head",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.54769,
+            "longitude": 115.70244,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Harrisdale",
+            "address": "Yellowwood Avenue",
+            "suburb": "Harrisdale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.12646,
+            "longitude": 115.92696,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Hillarys",
+            "address": "Banks Avenue",
+            "suburb": "Hillarys",
+            "postcode": "6025",
+            "state": "WA",
+            "latitude": -31.797333,
+            "longitude": 115.74803,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Inglewood",
+            "address": "Beaufort Street",
+            "suburb": "Inglewood",
+            "postcode": "6052",
+            "state": "WA",
+            "latitude": -31.92094,
+            "longitude": 115.88715,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Innaloo",
+            "address": "Ellen Stirling Boulevard",
+            "suburb": "Innaloo",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.90062,
+            "longitude": 115.80015,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Joondalup",
+            "address": "420 Joondalup Drive",
+            "suburb": "Joondalup",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.74403,
+            "longitude": 115.7683,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Kalamunda",
+            "address": "17 Mead Street",
+            "suburb": "Kalamunda",
+            "postcode": "6076",
+            "state": "WA",
+            "latitude": -31.97352,
+            "longitude": 116.05824,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Kardinya",
+            "address": "17 South Street",
+            "suburb": "Kardinya",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.067295,
+            "longitude": 115.818496,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Karrinyup",
+            "address": "200 Karrinyup Road",
+            "suburb": "Karrinyup",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.8773,
+            "longitude": 115.77734,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Kwinana",
+            "address": "32 Meares Avenue",
+            "suburb": "Kwinana",
+            "postcode": "6167",
+            "state": "WA",
+            "latitude": -32.24352,
+            "longitude": 115.81527,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Lakelands",
+            "address": "Barrine Road",
+            "suburb": "Lakelands",
+            "postcode": "6180",
+            "state": "WA",
+            "latitude": -32.47145,
+            "longitude": 115.76127,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Madeley",
+            "address": "168 Wanneroo Road",
+            "suburb": "Madeley",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.81698,
+            "longitude": 115.82291,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Mandurah",
+            "address": "2 Aldgate Street",
+            "suburb": "Mandurah",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.53213,
+            "longitude": 115.73303,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Midland",
+            "address": "274 Great Eastern Highway",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.88992,
+            "longitude": 116.0128,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Mirrabooka",
+            "address": "43 Yirrigan Drive",
+            "suburb": "Mirrabooka",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.87094,
+            "longitude": 115.86147,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Morley",
+            "address": "4 Collier Road",
+            "suburb": "Morley",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.89941,
+            "longitude": 115.90027,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Mundaring",
+            "address": "22 - 24 Hartung Street",
+            "suburb": "Mundaring",
+            "postcode": "6073",
+            "state": "WA",
+            "latitude": -31.90054,
+            "longitude": 116.16501,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Northam",
+            "address": "10 Beamish Avenue",
+            "suburb": "Northam",
+            "postcode": "6401",
+            "state": "WA",
+            "latitude": -31.65737,
+            "longitude": 116.67057,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Rockingham",
+            "address": "10 Robinson Road",
+            "suburb": "Rockingham",
+            "postcode": "6168",
+            "state": "WA",
+            "latitude": -32.2878,
+            "longitude": 115.74269,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Secret Harbour",
+            "address": "420 Secret Harbour Blvd",
+            "suburb": "Secret Harbour",
+            "postcode": "6173",
+            "state": "WA",
+            "latitude": -32.40875,
+            "longitude": 115.7592,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI South Fremantle",
+            "address": "219 / 24 Hampton Road",
+            "suburb": "South Fremantle",
+            "postcode": "6162",
+            "state": "WA",
+            "latitude": -32.07418,
+            "longitude": 115.75843,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI South Lake",
+            "address": "620 North Lake Road",
+            "suburb": "South Lake",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.10644,
+            "longitude": 115.82829,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Southern River",
+            "address": "346 Warton Road",
+            "suburb": "Southern River",
+            "postcode": "6110",
+            "state": "WA",
+            "latitude": -32.0906,
+            "longitude": 115.94256,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Spearwood",
+            "address": "Burgundy Crescent",
+            "suburb": "Spearwood",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.096127,
+            "longitude": 115.784615,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Success",
+            "address": "816 Beeliar Drive",
+            "suburb": "Success",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.13249,
+            "longitude": 115.8575,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Thornlie",
+            "address": "115 Murdoch Road",
+            "suburb": "Thornlie",
+            "postcode": "6108",
+            "state": "WA",
+            "latitude": -32.06874,
+            "longitude": 115.95057,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Waikiki",
+            "address": "Gnangara Drive",
+            "suburb": "Waikiki",
+            "postcode": "6169",
+            "state": "WA",
+            "latitude": -32.3144,
+            "longitude": 115.75439,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Wanneroo",
+            "address": "Wanneroo Road",
+            "suburb": "Wanneroo",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.751982,
+            "longitude": 115.805898,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Warwick",
+            "address": "Cnr Erindale Road, Beach Road",
+            "suburb": "Warwick",
+            "postcode": "6024",
+            "state": "WA",
+            "latitude": -31.84369,
+            "longitude": 115.81115,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Wattle Grove",
+            "address": "338 Hale Road",
+            "suburb": "Wattle Grove",
+            "postcode": "6107",
+            "state": "WA",
+            "latitude": -31.99987,
+            "longitude": 115.98487,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Willetton",
+            "address": "45 Burrendah Boulevard",
+            "suburb": "Willetton",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.05753,
+            "longitude": 115.87963,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Wonthella",
+            "address": "46 North West Coastal Highway",
+            "suburb": "Wonthella",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.77673,
+            "longitude": 114.6269,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Yanchep",
+            "address": "2 Kakadu Road",
+            "suburb": "Yanchep",
+            "postcode": "6035",
+            "state": "WA",
+            "latitude": -31.54809,
+            "longitude": 115.64061,
+            "precision": "store"
+        },
+        {
+            "name": "ALDI Yokine",
+            "address": "6 Wanneroo Road",
+            "suburb": "Yokine",
+            "postcode": "6060",
+            "state": "WA",
+            "latitude": -31.91096,
+            "longitude": 115.84682,
+            "precision": "store"
+        }
+    ]
+}

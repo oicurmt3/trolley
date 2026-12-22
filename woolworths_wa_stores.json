@@ -1,0 +1,1179 @@
+{
+    "generated": "2026-12-22",
+    "source": "Pantry Partner Western Australia supermarket directory, Woolworths stores listed on https://pantrypartner.com.au/supermarkets/wa town pages. Addresses and WGS84 map pins were read from those public pages on 2026-12-22.",
+    "state": "WA",
+    "count": 117,
+    "geocoded": 117,
+    "stores": [
+        {
+            "name": "Woolworths Albany Chester Pass",
+            "address": "Cnr Chester Pass and Catalina Roads",
+            "suburb": "Albany",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -34.990395,
+            "longitude": 117.877297,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Albany Dog Rock",
+            "address": "Dog Rock S/c, Lockyer Avenue",
+            "suburb": "Albany",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -35.019337,
+            "longitude": 117.884248,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Alexander Heights",
+            "address": "Cnr Mirrabooka Avenue and Griffon Way",
+            "suburb": "Alexander Heights",
+            "postcode": "6064",
+            "state": "WA",
+            "latitude": -31.829369,
+            "longitude": 115.853597,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Armadale",
+            "address": "Cnr Neerigen St and Orchard Ave",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.149454,
+            "longitude": 116.014817,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Harvest Lakes",
+            "address": "80 Lyon Road",
+            "suburb": "Atwell",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.156883,
+            "longitude": 115.860326,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Treendale",
+            "address": "10 Ditchingham Pl",
+            "suburb": "Australind",
+            "postcode": "6233",
+            "state": "WA",
+            "latitude": -33.28299,
+            "longitude": 115.741071,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Aveley",
+            "address": "Cnr Millhouse Rd and Edgerton Drive",
+            "suburb": "Aveley",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.777863,
+            "longitude": 115.987528,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Balcatta",
+            "address": "732 Karrinyup Rd",
+            "suburb": "Balcatta",
+            "postcode": "6021",
+            "state": "WA",
+            "latitude": -31.889287,
+            "longitude": 115.821137,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Baldivis",
+            "address": "Cnr Settlers and Safety Bay Rd",
+            "suburb": "Baldivis",
+            "postcode": "6171",
+            "state": "WA",
+            "latitude": -32.333508,
+            "longitude": 115.816135,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Baldivis North",
+            "address": "114 Amazon Drive",
+            "suburb": "Baldivis",
+            "postcode": "6171",
+            "state": "WA",
+            "latitude": -32.313039,
+            "longitude": 115.814182,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Ballajura Central",
+            "address": "Glenview Marketplace, 5 Hamelin Dr",
+            "suburb": "Ballajura",
+            "postcode": "6066",
+            "state": "WA",
+            "latitude": -31.84655,
+            "longitude": 115.906847,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Banksia Grove",
+            "address": "81 Ghostgum Bvd",
+            "suburb": "Banksia Grove",
+            "postcode": "6031",
+            "state": "WA",
+            "latitude": -31.704391,
+            "longitude": 115.80233,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Albany Bayonet Head",
+            "address": "206 Lower King Road",
+            "suburb": "Bayonet Head",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -34.982551,
+            "longitude": 117.922589,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Beechboro",
+            "address": "161 Altone Road",
+            "suburb": "Beechboro",
+            "postcode": "6063",
+            "state": "WA",
+            "latitude": -31.869632,
+            "longitude": 115.945743,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Beldon",
+            "address": "3 Gunter Grove Cnr Marmion Avenue",
+            "suburb": "Beldon",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.776794,
+            "longitude": 115.755875,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Bennett Springs",
+            "address": "131 Bridgeman Dr",
+            "suburb": "Bennett Springs",
+            "postcode": "6063",
+            "state": "WA",
+            "latitude": -31.859219,
+            "longitude": 115.926016,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Bentley",
+            "address": "1140 Albany Highway",
+            "suburb": "Bentley",
+            "postcode": "6102",
+            "state": "WA",
+            "latitude": -32.002199,
+            "longitude": 115.921246,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Booragoon",
+            "address": "Garden City S/c, 125 Riseley Street",
+            "suburb": "Booragoon",
+            "postcode": "6154",
+            "state": "WA",
+            "latitude": -32.033293,
+            "longitude": 115.834524,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Broome",
+            "address": "Broome Boulevard S/c, 106 Frederick St",
+            "suburb": "Broome",
+            "postcode": "6725",
+            "state": "WA",
+            "latitude": -17.952535,
+            "longitude": 122.228329,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Bullcreek",
+            "address": "44 Benningfield Rd",
+            "suburb": "Bull Creek",
+            "postcode": "6149",
+            "state": "WA",
+            "latitude": -32.064354,
+            "longitude": 115.857691,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Bullsbrook",
+            "address": "Cnr Spitfire St and Wylde Boulevard",
+            "suburb": "Bullsbrook",
+            "postcode": "6084",
+            "state": "WA",
+            "latitude": -31.672501,
+            "longitude": 116.035216,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Bunbury Forum",
+            "address": "Lot 63 Sandridge Road",
+            "suburb": "Bunbury",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.336817,
+            "longitude": 115.660018,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Busselton Kent St",
+            "address": "65 Kent St",
+            "suburb": "Busselton",
+            "postcode": "6280",
+            "state": "WA",
+            "latitude": -33.649177,
+            "longitude": 115.345379,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Butler",
+            "address": "Cnr Butler Bvd and Exmouth Dr",
+            "suburb": "Butler",
+            "postcode": "6036",
+            "state": "WA",
+            "latitude": -31.637021,
+            "longitude": 115.699038,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Byford Town Centre",
+            "address": "34 Abernethy Rd",
+            "suburb": "Byford",
+            "postcode": "6122",
+            "state": "WA",
+            "latitude": -32.221936,
+            "longitude": 116.004538,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Cannington",
+            "address": "1382 Albany Highway",
+            "suburb": "Cannington",
+            "postcode": "6107",
+            "state": "WA",
+            "latitude": -32.017353,
+            "longitude": 115.939792,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Livingston",
+            "address": "13 Nicholson Road",
+            "suburb": "Canningvale",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.085628,
+            "longitude": 115.91609,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Carnarvon",
+            "address": "55 Robinson St",
+            "suburb": "Carnarvon",
+            "postcode": "6701",
+            "state": "WA",
+            "latitude": -24.88213,
+            "longitude": 113.65737,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Carramar",
+            "address": "Cnr Joondalup and Cheriton Drive",
+            "suburb": "Carramar",
+            "postcode": "6031",
+            "state": "WA",
+            "latitude": -31.711825,
+            "longitude": 115.788757,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Clarkson",
+            "address": "19 Neerabup Road",
+            "suburb": "Clarkson",
+            "postcode": "6030",
+            "state": "WA",
+            "latitude": -31.693227,
+            "longitude": 115.716747,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Belmont",
+            "address": "Cnr Wright and Abernethy Roads",
+            "suburb": "Cloverdale",
+            "postcode": "6105",
+            "state": "WA",
+            "latitude": -31.963288,
+            "longitude": 115.935159,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Collie",
+            "address": "Lot 534 Johnstone Street",
+            "suburb": "Collie",
+            "postcode": "6225",
+            "state": "WA",
+            "latitude": -33.35819,
+            "longitude": 116.154719,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Coolbellup",
+            "address": "1 Waverley Rd",
+            "suburb": "Coolbellup",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.08113,
+            "longitude": 115.80717,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Cottesloe",
+            "address": "460 Stirling Highway",
+            "suburb": "Cottesloe",
+            "postcode": "6011",
+            "state": "WA",
+            "latitude": -31.99845,
+            "longitude": 115.764018,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Currambine",
+            "address": "1244 Marmion Ave",
+            "suburb": "Currambine",
+            "postcode": "6028",
+            "state": "WA",
+            "latitude": -31.741626,
+            "longitude": 115.740023,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Dalyellup",
+            "address": "Cnr Norton Prom and Bussell Hwy",
+            "suburb": "Dalyellup",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.398093,
+            "longitude": 115.634528,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Dayton",
+            "address": "29 Repton Street",
+            "suburb": "Dayton",
+            "postcode": "6055",
+            "state": "WA",
+            "latitude": -31.848924,
+            "longitude": 115.968062,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Derby",
+            "address": "131-135 Loch Street",
+            "suburb": "Derby",
+            "postcode": "6728",
+            "state": "WA",
+            "latitude": -17.308956,
+            "longitude": 123.646428,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Dianella",
+            "address": "360-366 Grand Promenade",
+            "suburb": "Dianella",
+            "postcode": "6059",
+            "state": "WA",
+            "latitude": -31.895123,
+            "longitude": 115.872082,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Dunsborough",
+            "address": "52 Dunn Bay Rd",
+            "suburb": "Dunsborough",
+            "postcode": "6281",
+            "state": "WA",
+            "latitude": -33.61676,
+            "longitude": 115.10472,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Eaton Fair",
+            "address": "Cnr Eaton and Recreation Drives",
+            "suburb": "Eaton",
+            "postcode": "6232",
+            "state": "WA",
+            "latitude": -33.318903,
+            "longitude": 115.71562,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Eglinton",
+            "address": "1K Imperial Entrance",
+            "suburb": "Eglinton",
+            "postcode": "6034",
+            "state": "WA",
+            "latitude": -31.59,
+            "longitude": 115.67,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Ellenbrook",
+            "address": "11 Main St",
+            "suburb": "Ellenbrook",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.782918,
+            "longitude": 115.968445,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Ellenbrook North",
+            "address": "80 Maffina Parade",
+            "suburb": "Ellenbrook",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.764656,
+            "longitude": 115.986797,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Esperance",
+            "address": "Esperance Blvd S/c, Forrest Street",
+            "suburb": "Esperance",
+            "postcode": "6450",
+            "state": "WA",
+            "latitude": -33.858236,
+            "longitude": 121.890847,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Miami Plaza",
+            "address": "Cnr Mercedes Avenue and Old Coast Rd",
+            "suburb": "Falcon",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.583673,
+            "longitude": 115.661535,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Floreat",
+            "address": "Floreat Forum, 1 Howtree Place",
+            "suburb": "Floreat",
+            "postcode": "6014",
+            "state": "WA",
+            "latitude": -31.939312,
+            "longitude": 115.792454,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Forrestfield",
+            "address": "20 Strelitzia Ave, Cnr Hale Rd",
+            "suburb": "Forrestfield",
+            "postcode": "6058",
+            "state": "WA",
+            "latitude": -31.986654,
+            "longitude": 116.008142,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Geraldton",
+            "address": "54 Sanford St",
+            "suburb": "Geraldton",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.774261,
+            "longitude": 114.611124,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Hammond Park",
+            "address": "490 Wattleup Rd",
+            "suburb": "Hammond Park",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.16853,
+            "longitude": 115.8504,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Harrisdale",
+            "address": "Cnr Nicholson Rd and Yellowwood Ave",
+            "suburb": "Harrisdale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.127495,
+            "longitude": 115.926133,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Sienna Wood",
+            "address": "10 Daintree St",
+            "suburb": "Hilbert",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.164171,
+            "longitude": 115.976248,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Whitfords City",
+            "address": "470 Whitford Ave",
+            "suburb": "Hillarys",
+            "postcode": "6025",
+            "state": "WA",
+            "latitude": -31.797326,
+            "longitude": 115.747217,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Hocking",
+            "address": "100 Gungurru Ave",
+            "suburb": "Hocking",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.769053,
+            "longitude": 115.819606,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Inglewood",
+            "address": "861 Beaufort St",
+            "suburb": "Inglewood",
+            "postcode": "6052",
+            "state": "WA",
+            "latitude": -31.92244,
+            "longitude": 115.88393,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Innaloo",
+            "address": "384 Scarborough Beach Road",
+            "suburb": "Innaloo",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.900425,
+            "longitude": 115.799766,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Joondalup",
+            "address": "420 Joondalup Drive",
+            "suburb": "Joondalup",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.743089,
+            "longitude": 115.766952,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Kalamunda",
+            "address": "123 Canning Road",
+            "suburb": "Kalamunda",
+            "postcode": "6076",
+            "state": "WA",
+            "latitude": -31.984399,
+            "longitude": 116.065035,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Kalgoorlie",
+            "address": "Kalgoorlie Plaza S/c, 340 Hannan St",
+            "suburb": "Kalgoorlie",
+            "postcode": "6430",
+            "state": "WA",
+            "latitude": -30.74995,
+            "longitude": 121.469273,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Kambalda",
+            "address": "Kambalda S/c, Bluebush Road",
+            "suburb": "Kambalda West",
+            "postcode": "6442",
+            "state": "WA",
+            "latitude": -31.210785,
+            "longitude": 121.621377,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Singleton",
+            "address": "Cnr Mandurah Rd and Redwood Ave",
+            "suburb": "Karnup",
+            "postcode": "6176",
+            "state": "WA",
+            "latitude": -32.447645,
+            "longitude": 115.764128,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Karratha",
+            "address": "Centro Karratha, Welcome Road",
+            "suburb": "Karratha",
+            "postcode": "6714",
+            "state": "WA",
+            "latitude": -20.734164,
+            "longitude": 116.847123,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Karrinyup",
+            "address": "200 Karrinyup Road",
+            "suburb": "Karrinyup",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.877603,
+            "longitude": 115.778603,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Katanning",
+            "address": "Clive Street",
+            "suburb": "Katanning",
+            "postcode": "6317",
+            "state": "WA",
+            "latitude": -33.692346,
+            "longitude": 117.554467,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Kelmscott",
+            "address": "2889 Albany Highway",
+            "suburb": "Kelmscott",
+            "postcode": "6111",
+            "state": "WA",
+            "latitude": -32.116569,
+            "longitude": 116.014794,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Kwinana",
+            "address": "4 Chisham Ave",
+            "suburb": "Kwinana",
+            "postcode": "6167",
+            "state": "WA",
+            "latitude": -32.246465,
+            "longitude": 115.815333,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Maddington",
+            "address": "43 Attfield Street",
+            "suburb": "Maddington",
+            "postcode": "6109",
+            "state": "WA",
+            "latitude": -32.054382,
+            "longitude": 115.978752,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Kingsway",
+            "address": "Cnr Wanneroo Rd And Hepburn Ave",
+            "suburb": "Madeley",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.818617,
+            "longitude": 115.822483,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Mandurah Central",
+            "address": "8 Smart Street",
+            "suburb": "Mandurah",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.533064,
+            "longitude": 115.720517,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Mandurah Forum",
+            "address": "330 Pinjarra Road",
+            "suburb": "Mandurah",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.534708,
+            "longitude": 115.74184,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Mandurah Greenfields",
+            "address": "2 Eaglemont St",
+            "suburb": "Mandurah",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.520998,
+            "longitude": 115.752079,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Manjimup",
+            "address": "93 - 101 Mottram St",
+            "suburb": "Manjimup",
+            "postcode": "6258",
+            "state": "WA",
+            "latitude": -34.239195,
+            "longitude": 116.148888,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Margaret River",
+            "address": "Cnr Town View Terrace and Willmot Ave",
+            "suburb": "Margaret River",
+            "postcode": "6285",
+            "state": "WA",
+            "latitude": -33.950828,
+            "longitude": 115.075918,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Midland Centrepoint",
+            "address": "309 Great Eastern Highway",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.890767,
+            "longitude": 116.002123,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Midland Gate",
+            "address": "274 Great Eastern Hwy",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.889711,
+            "longitude": 116.009016,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Midvale",
+            "address": "227 Morrison Road",
+            "suburb": "Midvale",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.88522,
+            "longitude": 116.0309,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Mirrabooka",
+            "address": "43 Yirrigan Drive",
+            "suburb": "Mirrabooka",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.86984,
+            "longitude": 115.861092,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Morley",
+            "address": "4 Collier Rd",
+            "suburb": "Morley",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.898692,
+            "longitude": 115.899721,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Mt Hawthorn",
+            "address": "Cnr Flinders St and Scarborough Beach Rd",
+            "suburb": "Mount Hawthorn",
+            "postcode": "6016",
+            "state": "WA",
+            "latitude": -31.921256,
+            "longitude": 115.839391,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Mount Pleasant (WA)",
+            "address": "37 - 39 Reynolds Rd",
+            "suburb": "Mount Pleasant",
+            "postcode": "6153",
+            "state": "WA",
+            "latitude": -32.01648,
+            "longitude": 115.84319,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Mundaring",
+            "address": "Cnr Mann St and Great Eastern Hwy",
+            "suburb": "Mundaring",
+            "postcode": "6073",
+            "state": "WA",
+            "latitude": -31.901362,
+            "longitude": 116.164425,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Nedlands",
+            "address": "80 Stirling Highway",
+            "suburb": "Nedlands",
+            "postcode": "6009",
+            "state": "WA",
+            "latitude": -31.980199,
+            "longitude": 115.797159,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Newman",
+            "address": "Hilditch Avenue",
+            "suburb": "Newman",
+            "postcode": "6753",
+            "state": "WA",
+            "latitude": -23.356725,
+            "longitude": 119.732073,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Noranda",
+            "address": "Cnr Benara Road and Mcgilvary Street",
+            "suburb": "Noranda",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.876786,
+            "longitude": 115.895352,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Port Coogee",
+            "address": "6 Calyspo Parade",
+            "suburb": "North Coogee",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.103434,
+            "longitude": 115.762696,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Northam",
+            "address": "165 Fitzgerald Street",
+            "suburb": "Northam",
+            "postcode": "6401",
+            "state": "WA",
+            "latitude": -31.653459,
+            "longitude": 116.671736,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Palmyra",
+            "address": "265 - 277 Canning Highway",
+            "suburb": "Palmyra",
+            "postcode": "6157",
+            "state": "WA",
+            "latitude": -32.038853,
+            "longitude": 115.777304,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Highgate",
+            "address": "80 Bulwer St",
+            "suburb": "Perth",
+            "postcode": "6003",
+            "state": "WA",
+            "latitude": -31.942854,
+            "longitude": 115.86817,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Murray Street",
+            "address": "166 Murray Street",
+            "suburb": "Perth",
+            "postcode": "6000",
+            "state": "WA",
+            "latitude": -31.952921,
+            "longitude": 115.860535,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths St Georges Terrace",
+            "address": "100 St Georges Terrace",
+            "suburb": "Perth",
+            "postcode": "6000",
+            "state": "WA",
+            "latitude": -31.954712,
+            "longitude": 115.857697,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Perth Airport",
+            "address": "10 High St",
+            "suburb": "Perth Airport",
+            "postcode": "6105",
+            "state": "WA",
+            "latitude": -31.936575,
+            "longitude": 115.948958,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Port Hedland",
+            "address": "Boulevard S/c, Anderson Street",
+            "suburb": "Port Hedland",
+            "postcode": "6721",
+            "state": "WA",
+            "latitude": -20.311414,
+            "longitude": 118.608495,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Riverton",
+            "address": "Cnr High Road and Willeri Drive",
+            "suburb": "Riverton",
+            "postcode": "6148",
+            "state": "WA",
+            "latitude": -32.040869,
+            "longitude": 115.905062,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Rockingham",
+            "address": "1 Council Ave",
+            "suburb": "Rockingham",
+            "postcode": "6168",
+            "state": "WA",
+            "latitude": -32.290458,
+            "longitude": 115.744946,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Secret Harbour",
+            "address": "420 Secret Harbour Blvd",
+            "suburb": "Secret Harbour",
+            "postcode": "6173",
+            "state": "WA",
+            "latitude": -32.407715,
+            "longitude": 115.758853,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Bunbury Plaza",
+            "address": "123 Spencer Street",
+            "suburb": "South Bunbury",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.337127,
+            "longitude": 115.64111,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Fremantle South",
+            "address": "219 Hampton Road",
+            "suburb": "South Fremantle",
+            "postcode": "6162",
+            "state": "WA",
+            "latitude": -32.074689,
+            "longitude": 115.759522,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Southern River",
+            "address": "Cnr Amherst and Warton Roads",
+            "suburb": "Southern River",
+            "postcode": "6110",
+            "state": "WA",
+            "latitude": -32.089372,
+            "longitude": 115.942605,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Spearwood",
+            "address": "254 Rockingham Road",
+            "suburb": "Spearwood",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.097504,
+            "longitude": 115.784589,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Subiaco Square",
+            "address": "Centro Subiaco, 29 Station Street",
+            "suburb": "Subiaco",
+            "postcode": "6008",
+            "state": "WA",
+            "latitude": -31.944053,
+            "longitude": 115.824158,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Gateways",
+            "address": "Cnr Beeliar Dr and Wentworth Pd",
+            "suburb": "Success",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.132902,
+            "longitude": 115.858695,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Forest Lakes",
+            "address": "Shop 51 101 Forest Lakes Drive",
+            "suburb": "Thornlie",
+            "postcode": "6108",
+            "state": "WA",
+            "latitude": -32.068511,
+            "longitude": 115.949103,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Thornlie Square",
+            "address": "318 Spencer Rd",
+            "suburb": "Thornlie",
+            "postcode": "6108",
+            "state": "WA",
+            "latitude": -32.055449,
+            "longitude": 115.96417,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Two Rocks",
+            "address": "4 Azzurra Loop",
+            "suburb": "Two Rocks",
+            "postcode": "6037",
+            "state": "WA",
+            "latitude": -31.4945,
+            "longitude": 115.5856,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Victoria Park",
+            "address": "127 Shepperton Road",
+            "suburb": "Victoria Park",
+            "postcode": "6100",
+            "state": "WA",
+            "latitude": -31.973655,
+            "longitude": 115.898447,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Waikiki",
+            "address": "7 Read St",
+            "suburb": "Waikiki",
+            "postcode": "6169",
+            "state": "WA",
+            "latitude": -32.314017,
+            "longitude": 115.754549,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Seacrest",
+            "address": "75 Barrett Dr",
+            "suburb": "Wandina",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.809291,
+            "longitude": 114.632745,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Warnbro",
+            "address": "206 Warnbro Sound Avenue",
+            "suburb": "Warnbro",
+            "postcode": "6169",
+            "state": "WA",
+            "latitude": -32.346558,
+            "longitude": 115.762661,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Warwick",
+            "address": "Centro Warwick, 643 Beach Rd",
+            "suburb": "Warwick",
+            "postcode": "6024",
+            "state": "WA",
+            "latitude": -31.843396,
+            "longitude": 115.812255,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Wellard",
+            "address": "15 The Strand",
+            "suburb": "Wellard",
+            "postcode": "6170",
+            "state": "WA",
+            "latitude": -32.263112,
+            "longitude": 115.816331,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Stirling Central",
+            "address": "478 Wanneroo Road",
+            "suburb": "Westminster",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.86229,
+            "longitude": 115.829492,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Wickham",
+            "address": "Mulga Way",
+            "suburb": "Wickham",
+            "postcode": "6720",
+            "state": "WA",
+            "latitude": -20.675256,
+            "longitude": 117.142851,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Melville",
+            "address": "Cnr Stock Road and Leach Highway",
+            "suburb": "Willagee",
+            "postcode": "6156",
+            "state": "WA",
+            "latitude": -32.048559,
+            "longitude": 115.794622,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Southlands",
+            "address": "45 Burrendah Blvd",
+            "suburb": "Willetton",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.056759,
+            "longitude": 115.879906,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Woodvale",
+            "address": "Cnr Trappers Drive and Whitfords Ave",
+            "suburb": "Woodvale",
+            "postcode": "6026",
+            "state": "WA",
+            "latitude": -31.798605,
+            "longitude": 115.794356,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Yanchep",
+            "address": "Cnr Yanchep Beach Rd and Marmion Ave",
+            "suburb": "Yanchep",
+            "postcode": "6035",
+            "state": "WA",
+            "latitude": -31.549021,
+            "longitude": 115.638887,
+            "precision": "store"
+        },
+        {
+            "name": "Woolworths Dog Swamp",
+            "address": "6 Wanneroo Road",
+            "suburb": "Yokine",
+            "postcode": "6060",
+            "state": "WA",
+            "latitude": -31.910332,
+            "longitude": 115.84744,
+            "precision": "store"
+        }
+    ]
+}

@@ -1,0 +1,999 @@
+{
+    "generated": "2026-12-22",
+    "source": "Pantry Partner Western Australia supermarket directory, Coles stores listed on https://pantrypartner.com.au/supermarkets/wa town pages. Addresses and WGS84 map pins were read from those public pages on 2026-12-22. This is that directory list.",
+    "state": "WA",
+    "count": 99,
+    "geocoded": 99,
+    "stores": [
+        {
+            "name": "Coles Alexander Heights",
+            "address": "Mirrabooka Ave & Griffon Way",
+            "suburb": "Alexander Heights",
+            "postcode": "6064",
+            "state": "WA",
+            "latitude": -31.830133,
+            "longitude": 115.852756,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Trinity Village",
+            "address": "Cnr Marmion And Santorini Avenues",
+            "suburb": "Alkimos",
+            "postcode": "6038",
+            "state": "WA",
+            "latitude": -31.6279,
+            "longitude": 115.69168,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Armadale",
+            "address": "Jull St",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.152545,
+            "longitude": 116.01571,
+            "precision": "store"
+        },
+        {
+            "name": "Coles North Armadale",
+            "address": "Champion Dr & Seville Dr",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.131166,
+            "longitude": 116.000648,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Australind",
+            "address": "Old Coast Rd & Paris Rd",
+            "suburb": "Australind",
+            "postcode": "6233",
+            "state": "WA",
+            "latitude": -33.279791,
+            "longitude": 115.715067,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Balcatta",
+            "address": "Wanneroo Rd & Amelia St",
+            "suburb": "Balcatta",
+            "postcode": "6021",
+            "state": "WA",
+            "latitude": -31.873471,
+            "longitude": 115.830422,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Baldivis",
+            "address": "Safety Bay Rd",
+            "suburb": "Baldivis",
+            "postcode": "6171",
+            "state": "WA",
+            "latitude": -32.333382,
+            "longitude": 115.814912,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Banksia Grove",
+            "address": "Corner Joondalup Drive & Joseph Banks Boulevard",
+            "suburb": "Banksia Grove",
+            "postcode": "6031",
+            "state": "WA",
+            "latitude": -31.70578,
+            "longitude": 115.80114,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Bassendean",
+            "address": "West Rd",
+            "suburb": "Bassendean",
+            "postcode": "6054",
+            "state": "WA",
+            "latitude": -31.903358,
+            "longitude": 115.952885,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Beechboro",
+            "address": "Beechboro Rd & Benara Rd",
+            "suburb": "Beechboro",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.876428,
+            "longitude": 115.925114,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Beeliar",
+            "address": "8 Durnin Avenue",
+            "suburb": "Beeliar",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.12802,
+            "longitude": 115.79784,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Beldon",
+            "address": "Ocean Reef Road",
+            "suburb": "Beldon",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7698,
+            "longitude": 115.765161,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Melville",
+            "address": "388 Canning Hwy",
+            "suburb": "Bicton",
+            "postcode": "6157",
+            "state": "WA",
+            "latitude": -32.034426,
+            "longitude": 115.790702,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Garden City (Booragoon)",
+            "address": "Marmion St & Riseley St",
+            "suburb": "Booragoon",
+            "postcode": "6154",
+            "state": "WA",
+            "latitude": -32.034093,
+            "longitude": 115.834215,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Whiteman Edge",
+            "address": "Corner Youle Dean Road And Partridge Street",
+            "suburb": "Brabham",
+            "postcode": "6055",
+            "state": "WA",
+            "latitude": -31.83221,
+            "longitude": 115.969084,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Haynes",
+            "address": "Armadale Rd And Eigth Avenue",
+            "suburb": "Brookdale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.147613,
+            "longitude": 115.984856,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Chinatown",
+            "address": "Carnarvon St & Short St",
+            "suburb": "Broome",
+            "postcode": "6725",
+            "state": "WA",
+            "latitude": -17.952484,
+            "longitude": 122.242531,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Bunbury Centrepoint",
+            "address": "Blair St & Stephen St",
+            "suburb": "Bunbury",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.325927,
+            "longitude": 115.639856,
+            "precision": "store"
+        },
+        {
+            "name": "Coles South Bunbury",
+            "address": "22 Hammersley Dr",
+            "suburb": "Bunbury South",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.359972,
+            "longitude": 115.645426,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Busselton",
+            "address": "30 Kent St",
+            "suburb": "Busselton",
+            "postcode": "6280",
+            "state": "WA",
+            "latitude": -33.651227,
+            "longitude": 115.342005,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Busselton",
+            "address": "69 Prince St",
+            "suburb": "Busselton",
+            "postcode": "6280",
+            "state": "WA",
+            "latitude": -33.650082,
+            "longitude": 115.346231,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Brighton",
+            "address": "6 Kingsbridge Blvd",
+            "suburb": "Butler",
+            "postcode": "6036",
+            "state": "WA",
+            "latitude": -31.649604,
+            "longitude": 115.697373,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Byford",
+            "address": "20 Abernethy Rd",
+            "suburb": "Byford",
+            "postcode": "6122",
+            "state": "WA",
+            "latitude": -32.220426,
+            "longitude": 116.006227,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Carousel",
+            "address": "1382 Albany Hwy",
+            "suburb": "Cannington",
+            "postcode": "6107",
+            "state": "WA",
+            "latitude": -32.021087,
+            "longitude": 115.939986,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Kwinana",
+            "address": "4 Chisham Avenue &, Cnr Gilmore Ave",
+            "suburb": "Casuarina",
+            "postcode": "6167",
+            "state": "WA",
+            "latitude": -32.245302,
+            "longitude": 115.8138,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Caversham",
+            "address": "175 Suffolk St",
+            "suburb": "Caversham",
+            "postcode": "6055",
+            "state": "WA",
+            "latitude": -31.867661,
+            "longitude": 115.96723,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Claremont",
+            "address": "Claras Lane & Gugeri St",
+            "suburb": "Claremont",
+            "postcode": "6010",
+            "state": "WA",
+            "latitude": -31.98223,
+            "longitude": 115.779357,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Ocean Keys",
+            "address": "Ocean Keys Bvd & Key Largo Drv",
+            "suburb": "Clarkson",
+            "postcode": "6030",
+            "state": "WA",
+            "latitude": -31.690169,
+            "longitude": 115.71727,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Belmont Forum",
+            "address": "227 Belmont Avenue",
+            "suburb": "Cloverdale",
+            "postcode": "6105",
+            "state": "WA",
+            "latitude": -31.964239,
+            "longitude": 115.934088,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Collie",
+            "address": "49 Johnston St",
+            "suburb": "Collie",
+            "postcode": "6225",
+            "state": "WA",
+            "latitude": -33.357948,
+            "longitude": 116.152395,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Currambine",
+            "address": "Cnr Currambine And Connolly Drive",
+            "suburb": "Currambine",
+            "postcode": "6028",
+            "state": "WA",
+            "latitude": -31.726089,
+            "longitude": 115.744934,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Dalyellup",
+            "address": "19 Portobello Rd",
+            "suburb": "Dalyellup",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.39894,
+            "longitude": 115.635317,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Florida",
+            "address": "71 Dandaragin Drive",
+            "suburb": "Dawesville",
+            "postcode": "6211",
+            "state": "WA",
+            "latitude": -32.630123,
+            "longitude": 115.630696,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Dianella",
+            "address": "Alexander Drive",
+            "suburb": "Dianella",
+            "postcode": "6059",
+            "state": "WA",
+            "latitude": -31.895294,
+            "longitude": 115.871192,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Dunsborough",
+            "address": "Dunn Bay Rd & Cape Naturaliste Rds",
+            "suburb": "Dunsborough",
+            "postcode": "6281",
+            "state": "WA",
+            "latitude": -33.615835,
+            "longitude": 115.105632,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Victoria Park",
+            "address": "Albany Hwy & Basinghall St",
+            "suburb": "East Victoria Park",
+            "postcode": "6101",
+            "state": "WA",
+            "latitude": -31.98477,
+            "longitude": 115.900977,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Eaton Fair",
+            "address": "Corner Eaton Drive & Recreation Drive",
+            "suburb": "Eaton",
+            "postcode": "6232",
+            "state": "WA",
+            "latitude": -33.318635,
+            "longitude": 115.716424,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Ellenbrook",
+            "address": "11 Main St",
+            "suburb": "Ellenbrook",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.782793,
+            "longitude": 115.968267,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Erskine",
+            "address": "36 Wattleglen Ave",
+            "suburb": "Erskine",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.560682,
+            "longitude": 115.688256,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Local Floreat",
+            "address": "1 Howtree Place",
+            "suburb": "Floreat Park",
+            "postcode": "6014",
+            "state": "WA",
+            "latitude": -31.937583,
+            "longitude": 115.79249,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Forrestfield",
+            "address": "20 Strelitzia Ave",
+            "suburb": "Forrestfield",
+            "postcode": "6058",
+            "state": "WA",
+            "latitude": -31.987123,
+            "longitude": 116.009293,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Fremantle",
+            "address": "24 Cantonment St",
+            "suburb": "Fremantle",
+            "postcode": "6160",
+            "state": "WA",
+            "latitude": -32.051875,
+            "longitude": 115.746909,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Gosnells",
+            "address": "2160 Albany Hwy",
+            "suburb": "Gosnells",
+            "postcode": "6110",
+            "state": "WA",
+            "latitude": -32.069064,
+            "longitude": 116.000102,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Greenwood",
+            "address": "Calectasia St",
+            "suburb": "Greenwood",
+            "postcode": "6024",
+            "state": "WA",
+            "latitude": -31.83122,
+            "longitude": 115.802572,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Halls Head",
+            "address": "14 Guava Way",
+            "suburb": "Halls Head",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.548663,
+            "longitude": 115.702756,
+            "precision": "store"
+        },
+        {
+            "name": "Coles High Wycombe",
+            "address": "530 Kalamunda Rd",
+            "suburb": "High Wycombe",
+            "postcode": "6057",
+            "state": "WA",
+            "latitude": -31.935324,
+            "longitude": 116.004731,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Local Hillarys",
+            "address": "110 Flinders Avenue",
+            "suburb": "Hillarys",
+            "postcode": "6025",
+            "state": "WA",
+            "latitude": -31.809315,
+            "longitude": 115.743353,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Whitford",
+            "address": "Cnr Whitfords Av & Marmion Av",
+            "suburb": "Hillarys",
+            "postcode": "6025",
+            "state": "WA",
+            "latitude": -31.797151,
+            "longitude": 115.750274,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Hilton",
+            "address": "285 South Street",
+            "suburb": "Hilton",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.063715,
+            "longitude": 115.781699,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Inglewood",
+            "address": "83-91 Salisbury Street",
+            "suburb": "Inglewood",
+            "postcode": "6052",
+            "state": "WA",
+            "latitude": -31.916963,
+            "longitude": 115.890203,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Innaloo Westfield",
+            "address": "384 Scarborough Beach Rd",
+            "suburb": "Innaloo",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.901624,
+            "longitude": 115.800342,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Joondalup",
+            "address": "Joondalup Drive",
+            "suburb": "Joondalup",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.74427,
+            "longitude": 115.766593,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Kalamunda",
+            "address": "Central Rd & Mead St",
+            "suburb": "Kalamunda",
+            "postcode": "6076",
+            "state": "WA",
+            "latitude": -31.972943,
+            "longitude": 116.059463,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Kalgoorlie",
+            "address": "169-173 Egan St",
+            "suburb": "Kalgoorlie",
+            "postcode": "6430",
+            "state": "WA",
+            "latitude": -30.749945,
+            "longitude": 121.472474,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Karawara",
+            "address": "Manning St & Kent St",
+            "suburb": "Karawara",
+            "postcode": "6152",
+            "state": "WA",
+            "latitude": -32.010502,
+            "longitude": 115.886326,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Kardinya",
+            "address": "North Lake Rd & South St",
+            "suburb": "Kardinya",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.068209,
+            "longitude": 115.815538,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Karratha",
+            "address": "Welcome Rd",
+            "suburb": "Karratha",
+            "postcode": "6714",
+            "state": "WA",
+            "latitude": -20.735874,
+            "longitude": 116.845832,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Karrinyup",
+            "address": "Karrinyup Shopping Centre, Karrinyup Road",
+            "suburb": "Karrinyup",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.877585,
+            "longitude": 115.77765,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Kelmscott",
+            "address": "Albany Hwy & Gilwell Ave",
+            "suburb": "Kelmscott",
+            "postcode": "6111",
+            "state": "WA",
+            "latitude": -32.114027,
+            "longitude": 116.014574,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Lakelands",
+            "address": "49 Banksiadale Gate",
+            "suburb": "Lakelands",
+            "postcode": "6180",
+            "state": "WA",
+            "latitude": -32.470234,
+            "longitude": 115.760763,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Maddington",
+            "address": "Olga Rd & Attfield St",
+            "suburb": "Maddington",
+            "postcode": "6109",
+            "state": "WA",
+            "latitude": -32.053377,
+            "longitude": 115.978018,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Mandurah Forum",
+            "address": "Fremantle Rd & Pinjarra Rd",
+            "suburb": "Mandurah",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.535352,
+            "longitude": 115.744328,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Manjimup",
+            "address": "Rose St & Ipsen St",
+            "suburb": "Manjimup",
+            "postcode": "6258",
+            "state": "WA",
+            "latitude": -34.242157,
+            "longitude": 116.144215,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Margaret River",
+            "address": "132 Bussell Highway",
+            "suburb": "Margaret River",
+            "postcode": "6285",
+            "state": "WA",
+            "latitude": -33.951776,
+            "longitude": 115.073286,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Maylands",
+            "address": "Guildford Rd & Caledonian Ave",
+            "suburb": "Maylands",
+            "postcode": "6051",
+            "state": "WA",
+            "latitude": -31.929561,
+            "longitude": 115.897212,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Meadow Springs",
+            "address": "Fremantle Rd & Meadow Springs Dr",
+            "suburb": "Meadow Springs",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.493561,
+            "longitude": 115.746963,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Midland",
+            "address": "Gt Eastern Hwy & Helena St",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.889237,
+            "longitude": 116.012162,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Mirrabooka",
+            "address": "Yirrigan Dr & Farrier Rd",
+            "suburb": "Mirrabooka",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.871165,
+            "longitude": 115.862783,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Galleria",
+            "address": "Collier Rd & Walter Rd",
+            "suburb": "Morley",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.896716,
+            "longitude": 115.898842,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Local Mosman Park",
+            "address": "50 Harvey St",
+            "suburb": "Mosman Park",
+            "postcode": "6012",
+            "state": "WA",
+            "latitude": -32.008696,
+            "longitude": 115.761131,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Mundaring",
+            "address": "Great Eastern Hwy & Stoneville Rd",
+            "suburb": "Mundaring",
+            "postcode": "6073",
+            "state": "WA",
+            "latitude": -31.901797,
+            "longitude": 116.167207,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Narrogin",
+            "address": "Earl St & Ensign St",
+            "suburb": "Narrogin",
+            "postcode": "6312",
+            "state": "WA",
+            "latitude": -32.932431,
+            "longitude": 117.176687,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Noranda Square",
+            "address": "Benara Rd & Mcgilvray Ave",
+            "suburb": "Noranda",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.876106,
+            "longitude": 115.895472,
+            "precision": "store"
+        },
+        {
+            "name": "Coles North Perth",
+            "address": "Fitzgerald St & View St",
+            "suburb": "North Perth",
+            "postcode": "6006",
+            "state": "WA",
+            "latitude": -31.932163,
+            "longitude": 115.858187,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Northam",
+            "address": "10 Beamish Ave",
+            "suburb": "Northam",
+            "postcode": "6401",
+            "state": "WA",
+            "latitude": -31.657483,
+            "longitude": 116.67049,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Riverton",
+            "address": "353-361 High Road",
+            "suburb": "Parkwood",
+            "postcode": "6147",
+            "state": "WA",
+            "latitude": -32.039504,
+            "longitude": 115.907317,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Central Raine Square",
+            "address": "William St",
+            "suburb": "Perth",
+            "postcode": "6000",
+            "state": "WA",
+            "latitude": -31.951885,
+            "longitude": 115.857375,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Pinjarra",
+            "address": "George St & James St",
+            "suburb": "Pinjarra",
+            "postcode": "6208",
+            "state": "WA",
+            "latitude": -32.628811,
+            "longitude": 115.873633,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Rockingham Park",
+            "address": "Read St & Council Ave",
+            "suburb": "Rockingham",
+            "postcode": "6168",
+            "state": "WA",
+            "latitude": -32.290561,
+            "longitude": 115.742287,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Scarborough",
+            "address": "West Coast Hwy & Scarborough Beach Rd",
+            "suburb": "Scarborough",
+            "postcode": "6019",
+            "state": "WA",
+            "latitude": -31.894759,
+            "longitude": 115.756766,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Secret Harbour",
+            "address": "Secret Harbour Boulevard",
+            "suburb": "Secret Harbour",
+            "postcode": "6173",
+            "state": "WA",
+            "latitude": -32.407243,
+            "longitude": 115.757598,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Local Shenton Park",
+            "address": "1 Seymour Avenue",
+            "suburb": "Shenton Park",
+            "postcode": "6008",
+            "state": "WA",
+            "latitude": -31.955809,
+            "longitude": 115.8044,
+            "precision": "store"
+        },
+        {
+            "name": "Coles South Hedland",
+            "address": "Colebatch Way & Rason Crt",
+            "suburb": "South Hedland",
+            "postcode": "6722",
+            "state": "WA",
+            "latitude": -20.410285,
+            "longitude": 118.599876,
+            "precision": "store"
+        },
+        {
+            "name": "Coles South Lake",
+            "address": "North Lake Rd & Omeo St",
+            "suburb": "South Lake",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.106638,
+            "longitude": 115.826959,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Local Angelo St",
+            "address": "53-55 Angelo St",
+            "suburb": "South Perth",
+            "postcode": "6151",
+            "state": "WA",
+            "latitude": -31.981019,
+            "longitude": 115.862504,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Southern River",
+            "address": "Ranford Rd & Bristle Ave",
+            "suburb": "Southern River",
+            "postcode": "6110",
+            "state": "WA",
+            "latitude": -32.105956,
+            "longitude": 115.937566,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Southern River East",
+            "address": "Southern River Rd & Holmes St",
+            "suburb": "Southern River",
+            "postcode": "6110",
+            "state": "WA",
+            "latitude": -32.100433,
+            "longitude": 115.965308,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Subiaco",
+            "address": "44 Station Street",
+            "suburb": "Subiaco",
+            "postcode": "6008",
+            "state": "WA",
+            "latitude": -31.943728,
+            "longitude": 115.823138,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Cockburn Gateway",
+            "address": "816 Beeliar Drive",
+            "suburb": "Success",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.132004,
+            "longitude": 115.856508,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Swan View",
+            "address": "Gladstone Rd & Marlboro Ave",
+            "suburb": "Swan View",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.888515,
+            "longitude": 116.046839,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Forest Lakes",
+            "address": "Forest Lakes Dr & Murdoch Rd",
+            "suburb": "Thornlie",
+            "postcode": "6108",
+            "state": "WA",
+            "latitude": -32.069512,
+            "longitude": 115.95054,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Vasse",
+            "address": "Napoleon Promenade",
+            "suburb": "Vasse",
+            "postcode": "6280",
+            "state": "WA",
+            "latitude": -33.674076,
+            "longitude": 115.250141,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Wanneroo",
+            "address": "950 Wanneroo Rd",
+            "suburb": "Wanneroo",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.753612,
+            "longitude": 115.805415,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Warnbro",
+            "address": "Palm Springs Blvd & Warnbro Sound Av",
+            "suburb": "Warnbro",
+            "postcode": "6169",
+            "state": "WA",
+            "latitude": -32.346303,
+            "longitude": 115.76277,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Warwick Grove",
+            "address": "Beach Rd & Ernidale Rd",
+            "suburb": "Warwick",
+            "postcode": "6024",
+            "state": "WA",
+            "latitude": -31.844623,
+            "longitude": 115.810281,
+            "precision": "store"
+        },
+        {
+            "name": "Coles West Leederville",
+            "address": "115 Cambridge St",
+            "suburb": "West Leederville",
+            "postcode": "6007",
+            "state": "WA",
+            "latitude": -31.941067,
+            "longitude": 115.833079,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Southlands",
+            "address": "Burrendah Blvd & Pinetree Gully",
+            "suburb": "Willetton",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.057564,
+            "longitude": 115.879585,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Yanchep",
+            "address": "1 Peony Boulevard",
+            "suburb": "Yanchep",
+            "postcode": "6035",
+            "state": "WA",
+            "latitude": -31.550191,
+            "longitude": 115.639431,
+            "precision": "store"
+        },
+        {
+            "name": "Coles Flinders Square",
+            "address": "Flinders St & Wiluna St",
+            "suburb": "Yokine",
+            "postcode": "6060",
+            "state": "WA",
+            "latitude": -31.909672,
+            "longitude": 115.84857,
+            "precision": "store"
+        }
+    ]
+}

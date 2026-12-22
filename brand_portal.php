@@ -81,6 +81,7 @@ if ($account) {
 
 <link rel="stylesheet" href="<?php echo trolley_asset_href('map_my_location.css'); ?>">
 <script src="<?php echo trolley_asset_href('map_my_location.js'); ?>"></script>
+<script src="<?php echo trolley_asset_href('map_marker_age.js'); ?>"></script>
 <?php if ($baseBrand === 'IGA'): ?>
 <script src="<?php echo trolley_asset_href('iga_store_layer.js'); ?>"></script>
 <?php endif; ?>
@@ -98,6 +99,7 @@ if ($account) {
         }
         h1 { color: var(--text-color); margin-bottom: 15px; font-size: 1.8em; text-align: center; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
         h1 span { display: block; font-size: 0.5em; font-weight: normal; }
+        .aged-marker-legend { margin: -6px 0 14px 0; font-size: 0.9em; color: var(--text-color); }
 
         .portal-warning {
             margin: 0 0 16px 0;
@@ -299,6 +301,7 @@ if ($account) {
 
     <!-- Map -->
     <div id="map"></div>
+    <div id="aged-marker-legend" class="aged-marker-legend" hidden>Grey dots are reports at least <span id="aged-marker-days">0</span> days old.</div>
     <?php if ($baseBrand === 'IGA'): ?>
     <div class="map-legend" aria-hidden="false">
         <span><i class="legend-report-dot"></i> Trolley report</span>
@@ -562,6 +565,12 @@ document.addEventListener('DOMContentLoaded', () => {
         markerClusterGroup.clearLayers();
 
         try {
+            const greyAgeDays = window.TrolleyMarkerAge ? await TrolleyMarkerAge.loadAgeDays() : 0;
+            const agedLegend = document.getElementById('aged-marker-legend');
+            const agedDays = document.getElementById('aged-marker-days');
+            if (agedDays) agedDays.textContent = String(greyAgeDays);
+            if (agedLegend) agedLegend.hidden = !(greyAgeDays > 0);
+
             const response = await fetch('api_logs.php?brand=' + encodeURIComponent(baseBrand));
             if (!response.ok) throw new Error('HTTP error! Status: ' + response.status);
             let allLogs = await response.json();
@@ -685,7 +694,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const lat = parseFloat(log.latitude);
             const lon = parseFloat(log.longitude);
             if (!isNaN(lat) && !isNaN(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
-                const marker = L.marker([lat, lon], { icon: getMarkerIcon(log) });
+                const normalIcon = getMarkerIcon(log);
+                const marker = L.marker([lat, lon], { icon: window.TrolleyMarkerAge ? TrolleyMarkerAge.iconFor(log, normalIcon) : normalIcon });
 
                 // Build popup
                 let popupContent = '<b>Brand:</b> ' + escapeHtml(baseBrand) + '<br>';

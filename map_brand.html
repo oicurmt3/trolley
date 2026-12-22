@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="map_my_location.css?v=20261219c" />
     <script src="map_my_location.js?v=20261219c"></script>
     <script src="iga_store_layer.js?v=20261222d"></script>
+    <script src="map_marker_age.js?v=20261222e"></script>
 
     <link rel="stylesheet" href="styles.css?v=20261219c">
     <style>
@@ -125,6 +126,7 @@
         }
         .map-legend.show { display: flex; }
         .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .map-legend span[hidden] { display: none; }
         .legend-store-dot {
             width: 14px; height: 14px; border-radius: 50%; background: #d4a017;
             border: 2px solid #fff; display: inline-block;
@@ -134,6 +136,10 @@
         .legend-store-dot.store-aldi { background: #00005F; }
         .legend-report-dot {
             width: 12px; height: 12px; border-radius: 50%; background: #2a81cb;
+            border: 2px solid #fff; display: inline-block;
+        }
+        .legend-aged-dot {
+            width: 12px; height: 12px; border-radius: 50%; background: #8a8f98;
             border: 2px solid #fff; display: inline-block;
         }
     </style>
@@ -147,7 +153,8 @@
          <div id="map"></div>
          <div id="map-legend" class="map-legend" aria-hidden="true">
              <span><i class="legend-report-dot"></i> Trolley report</span>
-             <span><i class="legend-store-dot" id="legend-store-dot"></i> <span id="legend-store-label">Store</span></span>
+             <span id="legend-aged-item" hidden><i class="legend-aged-dot"></i> Report at least <span id="legend-aged-days">0</span> days old</span>
+             <span id="legend-store-item"><i class="legend-store-dot" id="legend-store-dot"></i> <span id="legend-store-label">Store</span></span>
          </div>
          <div class="table-section">
              <div id="loading" class="loading-message">Loading data...</div>
@@ -354,6 +361,19 @@
             markerClusterGroup.clearLayers();
 
             try {
+                const greyAgeDays = window.TrolleyMarkerAge ? await TrolleyMarkerAge.loadAgeDays() : 0;
+                const legend = document.getElementById('map-legend');
+                const agedItem = document.getElementById('legend-aged-item');
+                const agedDays = document.getElementById('legend-aged-days');
+                const storeItem = document.getElementById('legend-store-item');
+                if (agedDays) agedDays.textContent = String(greyAgeDays);
+                if (agedItem) agedItem.hidden = !(greyAgeDays > 0);
+                if (storeItem) storeItem.hidden = !showBrandStores;
+                if (legend && (showBrandStores || greyAgeDays > 0)) {
+                    legend.classList.add('show');
+                    legend.setAttribute('aria-hidden', 'false');
+                }
+
                 const response = await fetch('api_logs.php?brand=' + encodeURIComponent(targetBrand));
                 if (!response.ok) throw new Error('HTTP error! Status: ' + response.status);
                 let allLogs = await response.json();
@@ -378,6 +398,7 @@
                             legend.classList.add('show');
                             legend.setAttribute('aria-hidden', 'false');
                         }
+                        if (storeItem) storeItem.hidden = false;
                     } catch (storeError) {
                         console.error('Error loading ' + targetBrand + ' stores:', storeError);
                         listedStores = [];
@@ -450,7 +471,8 @@
                 const lat = parseFloat(log.latitude);
                 const lon = parseFloat(log.longitude);
                 if (!isNaN(lat) && !isNaN(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
-                    const marker = L.marker([lat, lon], { icon: getMarkerIcon(log) });
+                    const normalIcon = getMarkerIcon(log);
+                    const marker = L.marker([lat, lon], { icon: window.TrolleyMarkerAge ? TrolleyMarkerAge.iconFor(log, normalIcon) : normalIcon });
 
                     // Build status -- dates only, no times
                     function formatDateOnly(ts) {

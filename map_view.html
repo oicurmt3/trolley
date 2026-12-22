@@ -28,6 +28,7 @@
  crossorigin="anonymous"></script>
     <link rel="stylesheet" href="map_my_location.css?v=20261219c" />
     <script src="map_my_location.js?v=20261219c"></script>
+    <script src="map_marker_age.js?v=20261222e"></script>
 
     <link rel="stylesheet" href="styles.css?v=20261219c">
     <style>
@@ -80,6 +81,7 @@
         .marker-cluster-large div { background-color: rgba(241, 128, 23, 0.6); }
         .marker-cluster div { width: 30px; height: 30px; margin-left: 5px; margin-top: 5px; text-align: center; border-radius: 15px; font: 12px "Helvetica Neue", Arial, Helvetica, sans-serif; color: #fff; line-height: 30px; text-shadow: 1px 1px 1px #000; }
         .marker-cluster { border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+        .aged-marker-legend { margin: -6px 0 14px 0; font-size: 0.9em; color: var(--text-color); }
     </style>
 </head>
 <body class="map-page">
@@ -87,7 +89,9 @@
     <div class="container">
         <main id="main-content">
         <h1>Trolley Map</h1>
-        <div id="map"></div> <div class="brand-links-container">
+        <div id="map"></div>
+        <div id="aged-marker-legend" class="aged-marker-legend" hidden>Grey dots are reports at least <span id="aged-marker-days">0</span> days old.</div>
+        <div class="brand-links-container">
              <h2>Brand Maps</h2>
              <div class="brand-links">
                  <a href="map_brand.html?brand=Coles" class="brand-link-button brand-coles" title="Coles trolley map" aria-label="Coles trolley map">CO</a>
@@ -145,6 +149,14 @@
 
             async function loadMarkers() {
                 try {
+                    const greyAgeDays = window.TrolleyMarkerAge ? await TrolleyMarkerAge.loadAgeDays() : 0;
+                    const agedLegend = document.getElementById('aged-marker-legend');
+                    const agedDays = document.getElementById('aged-marker-days');
+                    if (agedLegend && agedDays) {
+                        agedDays.textContent = String(greyAgeDays);
+                        agedLegend.hidden = !(greyAgeDays > 0);
+                    }
+
                     // Fetch log data
                     const response = await fetch('api_logs.php');
                     if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
@@ -193,7 +205,8 @@
 
                         // Validate coordinates
                         if (!isNaN(lat) && !isNaN(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
-                            const marker = L.marker([lat, lon], { icon: getMarkerIcon(log) });
+                            const normalIcon = getMarkerIcon(log);
+                            const marker = L.marker([lat, lon], { icon: window.TrolleyMarkerAge ? TrolleyMarkerAge.iconFor(log, normalIcon, greyAgeDays) : normalIcon });
 
                             // Build status lines -- dates only, no times
                             function formatDateOnly(ts) {

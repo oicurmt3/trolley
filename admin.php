@@ -661,6 +661,54 @@ if ($isAuthenticated && isset($_GET['action'])) {
         exit;
     }
 
+    // --- Map marker age setting ---
+    if ($_GET['action'] === 'map_settings') {
+        header('Content-Type: application/json');
+        require_once __DIR__ . '/db.php';
+        require_once __DIR__ . '/includes/site_settings.php';
+        $db = getDatabase();
+        if ($db === null) {
+            echo json_encode(['status' => 'error', 'message' => 'Database unavailable.']);
+            exit;
+        }
+        echo json_encode([
+            'status' => 'success',
+            'greyMarkerAgeDays' => get_grey_marker_age_days($db),
+        ]);
+        exit;
+    }
+
+    if ($_GET['action'] === 'save_map_settings') {
+        admin_require_post();
+        admin_api_require_csrf();
+        header('Content-Type: application/json');
+        require_once __DIR__ . '/db.php';
+        require_once __DIR__ . '/includes/site_settings.php';
+        $db = getDatabase();
+        if ($db === null) {
+            echo json_encode(['status' => 'error', 'message' => 'Database unavailable.']);
+            exit;
+        }
+        $input = admin_read_json_body();
+        $days = normalize_grey_marker_age_days($input['greyMarkerAgeDays'] ?? null);
+        if ($days === null) {
+            echo json_encode(['status' => 'error', 'message' => 'Enter a whole number of days from 0 to 3650.']);
+            exit;
+        }
+        if (!set_grey_marker_age_days($db, $days)) {
+            echo json_encode(['status' => 'error', 'message' => 'Could not save the map setting.']);
+            exit;
+        }
+        echo json_encode([
+            'status' => 'success',
+            'message' => $days === 0
+                ? 'Normal markers will be used for every report.'
+                : 'Reports ' . $days . ' day' . ($days === 1 ? '' : 's') . ' old or more will show as a grey dot.',
+            'greyMarkerAgeDays' => $days,
+        ]);
+        exit;
+    }
+
     // --- Save LGA contacts ---
     if ($_GET['action'] === 'save_lga_contacts') {
         admin_require_post();
@@ -714,6 +762,7 @@ if ($isAuthenticated && isset($_GET['action'])) {
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"
      integrity="sha256-WL6HHfYfbFEkZOFdsJQeY7lJG/E5airjvqbznghUzRw="
      crossorigin="anonymous"></script>
+    <script src="<?php echo trolley_asset_href('map_marker_age.js'); ?>"></script>
     <link rel="stylesheet" href="<?php echo trolley_asset_href('styles.css'); ?>">
     <style>
         body { padding: 10px; }
@@ -723,6 +772,18 @@ if ($isAuthenticated && isset($_GET['action'])) {
 
         /* Admin map */
         #admin-map { width: 100%; height: 350px; border-radius: 5px; border: 1px solid var(--border-color); margin-bottom: 15px; position: relative; z-index: 0; }
+        .map-age-setting { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px 0; }
+        .map-age-setting label { font-size: 0.9em; }
+        .map-age-setting input[type="number"] {
+            width: 5.5em; min-height: 44px; padding: 8px 10px; font-size: 1em;
+            border: 1px solid var(--border-color); border-radius: 5px;
+            background-color: var(--input-bg); color: var(--input-text);
+        }
+        .map-age-setting button {
+            min-height: 44px; padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer;
+            background-color: var(--button-bg); color: var(--button-text); font-size: 0.95em;
+        }
+        .map-age-note { font-size: 0.85em; color: #aaa; margin: -4px 0 12px 0; }
         .tab-content { position: relative; isolation: isolate; }
         .marker-cluster-small { background-color: rgba(181, 226, 140, 0.6); }
         .marker-cluster-small div { background-color: rgba(110, 204, 57, 0.6); }
@@ -939,6 +1000,13 @@ if ($isAuthenticated && isset($_GET['action'])) {
 
     <!-- LOGS TAB -->
     <div class="tab-content" id="tab-logs">
+        <h2>Map markers</h2>
+        <form class="map-age-setting" id="map-age-form">
+            <label for="grey-marker-age-days">Show a grey dot when a report is this many days old</label>
+            <input type="number" id="grey-marker-age-days" name="grey_marker_age_days" min="0" max="3650" step="1" value="0" inputmode="numeric">
+            <button type="submit">Save</button>
+        </form>
+        <p class="map-age-note">Use 0 to keep the normal marker for every report. The change applies to public maps, brand maps, and brand portals.</p>
         <div id="admin-map" role="region" aria-label="Map of reported trolleys"></div>
         <h2>All Log Entries</h2>
         <p style="font-size:0.85em;color:#aaa;margin-bottom:10px;">Click a brand button to expand details. "Del" permanently removes an entry.</p>
@@ -1077,6 +1145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (btn.dataset.tab === 'logs') {
                 initAdminMap();
+                loadMapAgeSetting();
                 if (!logsLoaded) loadLogs();
                 else if (adminMap) { setTimeout(() => { adminMap.invalidateSize(); }, 200); }
             }
@@ -1161,9 +1230,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function getAdminMarkerIcon(log) {
-        if (log.collectedBy && !log.collectionReversed) return adminMarkerIcons.green;
-        if ((log.notifiedBrands && log.notifiedBrands.length > 0) || log.notifiedLga) return adminMarkerIcons.orange;
-        return adminMarkerIcons.blue;
+        let normalIcon = adminMarkerIcons.blue;
+        if (log.collectedBy && !log.collectionReversed) normalIcon = adminMarkerIcons.green;
+        else if ((log.notifiedBrands && log.notifiedBrands.length > 0) || log.notifiedLga) normalIcon = adminMarkerIcons.orange;
+        return window.TrolleyMarkerAge ? TrolleyMarkerAge.iconFor(log, normalIcon) : normalIcon;
+    }
+
+    async function loadMapAgeSetting() {
+        const input = document.getElementById('grey-marker-age-days');
+        try {
+            const resp = await fetch('admin.php?action=map_settings');
+            const data = await resp.json();
+            const days = data && data.status === 'success' ? data.greyMarkerAgeDays : 0;
+            if (window.TrolleyMarkerAge) TrolleyMarkerAge.setAgeDays(days);
+            if (input) input.value = String(days || 0);
+        } catch (e) {
+            console.error('Map setting load error:', e);
+        }
     }
 
     /** Populate admin map markers from log data */
@@ -1244,6 +1327,29 @@ document.addEventListener('DOMContentLoaded', () => {
             html += '</div>';
         });
         container.innerHTML = html;
+    }
+
+    const mapAgeForm = document.getElementById('map-age-form');
+    if (mapAgeForm) {
+        mapAgeForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const input = document.getElementById('grey-marker-age-days');
+            const days = input ? Number(input.value) : NaN;
+            try {
+                const resp = await adminPost('save_map_settings', { greyMarkerAgeDays: days });
+                const data = await resp.json();
+                if (!resp.ok || data.status !== 'success') {
+                    showToast((data && data.message) || 'Could not save the map setting.', 2500);
+                    return;
+                }
+                if (window.TrolleyMarkerAge) TrolleyMarkerAge.setAgeDays(data.greyMarkerAgeDays);
+                if (input) input.value = String(data.greyMarkerAgeDays);
+                showToast(data.message, 2500);
+                if (logsLoaded && adminLogs) populateAdminMap(adminLogs);
+            } catch (e) {
+                showToast('Could not save the map setting.', 2500);
+            }
+        });
     }
 
     // --- Load Stats (auto on page load) ---
@@ -1412,6 +1518,7 @@ document.addEventListener('DOMContentLoaded', () => {
             logsLoaded = true;
 
             // Populate admin map with markers
+            await loadMapAgeSetting();
             populateAdminMap(logs);
             setTimeout(() => { adminMap.invalidateSize(); }, 200);
         } catch (e) { console.error('Logs load error:', e); }

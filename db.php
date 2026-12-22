@@ -209,6 +209,14 @@ function initTables(PDO $db) {
     $db->exec("CREATE INDEX IF NOT EXISTS idx_notifications_report ON notifications(report_id)");
     $db->exec("CREATE INDEX IF NOT EXISTS idx_collections_report ON collections(report_id)");
     $db->exec("CREATE INDEX IF NOT EXISTS idx_brand_accounts_token ON brand_accounts(token)");
+
+    $db->exec("
+        CREATE TABLE IF NOT EXISTS site_settings (
+            setting_key TEXT PRIMARY KEY NOT NULL,
+            setting_value TEXT NOT NULL,
+            updated_at TEXT DEFAULT (datetime('now'))
+        )
+    ");
 }
 
 

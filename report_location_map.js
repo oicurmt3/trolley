@@ -40,6 +40,7 @@
             trolleyMarker = L.marker(latlng, {
                 draggable: true,
                 autoPan: true,
+                bubblingMouseEvents: false,
                 title: 'Trolley location',
                 alt: 'Trolley location'
             }).addTo(map);

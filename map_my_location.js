@@ -5,6 +5,14 @@
 (function (global) {
     'use strict';
 
+    // Let a mouse drag that starts on a marker still pan the map.
+    if (global.L && L.Marker) {
+        L.Marker.mergeOptions({ bubblingMouseEvents: true });
+    }
+    if (global.L && L.MarkerCluster) {
+        L.MarkerCluster.mergeOptions({ bubblingMouseEvents: true });
+    }
+
     var TOAST_HIDE_MS = 5500;
     var GEO_OPTIONS = { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 };
     var MIN_ZOOM_ON_LOCATE = 15;

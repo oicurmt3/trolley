@@ -8,6 +8,15 @@
     var ageDays = 0;
     var greyIcon = null;
 
+    // Store pins, report markers, and clusters otherwise swallow mouse-down,
+    // so a drag that starts on a pin cannot pan the map.
+    if (global.L && L.Marker) {
+        L.Marker.mergeOptions({ bubblingMouseEvents: true });
+    }
+    if (global.L && L.MarkerCluster) {
+        L.MarkerCluster.mergeOptions({ bubblingMouseEvents: true });
+    }
+
     function ensureStyle() {
         if (document.getElementById('trolley-aged-marker-style')) return;
         var style = document.createElement('style');

@@ -17,7 +17,8 @@
         Coles: {
             file: 'coles_wa_stores.json',
             pinText: 'CO',
-            listedLabel: 'Listed Coles store',
+            listedLabel: 'Coles store',
+            showListedLabel: false,
             legendLabel: 'Coles store',
             nearestLabel: 'Likely nearest Coles',
             pinClass: 'brand-store-pin store-coles'
@@ -113,7 +114,9 @@
         var html = '<b>' + escapeHtml(store.name || config.listedLabel) + '</b>';
         var line = [store.address, store.suburb, store.postcode].filter(Boolean).join(', ');
         if (line) html += '<br>' + escapeHtml(line);
-        html += '<br><i>' + escapeHtml(config.listedLabel) + '</i>';
+        if (config.showListedLabel !== false) {
+            html += '<br><i>' + escapeHtml(config.listedLabel) + '</i>';
+        }
         return html;
     }
 

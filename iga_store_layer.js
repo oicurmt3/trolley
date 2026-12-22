@@ -1,9 +1,44 @@
 /**
- * IGA WA store overlay and nearest-store helpers.
+ * WA supermarket store overlay and nearest-store helpers.
  * Nearest store is location context only — not proof of trolley ownership.
  */
 (function (global) {
     'use strict';
+
+    var brandStores = {
+        IGA: {
+            file: 'iga_wa_stores.json',
+            pinText: 'IGA',
+            listedLabel: 'Listed IGA store',
+            legendLabel: 'IGA store',
+            nearestLabel: 'Likely nearest IGA',
+            pinClass: 'iga-store-pin'
+        },
+        Coles: {
+            file: 'coles_wa_stores.json',
+            pinText: 'CO',
+            listedLabel: 'Listed Coles store',
+            legendLabel: 'Coles store',
+            nearestLabel: 'Likely nearest Coles',
+            pinClass: 'brand-store-pin store-coles'
+        },
+        Woolworths: {
+            file: 'woolworths_wa_stores.json',
+            pinText: 'WO',
+            listedLabel: 'Listed Woolworths store',
+            legendLabel: 'Woolworths store',
+            nearestLabel: 'Likely nearest Woolworths',
+            pinClass: 'brand-store-pin store-woolworths'
+        },
+        Aldi: {
+            file: 'aldi_wa_stores.json',
+            pinText: 'AL',
+            listedLabel: 'Listed Aldi store',
+            legendLabel: 'Aldi store',
+            nearestLabel: 'Likely nearest Aldi',
+            pinClass: 'brand-store-pin store-aldi'
+        }
+    };
 
     function escapeHtml(text) {
         if (text === null || text === undefined) return '';
@@ -28,8 +63,14 @@
         return 'about ' + km.toFixed(km < 10 ? 1 : 0) + ' km';
     }
 
-    function loadStores() {
-        return fetch('iga_wa_stores.json').then(function (response) {
+    function configFor(brand) {
+        return brandStores[brand] || null;
+    }
+
+    function loadStores(brand) {
+        var config = configFor(brand || 'IGA');
+        if (!config) return Promise.resolve([]);
+        return fetch(config.file).then(function (response) {
             if (!response.ok) throw new Error('HTTP ' + response.status);
             return response.json();
         }).then(function (data) {
@@ -67,19 +108,21 @@
         };
     }
 
-    function storePopup(store) {
-        var html = '<b>' + escapeHtml(store.name || 'IGA store') + '</b>';
+    function storePopup(store, brand) {
+        var config = configFor(brand || 'IGA') || brandStores.IGA;
+        var html = '<b>' + escapeHtml(store.name || config.listedLabel) + '</b>';
         var line = [store.address, store.suburb, store.postcode].filter(Boolean).join(', ');
         if (line) html += '<br>' + escapeHtml(line);
-        html += '<br><i>Listed IGA store</i>';
+        html += '<br><i>' + escapeHtml(config.listedLabel) + '</i>';
         return html;
     }
 
-    function addStoreLayer(map, stores) {
+    function addStoreLayer(map, stores, brand) {
+        var config = configFor(brand || 'IGA') || brandStores.IGA;
         var group = L.layerGroup();
         var icon = L.divIcon({
-            className: 'iga-store-pin',
-            html: '<span>IGA</span>',
+            className: config.pinClass,
+            html: '<span>' + escapeHtml(config.pinText) + '</span>',
             iconSize: [30, 30],
             iconAnchor: [15, 15],
             popupAnchor: [0, -12]
@@ -89,7 +132,7 @@
             var lon = parseFloat(store.longitude);
             if (isNaN(lat) || isNaN(lon)) return;
             L.marker([lat, lon], { icon: icon, zIndexOffset: -200 })
-                .bindPopup(storePopup(store))
+                .bindPopup(storePopup(store, brand || 'IGA'))
                 .addTo(group);
         });
         group.addTo(map);
@@ -106,11 +149,22 @@
         return text;
     }
 
-    global.TrolleyIgaStores = {
+    var api = {
+        configFor: configFor,
         loadStores: loadStores,
         nearestStore: nearestStore,
         formatDistance: formatDistance,
         addStoreLayer: addStoreLayer,
+        nearestSummary: nearestSummary,
+        escapeHtml: escapeHtml
+    };
+
+    global.TrolleyBrandStores = api;
+    global.TrolleyIgaStores = {
+        loadStores: function () { return loadStores('IGA'); },
+        nearestStore: nearestStore,
+        formatDistance: formatDistance,
+        addStoreLayer: function (map, stores) { return addStoreLayer(map, stores, 'IGA'); },
         nearestSummary: nearestSummary,
         escapeHtml: escapeHtml
     };

@@ -1118,12 +1118,27 @@
                 trolleyBrandInfo = "[Brand Not Specified]";
             }
 
+            const previousReportedOn = submissionData.originalReportId
+                ? formatDateForEmail(submissionData.originalTimestamp || submissionData.originalServerTimestampUTC, false).replace(/ \((Local Time|UTC)\)$/, '')
+                : '';
+            const stillUncollected = submissionData.originalReportId
+                ? ` still has not been collected${previousReportedOn ? ' after previously being reported on ' + previousReportedOn : ''}`
+                : '';
+
             let body = `Dear ${entityName || (entityType === "LGA" ? 'Council' : 'Team')},\n\n`;
-            body += `I would like to report an abandoned trolley(s) in ${locationString}.`;
+            if (submissionData.originalReportId) {
+                body += `I would like to report that an abandoned trolley(s) in ${locationString}${stillUncollected}.`;
+            } else {
+                body += `I would like to report an abandoned trolley(s) in ${locationString}.`;
+            }
             if (entityType === "LGA" && submissionData.brands && submissionData.brands.length > 0) {
                  body += ` The trolley(s) belongs to ${trolleyBrandInfo}.`;
             } else if (entityType === "Brand") {
-                body = `Dear ${entityName || 'Brand'} Team,\n\nI would like to report an abandoned ${entityName} trolley in ${locationString}.`;
+                if (submissionData.originalReportId) {
+                    body = `Dear ${entityName || 'Brand'} Team,\n\nI would like to report that an abandoned ${entityName} trolley in ${locationString}${stillUncollected}.`;
+                } else {
+                    body = `Dear ${entityName || 'Brand'} Team,\n\nI would like to report an abandoned ${entityName} trolley in ${locationString}.`;
+                }
             }
 
 

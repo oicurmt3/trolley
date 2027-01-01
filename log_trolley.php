@@ -562,6 +562,8 @@ $finalLogEntry['lgaName'] = $lgaName;
 $finalLogEntry['lgaEmail'] = $lgaEmail;
 if ($rereportOriginal !== null) {
     $finalLogEntry['originalReportId'] = (int)$rereportOriginal['id'];
+    $finalLogEntry['originalTimestamp'] = $rereportOriginal['timestamp'] ?? null;
+    $finalLogEntry['originalServerTimestampUTC'] = $rereportOriginal['serverTimestampUTC'] ?? null;
 }
 
 if (in_array('IGA', $cleanedClientData['brands'] ?? [], true)) {

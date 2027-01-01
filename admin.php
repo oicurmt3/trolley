@@ -674,6 +674,7 @@ if ($isAuthenticated && isset($_GET['action'])) {
         echo json_encode([
             'status' => 'success',
             'greyMarkerAgeDays' => get_grey_marker_age_days($db),
+            'recentReportAgeDays' => get_recent_report_age_days($db),
         ]);
         exit;
     }
@@ -699,12 +700,29 @@ if ($isAuthenticated && isset($_GET['action'])) {
             echo json_encode(['status' => 'error', 'message' => 'Could not save the map setting.']);
             exit;
         }
+        $recentDays = get_recent_report_age_days($db);
+        if (array_key_exists('recentReportAgeDays', $input)) {
+            $recentDays = normalize_recent_report_age_days($input['recentReportAgeDays']);
+            if ($recentDays === null) {
+                echo json_encode(['status' => 'error', 'message' => 'Enter a whole number of days from 0 to 365 for recent trolleys.']);
+                exit;
+            }
+            if (!set_recent_report_age_days($db, $recentDays)) {
+                echo json_encode(['status' => 'error', 'message' => 'Could not save the recent trolley setting.']);
+                exit;
+            }
+        }
+        $greyMessage = $days === 0
+            ? 'Normal markers will be used for every report.'
+            : 'Reports ' . $days . ' day' . ($days === 1 ? '' : 's') . ' old or more will show as a red dot.';
+        $recentMessage = $recentDays === 0
+            ? ' Recent trolleys are hidden on the home map.'
+            : ' Home map shows trolleys reported in the last ' . $recentDays . ' day' . ($recentDays === 1 ? '' : 's') . '.';
         echo json_encode([
             'status' => 'success',
-            'message' => $days === 0
-                ? 'Normal markers will be used for every report.'
-                : 'Reports ' . $days . ' day' . ($days === 1 ? '' : 's') . ' old or more will show as a red dot.',
+            'message' => $greyMessage . $recentMessage,
             'greyMarkerAgeDays' => $days,
+            'recentReportAgeDays' => $recentDays,
         ]);
         exit;
     }
@@ -1004,9 +1022,11 @@ if ($isAuthenticated && isset($_GET['action'])) {
         <form class="map-age-setting" id="map-age-form">
             <label for="grey-marker-age-days">Show a red dot when a report is this many days old</label>
             <input type="number" id="grey-marker-age-days" name="grey_marker_age_days" min="0" max="3650" step="1" value="0" inputmode="numeric">
+            <label for="recent-report-age-days">Show recent trolleys on the home map for this many days</label>
+            <input type="number" id="recent-report-age-days" name="recent_report_age_days" min="0" max="365" step="1" value="14" inputmode="numeric">
             <button type="submit">Save</button>
         </form>
-        <p class="map-age-note">Use 0 to keep the normal marker for every report. The change applies to public maps, brand maps, and brand portals.</p>
+        <p class="map-age-note">Use 0 for red dots to keep the normal marker for every report. Use 0 for recent trolleys to hide them on the home report map. The default recent period is 14 days.</p>
         <div id="admin-map" role="region" aria-label="Map of reported trolleys"></div>
         <h2>All Log Entries</h2>
         <p style="font-size:0.85em;color:#aaa;margin-bottom:10px;">Click a brand button to expand details. "Del" permanently removes an entry.</p>
@@ -1242,8 +1262,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const resp = await fetch('admin.php?action=map_settings');
             const data = await resp.json();
             const days = data && data.status === 'success' ? data.greyMarkerAgeDays : 0;
+            const recentDays = data && data.status === 'success' ? data.recentReportAgeDays : 14;
             if (window.TrolleyMarkerAge) TrolleyMarkerAge.setAgeDays(days);
             if (input) input.value = String(days || 0);
+            const recentInput = document.getElementById('recent-report-age-days');
+            if (recentInput) recentInput.value = String(recentDays ?? 14);
         } catch (e) {
             console.error('Map setting load error:', e);
         }
@@ -1336,7 +1359,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const input = document.getElementById('grey-marker-age-days');
             const days = input ? Number(input.value) : NaN;
             try {
-                const resp = await adminPost('save_map_settings', { greyMarkerAgeDays: days });
+                const recentInput = document.getElementById('recent-report-age-days');
+                const recentDays = recentInput ? Number(recentInput.value) : 14;
+                const resp = await adminPost('save_map_settings', { greyMarkerAgeDays: days, recentReportAgeDays: recentDays });
                 const data = await resp.json();
                 if (!resp.ok || data.status !== 'success') {
                     showToast((data && data.message) || 'Could not save the map setting.', 2500);
@@ -1344,6 +1369,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 if (window.TrolleyMarkerAge) TrolleyMarkerAge.setAgeDays(data.greyMarkerAgeDays);
                 if (input) input.value = String(data.greyMarkerAgeDays);
+                if (recentInput) recentInput.value = String(data.recentReportAgeDays);
                 showToast(data.message, 2500);
                 if (logsLoaded && adminLogs) populateAdminMap(adminLogs);
             } catch (e) {

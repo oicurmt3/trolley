@@ -297,6 +297,50 @@ if (!empty($logDataFromClient['website_url'])) {
     sendJsonResponse('success', 'Log saved successfully.', 200, $fakeEntry);
 }
 
+// --- Report again: reuse the original trolley location and brands ---
+$rereportOriginal = null;
+if (isset($logDataFromClient['originalReportId']) && $logDataFromClient['originalReportId'] !== '' && $logDataFromClient['originalReportId'] !== null) {
+    $requestedOriginalId = filter_var($logDataFromClient['originalReportId'], FILTER_VALIDATE_INT);
+    if ($requestedOriginalId === false || $requestedOriginalId < 1) {
+        sendJsonResponse('error', 'Invalid original report.', 400);
+    }
+
+    require_once __DIR__ . '/db.php';
+    require_once __DIR__ . '/includes/site_settings.php';
+    $rereportDb = getDatabase();
+    if ($rereportDb === null) {
+        sendJsonResponse('error', 'Server error: Database unavailable.', 500);
+    }
+
+    $rootId = resolveOriginalReportId($rereportDb, $requestedOriginalId);
+    $original = $rootId ? getReportById($rereportDb, $rootId) : null;
+    if ($original === null) {
+        sendJsonResponse('error', 'That trolley report is no longer available.', 404);
+    }
+    if (reportIsCollected($rereportDb, $rootId)) {
+        sendJsonResponse('error', 'That trolley has already been marked as collected.', 409);
+    }
+
+    $ageDays = get_recent_report_age_days($rereportDb);
+    $recent = getRecentHomeReports($rereportDb, $ageDays);
+    $stillRecent = false;
+    foreach ($recent as $recentReport) {
+        if ((int)$recentReport['id'] === $rootId) {
+            $stillRecent = true;
+            break;
+        }
+    }
+    if (!$stillRecent) {
+        sendJsonResponse('error', 'That trolley is outside the recent report period.', 409);
+    }
+
+    $rereportOriginal = $original;
+    $logDataFromClient['latitude'] = $original['latitude'];
+    $logDataFromClient['longitude'] = $original['longitude'];
+    $logDataFromClient['brands'] = $original['brands'];
+    unset($logDataFromClient['conditions'], $logDataFromClient['comments']);
+}
+
 
 // ==========================================================================
 // INPUT VALIDATION AND SANITISATION
@@ -415,6 +459,13 @@ $stateName = null;
 $lgaName = null;
 $lgaEmail = null;
 
+if ($rereportOriginal !== null) {
+    $suburbName = $rereportOriginal['suburb'] ?? null;
+    $stateName = $rereportOriginal['state'] ?? null;
+    $lgaName = $rereportOriginal['lgaName'] ?? null;
+    $lgaEmail = $rereportOriginal['lgaEmail'] ?? null;
+} else {
+
 // Check geocode cache first
 $cachedGeo = getGeocodeCache($latitude, $longitude, $geocacheDirPath, $geocacheTtlSeconds);
 
@@ -466,12 +517,14 @@ if ($cachedGeo !== null) {
     }
 }
 
+} // end geocode for a new report
+
 
 // ==========================================================================
 // LGA LOOKUP (two-step: suburb -> LGA key -> LGA details)
 // ==========================================================================
 
-if ($suburbName) {
+if ($rereportOriginal === null && $suburbName) {
     require_once __DIR__ . '/db.php';
     $lgaIdentifier = getSuburbLgaKeyByName($suburbName);
 
@@ -507,6 +560,9 @@ $finalLogEntry['suburb'] = $suburbName;
 $finalLogEntry['state'] = $stateName;
 $finalLogEntry['lgaName'] = $lgaName;
 $finalLogEntry['lgaEmail'] = $lgaEmail;
+if ($rereportOriginal !== null) {
+    $finalLogEntry['originalReportId'] = (int)$rereportOriginal['id'];
+}
 
 if (in_array('IGA', $cleanedClientData['brands'] ?? [], true)) {
     require_once __DIR__ . '/includes/iga_stores.php';

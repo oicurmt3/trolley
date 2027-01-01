@@ -210,6 +210,8 @@ function initTables(PDO $db) {
     $db->exec("CREATE INDEX IF NOT EXISTS idx_collections_report ON collections(report_id)");
     $db->exec("CREATE INDEX IF NOT EXISTS idx_brand_accounts_token ON brand_accounts(token)");
 
+    ensureReportsOriginalColumn($db);
+
     $db->exec("
         CREATE TABLE IF NOT EXISTS site_settings (
             setting_key TEXT PRIMARY KEY NOT NULL,
@@ -231,9 +233,9 @@ function insertReport(PDO $db, array $entry) {
     try {
         $stmt = $db->prepare("
             INSERT INTO reports (latitude, longitude, timestamp, brands, conditions, comments,
-                                 suburb, state, lga_name, lga_email, server_timestamp_utc)
+                                 suburb, state, lga_name, lga_email, server_timestamp_utc, original_report_id)
             VALUES (:latitude, :longitude, :timestamp, :brands, :conditions, :comments,
-                    :suburb, :state, :lga_name, :lga_email, :server_timestamp_utc)
+                    :suburb, :state, :lga_name, :lga_email, :server_timestamp_utc, :original_report_id)
         ");
 
         $stmt->execute([
@@ -247,7 +249,8 @@ function insertReport(PDO $db, array $entry) {
             ':state'                => $entry['state'] ?? null,
             ':lga_name'             => $entry['lgaName'] ?? null,
             ':lga_email'            => $entry['lgaEmail'] ?? null,
-            ':server_timestamp_utc' => $entry['serverTimestampUTC']
+            ':server_timestamp_utc' => $entry['serverTimestampUTC'],
+            ':original_report_id'   => isset($entry['originalReportId']) ? (int)$entry['originalReportId'] : null
         ]);
 
         return (int)$db->lastInsertId();
@@ -360,6 +363,11 @@ function reportRowToArray(array $row) {
         'lgaEmail'           => $row['lga_email'],
         'serverTimestampUTC' => $row['server_timestamp_utc']
     ];
+    if (array_key_exists('original_report_id', $row) && $row['original_report_id'] !== null && $row['original_report_id'] !== '') {
+        $entry['originalReportId'] = (int)$row['original_report_id'];
+    } else {
+        $entry['originalReportId'] = null;
+    }
 
     // Add notification status if present (from enriched query)
     if (isset($row['notified_brands'])) {
@@ -480,6 +488,107 @@ function findNearbyDuplicates(PDO $db, float $lat, float $lon, float $radiusMetr
     }
 
     return $duplicates;
+}
+
+
+/**
+ * Add original_report_id when an older database does not have it yet.
+ */
+function ensureReportsOriginalColumn(PDO $db): void
+{
+    $cols = $db->query('PRAGMA table_info(reports)')->fetchAll();
+    foreach ($cols as $col) {
+        if (($col['name'] ?? '') === 'original_report_id') {
+            $db->exec('CREATE INDEX IF NOT EXISTS idx_reports_original ON reports(original_report_id)');
+            return;
+        }
+    }
+    $db->exec('ALTER TABLE reports ADD COLUMN original_report_id INTEGER');
+    $db->exec('CREATE INDEX IF NOT EXISTS idx_reports_original ON reports(original_report_id)');
+}
+
+
+function reportIsCollected(PDO $db, int $reportId): bool
+{
+    $stmt = $db->prepare('
+        SELECT reversed_by_admin
+        FROM collections
+        WHERE report_id = :id
+        ORDER BY id DESC
+        LIMIT 1
+    ');
+    $stmt->execute([':id' => $reportId]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        return false;
+    }
+    return (int)($row['reversed_by_admin'] ?? 0) !== 1;
+}
+
+
+/**
+ * Root report id for a re-report chain.
+ */
+function resolveOriginalReportId(PDO $db, int $reportId): ?int
+{
+    $report = getReportById($db, $reportId);
+    if ($report === null) {
+        return null;
+    }
+    $parent = $report['originalReportId'] ?? null;
+    if ($parent !== null && $parent > 0 && $parent !== $reportId) {
+        $root = getReportById($db, $parent);
+        return $root ? (int)$root['id'] : null;
+    }
+    return (int)$report['id'];
+}
+
+
+/**
+ * Uncollected original reports that were reported, or re-reported, within $ageDays.
+ *
+ * @return list<array<string,mixed>>
+ */
+function getRecentHomeReports(PDO $db, int $ageDays): array
+{
+    if ($ageDays <= 0) {
+        return [];
+    }
+    ensureReportsOriginalColumn($db);
+    $cutoff = gmdate('Y-m-d\TH:i:sP', time() - ($ageDays * 86400));
+    $stmt = $db->prepare("
+        SELECT r.id, r.latitude, r.longitude, r.brands, r.suburb, r.state, r.server_timestamp_utc,
+            (SELECT COUNT(*) FROM reports x WHERE x.id = r.id OR x.original_report_id = r.id) AS report_count,
+            (SELECT MAX(x.server_timestamp_utc) FROM reports x WHERE x.id = r.id OR x.original_report_id = r.id) AS last_reported_utc
+        FROM reports r
+        WHERE r.original_report_id IS NULL
+          AND EXISTS (
+            SELECT 1 FROM reports x
+            WHERE (x.id = r.id OR x.original_report_id = r.id)
+              AND x.server_timestamp_utc >= :cutoff
+          )
+        ORDER BY last_reported_utc DESC
+    ");
+    $stmt->execute([':cutoff' => $cutoff]);
+    $out = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $id = (int)$row['id'];
+        if (reportIsCollected($db, $id)) {
+            continue;
+        }
+        $out[] = [
+            'id' => $id,
+            'latitude' => (string)$row['latitude'],
+            'longitude' => (string)$row['longitude'],
+            'brands' => json_decode((string)$row['brands'], true) ?: [],
+            'suburb' => $row['suburb'],
+            'state' => $row['state'],
+            'serverTimestampUTC' => $row['server_timestamp_utc'],
+            'reportCount' => (int)$row['report_count'],
+            'lastReportedUTC' => $row['last_reported_utc'],
+        ];
+    }
+    return $out;
 }
 
 
@@ -906,7 +1015,11 @@ function getReportById(PDO $db, int $id) {
         ");
         $stmt->execute([':id' => $id]);
         $row = $stmt->fetch();
-        return $row ? reportRowToArray($row) : null;
+        if (!$row) {
+            return null;
+        }
+        ensureReportsOriginalColumn($db);
+        return reportRowToArray($row);
     } catch (PDOException $e) {
         return null;
     }

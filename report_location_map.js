@@ -12,7 +12,20 @@
 
     var map = null;
     var trolleyMarker = null;
+    var recentLayer = null;
     var onChange = null;
+    var onReportAgain = null;
+    var brandMeta = {
+        Coles: { abbr: 'CO', cls: 'recent-brand-coles' },
+        Woolworths: { abbr: 'WO', cls: 'recent-brand-woolworths' },
+        Aldi: { abbr: 'AL', cls: 'recent-brand-aldi' },
+        IGA: { abbr: 'IG', cls: 'recent-brand-iga' },
+        Kmart: { abbr: 'KM', cls: 'recent-brand-kmart' },
+        BigW: { abbr: 'BI', cls: 'recent-brand-bigw' },
+        Bunnings: { abbr: 'BU', cls: 'recent-brand-bunnings' },
+        Spudshed: { abbr: 'SP', cls: 'recent-brand-spudshed' },
+        Other: { abbr: 'OT', cls: 'recent-brand-other' }
+    };
 
     function isInsideWa(lat, lng) {
         return lat >= WA_BOUNDS.latMin && lat <= WA_BOUNDS.latMax &&
@@ -76,9 +89,138 @@
         }, 50);
     }
 
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatShortDate(value) {
+        if (!value) {
+            return '';
+        }
+        var date = new Date(value);
+        if (isNaN(date.getTime())) {
+            return '';
+        }
+        return date.toLocaleDateString('en-AU', { timeZone: 'Australia/Perth', dateStyle: 'short' });
+    }
+
+    function primaryBrand(brands) {
+        if (!Array.isArray(brands) || brands.length === 0) {
+            return 'Other';
+        }
+        return brandMeta[brands[0]] ? brands[0] : 'Other';
+    }
+
+    function recentIcon(report) {
+        var brand = primaryBrand(report.brands);
+        var meta = brandMeta[brand];
+        var count = Number(report.reportCount) || 1;
+        var countHtml = count > 1
+            ? '<span class="recent-trolley-count">' + escapeHtml(String(count)) + '</span>'
+            : '';
+        return L.divIcon({
+            className: 'recent-trolley-icon',
+            html: '<span class="recent-trolley-marker ' + meta.cls + '">' + escapeHtml(meta.abbr) + countHtml + '</span>',
+            iconSize: [36, 36],
+            iconAnchor: [18, 18],
+            popupAnchor: [0, -16]
+        });
+    }
+
+    function popupHtml(report) {
+        var brands = Array.isArray(report.brands) ? report.brands.map(escapeHtml).join(', ') : 'Unknown';
+        var count = Number(report.reportCount) || 1;
+        var last = formatShortDate(report.lastReportedUTC || report.serverTimestampUTC);
+        var place = [report.suburb, report.state].filter(Boolean).map(escapeHtml).join(', ');
+        var html = '<div class="recent-trolley-popup">';
+        html += '<b>Brand(s):</b> ' + brands + '<br>';
+        html += '<b>Reported:</b> ' + escapeHtml(String(count)) + (count === 1 ? ' time' : ' times');
+        if (last) {
+            html += '<br><b>Last seen:</b> ' + escapeHtml(last);
+        }
+        if (place) {
+            html += '<br><b>Location:</b> ' + place;
+        }
+        html += '<button type="button" class="recent-report-again" data-report-id="' + escapeHtml(String(report.id)) + '">Report again</button>';
+        html += '</div>';
+        return html;
+    }
+
+    function setRecentReports(reports) {
+        if (!map) {
+            return;
+        }
+        if (recentLayer) {
+            map.removeLayer(recentLayer);
+            recentLayer = null;
+        }
+        if (!Array.isArray(reports) || reports.length === 0) {
+            return;
+        }
+        recentLayer = typeof L.markerClusterGroup === 'function'
+            ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 42 })
+            : L.layerGroup();
+        reports.forEach(function (report) {
+            var lat = parseFloat(report.latitude);
+            var lon = parseFloat(report.longitude);
+            if (isNaN(lat) || isNaN(lon)) {
+                return;
+            }
+            var marker = L.marker([lat, lon], {
+                icon: recentIcon(report),
+                keyboard: true,
+                title: 'Recent trolley report',
+                bubblingMouseEvents: false
+            });
+            marker.bindPopup(popupHtml(report));
+            marker.on('popupopen', function (event) {
+                var popupEl = event.popup.getElement();
+                if (!popupEl) {
+                    return;
+                }
+                L.DomEvent.disableClickPropagation(popupEl);
+                var button = popupEl.querySelector('.recent-report-again');
+                if (!button || button.dataset.bound === '1') {
+                    return;
+                }
+                button.dataset.bound = '1';
+                button.addEventListener('click', function () {
+                    if (button.dataset.confirm !== '1') {
+                        button.dataset.confirm = '1';
+                        button.textContent = 'Confirm report again';
+                        return;
+                    }
+                    if (typeof onReportAgain !== 'function') {
+                        return;
+                    }
+                    button.disabled = true;
+                    button.textContent = 'Saving...';
+                    Promise.resolve(onReportAgain(report)).then(function () {
+                        map.closePopup();
+                    }).catch(function () {
+                        button.disabled = false;
+                        button.dataset.confirm = '1';
+                        button.textContent = 'Confirm report again';
+                    });
+                });
+            });
+            recentLayer.addLayer(marker);
+        });
+        map.addLayer(recentLayer);
+        if (trolleyMarker) {
+            trolleyMarker.setZIndexOffset(800);
+        }
+    }
+
     function initReportLocationMap(config) {
         config = config || {};
         onChange = config.onChange || null;
+        onReportAgain = config.onReportAgain || null;
 
         var container = document.getElementById(config.mapId || 'report-location-map');
         if (!container || typeof L === 'undefined') {
@@ -118,12 +260,18 @@
         setTimeout(refresh, 200);
         window.addEventListener('resize', refresh);
 
+        if (Array.isArray(config.recentReports)) {
+            setRecentReports(config.recentReports);
+        }
+
         return {
             map: map,
-            setTrolleyLocation: setTrolleyLocation
+            setTrolleyLocation: setTrolleyLocation,
+            setRecentReports: setRecentReports
         };
     }
 
     global.initReportLocationMap = initReportLocationMap;
     global.setReportTrolleyLocation = setTrolleyLocation;
+    global.setReportRecentReports = setRecentReports;
 })(typeof window !== 'undefined' ? window : this);

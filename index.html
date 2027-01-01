@@ -9,6 +9,12 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
      crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css"
+     integrity="sha256-+bdWuWOXMFkX0v9Cvr3OWClPiYefDQz9GGZP/7xZxdc="
+     crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css"
+     integrity="sha256-LWhzWaQGZRsWFrrJxg+6Zn8TT84k0/trtiHBc6qcGpY="
+     crossorigin="anonymous" />
     <link rel="stylesheet" href="map_my_location.css?v=20261219c" />
     <link rel="stylesheet" href="styles.css?v=20261219c">
 <style>
@@ -50,6 +56,57 @@
         background-color: #d9d9d9;
     }
     .location-map-hint { font-size: 0.85em; color: var(--text-color); margin: 0; }
+    .recent-trolley-icon { background: none; border: 0; }
+    .recent-trolley-marker {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+        font: 700 12px/1 "Helvetica Neue", Arial, Helvetica, sans-serif;
+        color: #fff;
+    }
+    .recent-brand-coles { background: var(--coles-bg); color: #fff; }
+    .recent-brand-woolworths { background: var(--woolworths-bg); color: #fff; }
+    .recent-brand-aldi { background: var(--aldi-bg); color: #fff; }
+    .recent-brand-iga { background: var(--iga-bg); color: var(--iga-text); }
+    .recent-brand-kmart { background: var(--kmart-bg); color: #fff; }
+    .recent-brand-bigw { background: var(--bigw-bg); color: #fff; }
+    .recent-brand-bunnings { background: var(--bunnings-bg); color: #fff; }
+    .recent-brand-spudshed { background: var(--spudshed-bg); color: var(--spudshed-text); }
+    .recent-brand-other { background: var(--other-bg); color: #fff; }
+    .recent-trolley-count {
+        position: absolute;
+        top: -7px;
+        right: -8px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        border-radius: 9px;
+        background: #1a1a1a;
+        color: #fff;
+        font-size: 11px;
+        line-height: 18px;
+        text-align: center;
+    }
+    .recent-trolley-popup { min-width: 160px; }
+    .recent-report-again {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        margin-top: 8px;
+        border: 0;
+        border-radius: 6px;
+        background: #0f6978;
+        color: #fff;
+        font-size: 0.95em;
+        cursor: pointer;
+    }
+    .recent-report-again:disabled { opacity: 0.7; cursor: default; }
 
     /* Brand button grid */
     .button-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -183,8 +240,11 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
      crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"
+     integrity="sha256-WL6HHfYfbFEkZOFdsJQeY7lJG/E5airjvqbznghUzRw="
+     crossorigin="anonymous"></script>
     <script src="map_my_location.js?v=20261222g"></script>
-    <script src="report_location_map.js?v=20261222g"></script>
+    <script src="report_location_map.js?v=20270101a"></script>
     <div class="container">
         <header>
             <h1>WA Trolley Report <icon>🛒</icon><span>Find & Report Abandoned Trolleys in WA</span></h1>
@@ -198,7 +258,7 @@
                     <div class="location-group">
                         <button type="button" id="get-location-btn" class="secondary full-width" aria-labelledby="location-section-label">Get Trolley Location</button>
                         <div id="report-location-map" role="application" aria-label="Map for marking the trolley location"></div>
-                        <p class="location-map-hint">Tap map or drag pin to set the trolley location.</p>
+                        <p class="location-map-hint">Tap map or drag pin to set the trolley location. Round badges are recent reports. Tap one to report it again.</p>
                         <span id="location-display"></span>
                         <p id="location-feedback" class="notice2" role="status" aria-live="polite"></p>
                     </div>
@@ -566,8 +626,58 @@
             if (locationFeedback) locationFeedback.textContent = feedbackMessage;
         }
 
+        let reportMapApi = null;
+
+        async function loadRecentReports() {
+            if (!reportMapApi || typeof reportMapApi.setRecentReports !== 'function') {
+                return;
+            }
+            try {
+                const response = await fetch('api_recent_reports.php', { cache: 'no-store' });
+                const data = await response.json();
+                reportMapApi.setRecentReports(Array.isArray(data.reports) ? data.reports : []);
+            } catch (e) {
+                console.warn('Could not load recent trolley reports:', e);
+            }
+        }
+
+        async function reportAgain(report) {
+            if (!checkSubmissionLimit()) {
+                const message = 'Submission limit reached (20 per 12 hours).';
+                if (locationFeedback) locationFeedback.textContent = message;
+                throw new Error(message);
+            }
+            const response = await fetch('log_trolley.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': csrfToken
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    originalReportId: report.id,
+                    latitude: report.latitude,
+                    longitude: report.longitude,
+                    timestamp: formatTimestampForInput(new Date()),
+                    brands: report.brands
+                })
+            });
+            const result = await response.json();
+            if (!response.ok || !result || result.status !== 'success') {
+                const message = (result && result.message) || 'Could not report this trolley again.';
+                if (locationFeedback) locationFeedback.textContent = message;
+                throw new Error(message);
+            }
+            fetchCsrfToken();
+            if (locationFeedback) {
+                locationFeedback.textContent = 'Reported again. This trolley is still marked as seen.';
+            }
+            await loadRecentReports();
+        }
+
         if (typeof initReportLocationMap === 'function') {
-            initReportLocationMap({
+            reportMapApi = initReportLocationMap({
+                onReportAgain: reportAgain,
                 onChange: (location) => {
                     if (!location.insideWa) {
                         applyTrolleyLocation(location.latitude, location.longitude, 'Move the pin inside Western Australia.');
@@ -583,6 +693,7 @@
                     );
                 }
             });
+            loadRecentReports();
         }
 
         getLocationBtn.addEventListener('click', () => {

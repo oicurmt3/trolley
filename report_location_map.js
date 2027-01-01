@@ -243,6 +243,11 @@
         }).addTo(map);
 
         map.on('click', function (event) {
+            var target = event.originalEvent && event.originalEvent.target;
+            if (target && typeof target.closest === 'function' &&
+                target.closest('.recent-trolley-icon, .recent-trolley-marker, .marker-cluster, .leaflet-popup, .leaflet-control')) {
+                return;
+            }
             setTrolleyLocation(event.latlng.lat, event.latlng.lng, { source: 'tap', pan: false });
         });
 

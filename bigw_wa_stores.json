@@ -1,0 +1,179 @@
+{
+    "generated": "2027-01-01",
+    "source": "BIG W WA store list supplied for the trolley map: 15 Perth metro stores and 2 regional stores. Addresses follow current shopping-centre and store listings where they differ from the supplied list. Map pins are WGS84 coordinates for those stores.",
+    "state": "WA",
+    "count": 17,
+    "geocoded": 17,
+    "stores": [
+        {
+            "name": "BIG W Livingston",
+            "address": "Corner Ranford Road & Nicholson Road",
+            "suburb": "Canning Vale",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.0853045,
+            "longitude": 115.9173268,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Riverton",
+            "address": "Corner High Road & Willeri Drive",
+            "suburb": "Riverton",
+            "postcode": "6148",
+            "state": "WA",
+            "latitude": -32.0398931,
+            "longitude": 115.9061369,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Armadale",
+            "address": "10 Orchard Avenue",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.1500252,
+            "longitude": 116.014672,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Belmont",
+            "address": "Corner Abernethy Road & Wright Street",
+            "suburb": "Cloverdale",
+            "postcode": "6105",
+            "state": "WA",
+            "latitude": -31.9647648,
+            "longitude": 115.9362868,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Gateways",
+            "address": "816 Beeliar Drive",
+            "suburb": "Success",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.1314468,
+            "longitude": 115.8577879,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Phoenix Park",
+            "address": "254 Rockingham Road",
+            "suburb": "Spearwood",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.0986169,
+            "longitude": 115.7843663,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Kwinana",
+            "address": "4 Chisham Avenue",
+            "suburb": "Kwinana",
+            "postcode": "6167",
+            "state": "WA",
+            "latitude": -32.2468202,
+            "longitude": 115.8139587,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Warnbro",
+            "address": "206 Warnbro Sound Avenue",
+            "suburb": "Warnbro",
+            "postcode": "6169",
+            "state": "WA",
+            "latitude": -32.3456433,
+            "longitude": 115.762861,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Midland Gate",
+            "address": "274 Great Eastern Highway",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.889787,
+            "longitude": 116.0083459,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Karrinyup",
+            "address": "200 Karrinyup Road",
+            "suburb": "Karrinyup",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.8773647,
+            "longitude": 115.7798845,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Kingsway",
+            "address": "Corner Hepburn Avenue & Wanneroo Road",
+            "suburb": "Madeley",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.8177235,
+            "longitude": 115.8238316,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Mirrabooka",
+            "address": "43 Yirrigan Drive",
+            "suburb": "Mirrabooka",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.8714949,
+            "longitude": 115.8600696,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Ellenbrook",
+            "address": "11 Main Street",
+            "suburb": "Ellenbrook",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.7831921,
+            "longitude": 115.9698204,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Whitfords",
+            "address": "Corner Marmion Avenue & Whitfords Avenue",
+            "suburb": "Hillarys",
+            "postcode": "6025",
+            "state": "WA",
+            "latitude": -31.796771,
+            "longitude": 115.751939,
+            "precision": "place"
+        },
+        {
+            "name": "BIG W Joondalup",
+            "address": "420 Joondalup Drive",
+            "suburb": "Joondalup",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7435471,
+            "longitude": 115.7693385,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Mandurah",
+            "address": "330 Pinjarra Road",
+            "suburb": "Mandurah",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.5345741,
+            "longitude": 115.7408695,
+            "precision": "store"
+        },
+        {
+            "name": "BIG W Bunbury",
+            "address": "63 Sandridge Road",
+            "suburb": "Bunbury",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.3370124,
+            "longitude": 115.6610148,
+            "precision": "store"
+        }
+    ]
+}

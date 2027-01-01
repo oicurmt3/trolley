@@ -61,6 +61,14 @@
             legendLabel: 'Bunnings store',
             nearestLabel: 'Likely nearest Bunnings',
             pinClass: 'brand-store-pin store-bunnings'
+        },
+        BigW: {
+            file: 'bigw_wa_stores.json',
+            pinText: 'BI',
+            listedLabel: 'Big W store',
+            legendLabel: 'Big W store',
+            nearestLabel: 'Likely nearest Big W',
+            pinClass: 'brand-store-pin store-bigw'
         }
     };
 

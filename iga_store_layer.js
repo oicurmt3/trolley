@@ -37,6 +37,14 @@
             legendLabel: 'Aldi store',
             nearestLabel: 'Likely nearest Aldi',
             pinClass: 'brand-store-pin store-aldi'
+        },
+        Spudshed: {
+            file: 'spudshed_wa_stores.json',
+            pinText: 'SP',
+            listedLabel: 'Spudshed store',
+            legendLabel: 'Spudshed store',
+            nearestLabel: 'Likely nearest Spudshed',
+            pinClass: 'brand-store-pin store-spudshed'
         }
     };
 

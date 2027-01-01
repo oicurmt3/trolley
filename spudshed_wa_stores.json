@@ -1,0 +1,89 @@
+{
+    "generated": "2027-01-01",
+    "source": "Spudshed store list supplied for the WA trolley map. Addresses are the listed store addresses. Map pins are WGS84 coordinates for those stores.",
+    "state": "WA",
+    "count": 8,
+    "geocoded": 8,
+    "stores": [
+        {
+            "name": "Spudshed Albany",
+            "address": "216-218 North Rd",
+            "suburb": "Albany",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -35.0050194,
+            "longitude": 117.8745857,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Baldivis",
+            "address": "120 Kerosene Lane",
+            "suburb": "Baldivis",
+            "postcode": "6171",
+            "state": "WA",
+            "latitude": -32.2984551,
+            "longitude": 115.8075738,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Ballajura",
+            "address": "Shop 1, 225 Illawarra Crescent South",
+            "suburb": "Ballajura",
+            "postcode": "6066",
+            "state": "WA",
+            "latitude": -31.8405333,
+            "longitude": 115.8961657,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Bentley Plaza",
+            "address": "Bentley Shopping Plaza, 1140 Albany Hwy",
+            "suburb": "Bentley",
+            "postcode": "6102",
+            "state": "WA",
+            "latitude": -32.0008075,
+            "longitude": 115.9202626,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Bunbury",
+            "address": "Barclay St",
+            "suburb": "Bunbury",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.3371927,
+            "longitude": 115.6577740,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Kalgoorlie",
+            "address": "Hannans Boulevard Shopping Centre, 89 Graeme Street",
+            "suburb": "Karlkurla",
+            "postcode": "6430",
+            "state": "WA",
+            "latitude": -30.7308582,
+            "longitude": 121.4542059,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Kelmscott",
+            "address": "2853 Albany Hwy",
+            "suburb": "Kelmscott",
+            "postcode": "6111",
+            "state": "WA",
+            "latitude": -32.1149439,
+            "longitude": 116.0144871,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Waterford",
+            "address": "Village Green, 230 Manning Rd",
+            "suburb": "Karawara",
+            "postcode": "6152",
+            "state": "WA",
+            "latitude": -32.011789,
+            "longitude": 115.885234,
+            "precision": "store"
+        }
+    ]
+}

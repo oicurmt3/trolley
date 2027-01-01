@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Map of reported abandoned shopping trolleys for a selected retail brand in Western Australia.">
 <title id="page-title">Brand Trolleys - Reported Abandoned Trolleys</title>
-<link rel="icon" href="favicon.svg?v=20270101e" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20270101f" type="image/svg+xml">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
@@ -26,13 +26,13 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"
  integrity="sha256-WL6HHfYfbFEkZOFdsJQeY7lJG/E5airjvqbznghUzRw="
  crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="map_my_location.css?v=20270101e" />
-    <script src="map_my_location.js?v=20270101e"></script>
-    <script src="iga_store_layer.js?v=20270101e"></script>
-    <script src="map_marker_age.js?v=20270101e"></script>
-    <script src="map_mouse_pan.js?v=20270101e"></script>
+    <link rel="stylesheet" href="map_my_location.css?v=20270101f" />
+    <script src="map_my_location.js?v=20270101f"></script>
+    <script src="iga_store_layer.js?v=20270101f"></script>
+    <script src="map_marker_age.js?v=20270101f"></script>
+    <script src="map_mouse_pan.js?v=20270101f"></script>
 
-    <link rel="stylesheet" href="styles.css?v=20270101e">
+    <link rel="stylesheet" href="styles.css?v=20270101f">
     <style>
         /* --- map_brand.html page-specific styles --- */
         body { padding: 5px; }
@@ -121,6 +121,7 @@
         .brand-store-pin.store-coles span { background: #ed1c22; color: #fff; }
         .brand-store-pin.store-woolworths span { background: #3d9a34; color: #fff; }
         .brand-store-pin.store-aldi span { background: #00005F; color: #fff; }
+        .brand-store-pin.store-spudshed span { background: #a6cf4d; color: #1a1a1a; }
         .map-legend {
             display: none; gap: 14px; flex-wrap: wrap; margin: -8px 0 16px 0;
             font-size: 0.9em; color: var(--text-color);
@@ -135,6 +136,7 @@
         .legend-store-dot.store-coles { background: #ed1c22; }
         .legend-store-dot.store-woolworths { background: #3d9a34; }
         .legend-store-dot.store-aldi { background: #00005F; }
+        .legend-store-dot.store-spudshed { background: #a6cf4d; }
         .legend-report-dot {
             width: 12px; height: 12px; border-radius: 50%; background: #2a81cb;
             border: 2px solid #fff; display: inline-block;
@@ -394,6 +396,7 @@
                             if (targetBrand === 'Coles') legendDot.classList.add('store-coles');
                             if (targetBrand === 'Woolworths') legendDot.classList.add('store-woolworths');
                             if (targetBrand === 'Aldi') legendDot.classList.add('store-aldi');
+                            if (targetBrand === 'Spudshed') legendDot.classList.add('store-spudshed');
                         }
                         if (legend) {
                             legend.classList.add('show');

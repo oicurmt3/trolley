@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 if (!defined('TROLLEY_ASSET_VERSION')) {
-    define('TROLLEY_ASSET_VERSION', '20270101g');
+    define('TROLLEY_ASSET_VERSION', '20270101h');
 }
 
 function trolley_asset_version(): string

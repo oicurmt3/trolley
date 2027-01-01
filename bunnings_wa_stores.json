@@ -1,0 +1,389 @@
+{
+    "generated": "2027-01-01",
+    "source": "Bunnings WA warehouse list supplied for the trolley map. Addresses follow the current Bunnings store pages where they differ from the supplied list. Map pins are WGS84 coordinates for those stores.",
+    "state": "WA",
+    "count": 38,
+    "geocoded": 38,
+    "stores": [
+        {
+            "name": "Bunnings Albany",
+            "address": "162 Chester Pass Road",
+            "suburb": "Albany",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -34.9893529,
+            "longitude": 117.8775963,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Armadale",
+            "address": "Corner Ranford Road & Armadale Road",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.146952,
+            "longitude": 115.972864,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Australind",
+            "address": "58 The Promenade",
+            "suburb": "Australind",
+            "postcode": "6233",
+            "state": "WA",
+            "latitude": -33.2808816,
+            "longitude": 115.7449671,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Balcatta",
+            "address": "191 Balcatta Road",
+            "suburb": "Balcatta",
+            "postcode": "6021",
+            "state": "WA",
+            "latitude": -31.8602455,
+            "longitude": 115.8128589,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Baldivis",
+            "address": "Corner Baldivis Road & Safety Bay Road",
+            "suburb": "Baldivis",
+            "postcode": "6171",
+            "state": "WA",
+            "latitude": -32.3310747,
+            "longitude": 115.8191088,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Bayswater",
+            "address": "245 Collier Road",
+            "suburb": "Bayswater",
+            "postcode": "6053",
+            "state": "WA",
+            "latitude": -31.9031909,
+            "longitude": 115.921666,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Belmont",
+            "address": "Corner Abernethy Road & Alexander Road",
+            "suburb": "Belmont",
+            "postcode": "6104",
+            "state": "WA",
+            "latitude": -31.9570405,
+            "longitude": 115.9313871,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Bibra Lake",
+            "address": "Corner Spearwood Avenue & Stock Road",
+            "suburb": "Bibra Lake",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.1026854,
+            "longitude": 115.7998612,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Broome",
+            "address": "Corner Blackman Street & Hunter Street",
+            "suburb": "Broome",
+            "postcode": "6725",
+            "state": "WA",
+            "latitude": -17.9640237,
+            "longitude": 122.2228775,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Bunbury",
+            "address": "Corner Blair Street & Mervyn Street",
+            "suburb": "Bunbury",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.3336883,
+            "longitude": 115.6459841,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Busselton",
+            "address": "Corner Strelley Street & Busselton Bypass",
+            "suburb": "Busselton",
+            "postcode": "6280",
+            "state": "WA",
+            "latitude": -33.6667955,
+            "longitude": 115.3505772,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Cannington",
+            "address": "27 Liege Street",
+            "suburb": "Cannington",
+            "postcode": "6107",
+            "state": "WA",
+            "latitude": -32.0224188,
+            "longitude": 115.9410498,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Claremont",
+            "address": "303 Stirling Highway",
+            "suburb": "Claremont",
+            "postcode": "6010",
+            "state": "WA",
+            "latitude": -31.9824441,
+            "longitude": 115.7824093,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Cockburn Central",
+            "address": "71 Armadale Road",
+            "suburb": "Jandakot",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.1260053,
+            "longitude": 115.86827,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings East Victoria Park",
+            "address": "1010 Albany Highway",
+            "suburb": "East Victoria Park",
+            "postcode": "6101",
+            "state": "WA",
+            "latitude": -31.9922694,
+            "longitude": 115.911161,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Ellenbrook",
+            "address": "173 The Promenade",
+            "suburb": "Ellenbrook",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.7770037,
+            "longitude": 115.9625155,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Esperance",
+            "address": "Corner Norseman Road & Arthur Street",
+            "suburb": "Esperance",
+            "postcode": "6450",
+            "state": "WA",
+            "latitude": -33.8385856,
+            "longitude": 121.90077,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Geraldton",
+            "address": "181 North West Coastal Highway",
+            "suburb": "Geraldton",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.7602309,
+            "longitude": 114.6234825,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Halls Head",
+            "address": "25 Rutland Drive",
+            "suburb": "Halls Head",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.5478916,
+            "longitude": 115.7041898,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Harrisdale",
+            "address": "Corner Wright Road & Ranford Road",
+            "suburb": "Harrisdale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.1069179,
+            "longitude": 115.9363609,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Homebase Subiaco",
+            "address": "55 Salvado Road",
+            "suburb": "Subiaco",
+            "postcode": "6008",
+            "state": "WA",
+            "latitude": -31.9424866,
+            "longitude": 115.8221709,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Innaloo",
+            "address": "Corner Scarborough Beach Road & Odin Road",
+            "suburb": "Innaloo",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.9008711,
+            "longitude": 115.7968002,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Joondalup",
+            "address": "9 Sundew Rise",
+            "suburb": "Joondalup",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7592436,
+            "longitude": 115.7721136,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Kalamunda",
+            "address": "30 Haynes Street",
+            "suburb": "Kalamunda",
+            "postcode": "6076",
+            "state": "WA",
+            "latitude": -31.9711329,
+            "longitude": 116.0577317,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Kalgoorlie",
+            "address": "139 Boulder Road",
+            "suburb": "Kalgoorlie",
+            "postcode": "6430",
+            "state": "WA",
+            "latitude": -30.7521573,
+            "longitude": 121.4812773,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Maddington",
+            "address": "1816-1828 Albany Highway",
+            "suburb": "Maddington",
+            "postcode": "6109",
+            "state": "WA",
+            "latitude": -32.0464503,
+            "longitude": 115.97708,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Mandurah",
+            "address": "21 Kirkpatrick Drive",
+            "suburb": "Greenfields",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.5187098,
+            "longitude": 115.7531868,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Margaret River",
+            "address": "8 Acer Place",
+            "suburb": "Margaret River",
+            "postcode": "6285",
+            "state": "WA",
+            "latitude": -33.9614304,
+            "longitude": 115.0719892,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Melville",
+            "address": "126 North Lake Road",
+            "suburb": "Melville",
+            "postcode": "6156",
+            "state": "WA",
+            "latitude": -32.0451175,
+            "longitude": 115.8169702,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Midland",
+            "address": "8 Clayton Street",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.8990984,
+            "longitude": 116.0128145,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Mindarie",
+            "address": "22 Lower Keys Drive",
+            "suburb": "Clarkson",
+            "postcode": "6030",
+            "state": "WA",
+            "latitude": -31.6931168,
+            "longitude": 115.7229119,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Mirrabooka",
+            "address": "501 Alexander Drive",
+            "suburb": "Mirrabooka",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.8625805,
+            "longitude": 115.8769573,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Northam",
+            "address": "Corner Peel Terrace & Oliver Street",
+            "suburb": "Northam",
+            "postcode": "6401",
+            "state": "WA",
+            "latitude": -31.650774,
+            "longitude": 116.68494,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings O'Connor",
+            "address": "Corner South Street & Yarrick Street",
+            "suburb": "O'Connor",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.0633261,
+            "longitude": 115.7970796,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Osborne Park",
+            "address": "46 Main Street",
+            "suburb": "Osborne Park",
+            "postcode": "6017",
+            "state": "WA",
+            "latitude": -31.909814,
+            "longitude": 115.828568,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Rockingham",
+            "address": "Corner Patterson Road & Pedlar Circuit",
+            "suburb": "Rockingham",
+            "postcode": "6168",
+            "state": "WA",
+            "latitude": -32.2683135,
+            "longitude": 115.7532698,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Wangara",
+            "address": "200 Hartman Drive",
+            "suburb": "Landsdale",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.8032578,
+            "longitude": 115.8365229,
+            "precision": "store"
+        },
+        {
+            "name": "Bunnings Willetton",
+            "address": "135 High Road",
+            "suburb": "Willetton",
+            "postcode": "6155",
+            "state": "WA",
+            "latitude": -32.0394123,
+            "longitude": 115.8794126,
+            "precision": "store"
+        }
+    ]
+}

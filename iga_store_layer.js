@@ -53,6 +53,14 @@
             legendLabel: 'Kmart store',
             nearestLabel: 'Likely nearest Kmart',
             pinClass: 'brand-store-pin store-kmart'
+        },
+        Bunnings: {
+            file: 'bunnings_wa_stores.json',
+            pinText: 'BU',
+            listedLabel: 'Bunnings store',
+            legendLabel: 'Bunnings store',
+            nearestLabel: 'Likely nearest Bunnings',
+            pinClass: 'brand-store-pin store-bunnings'
         }
     };
 

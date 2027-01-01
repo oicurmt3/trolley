@@ -45,6 +45,14 @@
             legendLabel: 'Spudshed store',
             nearestLabel: 'Likely nearest Spudshed',
             pinClass: 'brand-store-pin store-spudshed'
+        },
+        Kmart: {
+            file: 'kmart_wa_stores.json',
+            pinText: 'KM',
+            listedLabel: 'Kmart store',
+            legendLabel: 'Kmart store',
+            nearestLabel: 'Likely nearest Kmart',
+            pinClass: 'brand-store-pin store-kmart'
         }
     };
 

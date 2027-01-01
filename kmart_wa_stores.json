@@ -1,0 +1,309 @@
+{
+    "generated": "2027-01-01",
+    "source": "Kmart WA store list supplied for the trolley map: 21 Perth metro stores and 9 regional full-line stores. Addresses are the listed store addresses. Map pins are WGS84 coordinates for those stores.",
+    "state": "WA",
+    "count": 30,
+    "geocoded": 30,
+    "stores": [
+        {
+            "name": "Kmart Albany",
+            "address": "Albany Plaza, 38 Albany Hwy",
+            "suburb": "Albany",
+            "postcode": "6330",
+            "state": "WA",
+            "latitude": -35.019243,
+            "longitude": 117.8830045,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Armadale",
+            "address": "Armadale Shopping City, Jull St",
+            "suburb": "Armadale",
+            "postcode": "6112",
+            "state": "WA",
+            "latitude": -32.1537381,
+            "longitude": 116.0146998,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Baldivis",
+            "address": "Stockland Baldivis, Safety Bay Rd",
+            "suburb": "Baldivis",
+            "postcode": "6171",
+            "state": "WA",
+            "latitude": -32.3322175,
+            "longitude": 115.8157273,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Belmont",
+            "address": "Belmont Forum, 227 Belmont Ave",
+            "suburb": "Cloverdale",
+            "postcode": "6105",
+            "state": "WA",
+            "latitude": -31.9654889,
+            "longitude": 115.9355185,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Booragoon",
+            "address": "Westfield Booragoon, 125 Riseley St",
+            "suburb": "Booragoon",
+            "postcode": "6154",
+            "state": "WA",
+            "latitude": -32.0332669,
+            "longitude": 115.8372142,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Broome",
+            "address": "Boulevard Shopping Centre, 106 Frederick St",
+            "suburb": "Broome",
+            "postcode": "6725",
+            "state": "WA",
+            "latitude": -17.9515577,
+            "longitude": 122.2285872,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Bunbury",
+            "address": "Parks Centre, Cnr Bussell Hwy & Brittain Rd",
+            "suburb": "Bunbury",
+            "postcode": "6230",
+            "state": "WA",
+            "latitude": -33.3599816,
+            "longitude": 115.6445966,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Carousel",
+            "address": "Westfield Carousel, 1382 Albany Hwy",
+            "suburb": "Cannington",
+            "postcode": "6107",
+            "state": "WA",
+            "latitude": -32.0205324,
+            "longitude": 115.9390915,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Clarkson",
+            "address": "Ocean Keys Shopping Centre, 36 Ocean Keys Blvd",
+            "suburb": "Clarkson",
+            "postcode": "6030",
+            "state": "WA",
+            "latitude": -31.6910891,
+            "longitude": 115.717006,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Cockburn Gateway",
+            "address": "Cockburn Gateway Shopping City, 816 Beeliar Dr",
+            "suburb": "Success",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.1303151,
+            "longitude": 115.8575555,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart East Victoria Park",
+            "address": "Hawaiian's Park Centre, 789 Albany Hwy",
+            "suburb": "East Victoria Park",
+            "postcode": "6101",
+            "state": "WA",
+            "latitude": -31.9849709,
+            "longitude": 115.9017592,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Ellenbrook",
+            "address": "Ellenbrook Central, 11 Main St",
+            "suburb": "Ellenbrook",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.7818962,
+            "longitude": 115.9715312,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Geraldton",
+            "address": "Northgate Shopping Centre, 110 Chapman Rd",
+            "suburb": "Geraldton",
+            "postcode": "6530",
+            "state": "WA",
+            "latitude": -28.766779,
+            "longitude": 114.6171608,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Halls Head",
+            "address": "Halls Head Central, 14 Guava Way",
+            "suburb": "Halls Head",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.548235,
+            "longitude": 115.7028822,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Innaloo",
+            "address": "Westfield Innaloo, 388 Scarborough Beach Rd",
+            "suburb": "Innaloo",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.901329,
+            "longitude": 115.7986285,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Joondalup",
+            "address": "Lakeside Joondalup, 420 Joondalup Dr",
+            "suburb": "Joondalup",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7430717,
+            "longitude": 115.7655799,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Kalgoorlie",
+            "address": "Cnr Cassidy & Egan Sts",
+            "suburb": "Kalgoorlie",
+            "postcode": "6430",
+            "state": "WA",
+            "latitude": -30.749435,
+            "longitude": 121.473513,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Kardinya",
+            "address": "Kardinya Park S/C, 1-15 South St",
+            "suburb": "Kardinya",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.0674309,
+            "longitude": 115.8165259,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Karratha",
+            "address": "Karratha City, Welcome Rd",
+            "suburb": "Karratha",
+            "postcode": "6714",
+            "state": "WA",
+            "latitude": -20.7359636,
+            "longitude": 116.8460869,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Lakelands",
+            "address": "Lakelands Shopping Centre, 49 Mandurah Rd",
+            "suburb": "Lakelands",
+            "postcode": "6180",
+            "state": "WA",
+            "latitude": -32.4719444,
+            "longitude": 115.7599272,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Maddington",
+            "address": "Maddington Central, Cnr Olga & Attfield Rds",
+            "suburb": "Maddington",
+            "postcode": "6109",
+            "state": "WA",
+            "latitude": -32.0530142,
+            "longitude": 115.9770383,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Mandurah",
+            "address": "Mandurah Forum, 330 Pinjarra Rd",
+            "suburb": "Mandurah",
+            "postcode": "6210",
+            "state": "WA",
+            "latitude": -32.5350914,
+            "longitude": 115.7434678,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Midland",
+            "address": "Midland Gate, 274 Great Eastern Hwy",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.8893343,
+            "longitude": 116.011061,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Mirrabooka",
+            "address": "The Square Mirrabooka, 43 Yirrigan Dr",
+            "suburb": "Mirrabooka",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.8717591,
+            "longitude": 115.8624193,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Morley",
+            "address": "Galleria, Cnr Collier Rd & Walter Rd W",
+            "suburb": "Morley",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.8974126,
+            "longitude": 115.8977696,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Perth CBD",
+            "address": "712 Hay Street Mall",
+            "suburb": "Perth",
+            "postcode": "6000",
+            "state": "WA",
+            "latitude": -31.9532277,
+            "longitude": 115.8578961,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Rockingham",
+            "address": "Rockingham Centre, 1 Council Ave",
+            "suburb": "Rockingham",
+            "postcode": "6168",
+            "state": "WA",
+            "latitude": -32.2893385,
+            "longitude": 115.7447199,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Wanneroo",
+            "address": "Wanneroo Central, 950 Wanneroo Rd",
+            "suburb": "Wanneroo",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.753268,
+            "longitude": 115.804777,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Warwick",
+            "address": "Warwick Grove, Cnr Beach & Erindale Rds",
+            "suburb": "Warwick",
+            "postcode": "6024",
+            "state": "WA",
+            "latitude": -31.8443856,
+            "longitude": 115.8100538,
+            "precision": "store"
+        },
+        {
+            "name": "Kmart Whitford City",
+            "address": "Westfield Whitford City, Cnr Marmion & Whitfords Ave",
+            "suburb": "Hillarys",
+            "postcode": "6025",
+            "state": "WA",
+            "latitude": -31.797631,
+            "longitude": 115.747797,
+            "precision": "store"
+        }
+    ]
+}

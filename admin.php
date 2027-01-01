@@ -212,6 +212,9 @@ if ($isAuthenticated && isset($_GET['action'])) {
         arsort($conditionCounts);
         ksort($dailyCounts);
 
+        require_once __DIR__ . '/includes/brand_store_stats.php';
+        $brandStoreStats = brand_store_stats_from_reports($reports);
+
         $perthTz = new DateTimeZone('Australia/Perth');
         $endPerth = new DateTime('now', $perthTz);
         $todayPerth = $endPerth->format('Y-m-d');
@@ -231,7 +234,8 @@ if ($isAuthenticated && isset($_GET['action'])) {
             'dailyCounts' => $dailyCounts,
             'last30Days' => $last30Days,
             'todayPerth' => $todayPerth,
-            'conditionCounts' => $conditionCounts
+            'conditionCounts' => $conditionCounts,
+            'brandStoreStats' => $brandStoreStats
         ]);
         exit;
     }
@@ -879,6 +883,13 @@ if ($isAuthenticated && isset($_GET['action'])) {
         .bar-fill { height: 20px; border-radius: 3px; background-color: var(--button-bg); min-width: 2px; transition: width 0.3s; }
         .bar-value { margin-left: 6px; font-size: 0.8em; color: #aaa; }
 
+        .store-stats-note { font-size: 0.85em; color: #aaa; margin: 0 0 12px; }
+        .store-brand-block { margin-bottom: 22px; }
+        .store-brand-block h3 { margin: 10px 0 8px; font-size: 1em; }
+        .store-stats-table { margin-bottom: 0; }
+        .store-stats-table td.num, .store-stats-table th.num { text-align: right; white-space: nowrap; }
+        #tab-stats .log-table-container { min-height: min-content; }
+
         /* Toast notification */
         .admin-toast {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -1000,6 +1011,23 @@ if ($isAuthenticated && isset($_GET['action'])) {
         <div id="condition-chart" class="bar-chart"></div>
         <h2>Reports per Day (last 30 days)</h2>
         <div id="daily-chart" class="bar-chart"></div>
+        <h2>Closest store statistics</h2>
+        <p class="store-stats-note">Each report, including re-reports, is counted against the closest listed store of that brand. Average distance is from the report pin to that store. Closest store is location context only, not proof of ownership. Other has no store list.</p>
+        <h3>By brand</h3>
+        <div class="log-table-container">
+            <table class="store-stats-table">
+                <thead>
+                    <tr>
+                        <th>Brand</th>
+                        <th class="num">Reports</th>
+                        <th class="num">Re-reports</th>
+                        <th class="num">Avg distance</th>
+                    </tr>
+                </thead>
+                <tbody id="brand-store-summary-body"></tbody>
+            </table>
+        </div>
+        <div id="brand-store-details"></div>
         <h2>Collection Statistics</h2>
         <div class="stat-grid" id="collection-stat-cards">
             <div class="stat-card"><div class="stat-value" id="stat-collections-active">-</div><div class="stat-label">Active Collections</div></div>
@@ -1400,6 +1428,7 @@ document.addEventListener('DOMContentLoaded', () => {
             renderBarChart('condition-chart', data.conditionCounts, 10);
 
             renderBarChart('daily-chart', data.last30Days || {}, 30);
+            renderBrandStoreStats(data.brandStoreStats || []);
         } catch (e) { console.error('Stats load error:', e); }
 
         // Also load collection stats into the same tab
@@ -1427,6 +1456,72 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) { console.error('Collection stats load error:', e); }
     }
     loadStats();
+
+    function brandStoreLabel(brand) {
+        return brand === 'BigW' ? 'Big W' : brand;
+    }
+
+    function formatStoreKm(value) {
+        if (value === null || value === undefined || value === '') return '-';
+        return Number(value).toFixed(2) + ' km';
+    }
+
+    function renderBrandStoreStats(rows) {
+        const summary = document.getElementById('brand-store-summary-body');
+        const details = document.getElementById('brand-store-details');
+        summary.innerHTML = '';
+        details.innerHTML = '';
+
+        if (!rows.length) {
+            summary.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#aaa;">No store statistics yet.</td></tr>';
+            return;
+        }
+
+        rows.forEach(function (row) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = '<td>' + esc(brandStoreLabel(row.brand)) + '</td>'
+                + '<td class="num">' + Number(row.reportCount || 0) + '</td>'
+                + '<td class="num">' + Number(row.rereportCount || 0) + '</td>'
+                + '<td class="num">' + formatStoreKm(row.avgDistanceKm) + '</td>';
+            summary.appendChild(tr);
+
+            const block = document.createElement('div');
+            block.className = 'store-brand-block';
+            const heading = document.createElement('h3');
+            heading.textContent = brandStoreLabel(row.brand) + ' stores';
+            block.appendChild(heading);
+
+            const wrap = document.createElement('div');
+            wrap.className = 'log-table-container';
+            const table = document.createElement('table');
+            table.className = 'store-stats-table';
+            table.innerHTML = '<thead><tr>'
+                + '<th>Store</th><th>Suburb</th>'
+                + '<th class="num">Reports</th>'
+                + '<th class="num">Re-reports</th>'
+                + '<th class="num">Avg distance</th>'
+                + '</tr></thead>';
+            const tbody = document.createElement('tbody');
+            const stores = Array.isArray(row.stores) ? row.stores : [];
+            if (!stores.length) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#aaa;">No stores listed.</td></tr>';
+            } else {
+                stores.forEach(function (store) {
+                    const storeTr = document.createElement('tr');
+                    storeTr.innerHTML = '<td>' + esc(store.name) + '</td>'
+                        + '<td>' + esc(store.suburb) + '</td>'
+                        + '<td class="num">' + Number(store.reportCount || 0) + '</td>'
+                        + '<td class="num">' + Number(store.rereportCount || 0) + '</td>'
+                        + '<td class="num">' + formatStoreKm(store.avgDistanceKm) + '</td>';
+                    tbody.appendChild(storeTr);
+                });
+            }
+            table.appendChild(tbody);
+            wrap.appendChild(table);
+            block.appendChild(wrap);
+            details.appendChild(block);
+        });
+    }
 
     // --- Load Logs ---
     let logsLoaded = false;

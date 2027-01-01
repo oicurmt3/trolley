@@ -178,6 +178,7 @@ tr.detail-row td { background-color: var(--detail-row-bg); white-space: normal; 
         </main>
     </div>
 
+<script src="<?php echo trolley_asset_href('trolley_log_groups.js'); ?>"></script>
 <script>
     // --- State Abbreviation Mapping ---
     const stateAbbreviations = { /* ... */
@@ -482,7 +483,7 @@ tr.detail-row td { background-color: var(--detail-row-bg); white-space: normal; 
              if (!response.ok) { throw new Error(`HTTP error! Status: ${response.status}`); }
              let data = await response.json();
              if (!Array.isArray(data)) { throw new Error("Invalid data format received."); }
-             data = data.map((log, index) => {
+             data = groupTrolleyLogs(data).map((log, index) => {
                  log._rowId = generateStableRowId(log, index);
                  return attachPerthFilterDate(log);
              });
@@ -589,7 +590,7 @@ tr.detail-row td { background-color: var(--detail-row-bg); white-space: normal; 
              const tdBrand = document.createElement('td');
              const brandGroup = document.createElement('div');
              brandGroup.className = 'brand-button-group';
-             if (brands.length > 0) { brands.forEach(brand => { const button = document.createElement('button'); button.className = 'brand-toggle'; button.textContent = customBrandText[brand] || brand; button.dataset.brand = brand; button.dataset.targetRowId = rowId; button.type = 'button'; brandGroup.appendChild(button); }); }
+             if (brands.length > 0) { brands.forEach((brand, brandIndex) => { const button = document.createElement('button'); button.className = 'brand-toggle'; button.textContent = customBrandText[brand] || brand; button.dataset.brand = brand; button.dataset.targetRowId = rowId; button.type = 'button'; if (brandIndex === 0 && typeof appendReportCountBadge === 'function') appendReportCountBadge(button, log.reportCount); brandGroup.appendChild(button); }); }
              else { brandGroup.textContent = 'N/A'; }
              tdBrand.appendChild(brandGroup);
 
@@ -654,59 +655,86 @@ tr.detail-row td { background-color: var(--detail-row-bg); white-space: normal; 
              heading.textContent = `Details for ${brand} Trolley`;
              wrapper.appendChild(heading);
 
-             const conditions = (typeof logData.conditions === 'object' && logData.conditions !== null) ? logData.conditions : {};
-             const brandConditions = conditions[brand] || [];
-             const comments = logData.comments || '';
+             const chain = Array.isArray(logData.chain) && logData.chain.length ? logData.chain : [logData];
+             chain.forEach((report, index) => {
+                 const block = document.createElement('div');
+                 if (chain.length > 1) block.className = 'report-history-item';
 
-             if (brandConditions.length > 0) {
-                 const condSpan = document.createElement('span');
-                 condSpan.className = 'conditions_yes';
-                 const condStrong = document.createElement('strong');
-                 condStrong.textContent = 'Conditions Reported:';
-                 condSpan.appendChild(condStrong);
-                 condSpan.appendChild(document.createTextNode(' ' + brandConditions.join(', ')));
-                 wrapper.appendChild(condSpan);
-             } else {
-                 const noCond = document.createElement('span');
-                 noCond.className = 'no-details';
-                 noCond.textContent = 'No specific conditions reported.';
-                 wrapper.appendChild(noCond);
-             }
+                 if (chain.length > 1) {
+                     const when = [formatDisplayDate(report.serverTimestampUTC || report.timestamp), formatDisplayTime(report.serverTimestampUTC || report.timestamp)].filter(Boolean).join(', ');
+                     const head = document.createElement('span');
+                     head.className = 'report_status';
+                     const headStrong = document.createElement('strong');
+                     headStrong.textContent = (report.originalReportId ? 'Re-report' : 'Report') + ' ' + (index + 1) + ':';
+                     head.appendChild(headStrong);
+                     head.appendChild(document.createTextNode(' ' + when));
+                     block.appendChild(head);
+                 }
 
-             if (comments) {
-                 const commSpan = document.createElement('span');
-                 commSpan.className = 'add_comments';
-                 const commStrong = document.createElement('strong');
-                 commStrong.textContent = 'General Comments:';
-                 commSpan.appendChild(commStrong);
-                 commSpan.appendChild(document.createTextNode(' ' + comments));
-                 wrapper.appendChild(commSpan);
-             }
+                 const conditions = (typeof report.conditions === 'object' && report.conditions !== null) ? report.conditions : {};
+                 const brandConditions = conditions[brand] || [];
+                 const comments = report.comments || '';
 
-             const hasNotifiedBrands = logData.notifiedBrands && logData.notifiedBrands.length > 0;
-             const hasNotifiedLga = logData.notifiedLga;
+                 if (brandConditions.length > 0) {
+                     const condSpan = document.createElement('span');
+                     condSpan.className = 'conditions_yes';
+                     const condStrong = document.createElement('strong');
+                     condStrong.textContent = 'Conditions Reported:';
+                     condSpan.appendChild(condStrong);
+                     condSpan.appendChild(document.createTextNode(' ' + brandConditions.join(', ')));
+                     block.appendChild(condSpan);
+                 } else if (chain.length === 1 || !report.originalReportId) {
+                     const noCond = document.createElement('span');
+                     noCond.className = 'no-details';
+                     noCond.textContent = 'No specific conditions reported.';
+                     block.appendChild(noCond);
+                 }
+
+                 if (comments) {
+                     const commSpan = document.createElement('span');
+                     commSpan.className = 'add_comments';
+                     const commStrong = document.createElement('strong');
+                     commStrong.textContent = 'General Comments:';
+                     commSpan.appendChild(commStrong);
+                     commSpan.appendChild(document.createTextNode(' ' + comments));
+                     block.appendChild(commSpan);
+                 }
+
+                 const statusParts = [];
+                 const reportDate = report.serverTimestampUTC ? formatDisplayDate(report.serverTimestampUTC) : '';
+                 if (report.notifiedBrands && report.notifiedBrands.length > 0) {
+                     statusParts.push('Reported to ' + report.notifiedBrands.join(', ') + (reportDate ? ' at ' + reportDate : ''));
+                 }
+                 if (report.notifiedLga && report.lgaName) {
+                     statusParts.push('Reported to ' + report.lgaName + (reportDate ? ' at ' + reportDate : ''));
+                 }
+                 if (statusParts.length > 0) {
+                     const statusSpan = document.createElement('span');
+                     statusSpan.className = 'report_status';
+                     const statusStrong = document.createElement('strong');
+                     statusStrong.textContent = 'Status:';
+                     statusSpan.appendChild(statusStrong);
+                     statusSpan.appendChild(document.createTextNode(' ' + statusParts.join('; ')));
+                     block.appendChild(statusSpan);
+                 } else if (chain.length > 1 && report.originalReportId) {
+                     const again = document.createElement('span');
+                     again.className = 'no-details';
+                     again.textContent = 'Reported again.';
+                     block.appendChild(again);
+                 }
+
+                 wrapper.appendChild(block);
+             });
+
              const isCollected = logData.collectedBy && !logData.collectionReversed;
-             const statusParts = [];
-
-             if (hasNotifiedBrands) {
-                 const dateStr = logData.serverTimestampUTC ? formatDisplayDate(logData.serverTimestampUTC) : '';
-                 statusParts.push('Reported to ' + logData.notifiedBrands.join(', ') + (dateStr ? ' at ' + dateStr : ''));
-             }
-             if (hasNotifiedLga && logData.lgaName) {
-                 const dateStr = logData.serverTimestampUTC ? formatDisplayDate(logData.serverTimestampUTC) : '';
-                 statusParts.push('Reported to ' + logData.lgaName + (dateStr ? ' at ' + dateStr : ''));
-             }
              if (isCollected) {
                  const collectedDate = logData.collectedAt ? formatDisplayDate(logData.collectedAt) : '';
-                 statusParts.push('Reported as "collected" by ' + logData.collectedBy + (collectedDate ? ' at ' + collectedDate : ''));
-             }
-             if (statusParts.length > 0) {
                  const statusSpan = document.createElement('span');
                  statusSpan.className = 'report_status';
                  const statusStrong = document.createElement('strong');
                  statusStrong.textContent = 'Status:';
                  statusSpan.appendChild(statusStrong);
-                 statusSpan.appendChild(document.createTextNode(' ' + statusParts.join('; ')));
+                 statusSpan.appendChild(document.createTextNode(' Reported as "collected" by ' + logData.collectedBy + (collectedDate ? ' at ' + collectedDate : '')));
                  wrapper.appendChild(statusSpan);
              }
 

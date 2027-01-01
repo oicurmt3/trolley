@@ -781,6 +781,7 @@ if ($isAuthenticated && isset($_GET['action'])) {
      integrity="sha256-WL6HHfYfbFEkZOFdsJQeY7lJG/E5airjvqbznghUzRw="
      crossorigin="anonymous"></script>
     <script src="<?php echo trolley_asset_href('map_marker_age.js'); ?>"></script>
+    <script src="<?php echo trolley_asset_href('trolley_log_groups.js'); ?>"></script>
     <link rel="stylesheet" href="<?php echo trolley_asset_href('styles.css'); ?>">
     <style>
         body { padding: 10px; }
@@ -1296,6 +1297,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let popup = '<b>Brand:</b> ' + brands + '<br>';
             popup += '<b>Listed:</b> ' + dateStr + '<br>';
+            const reportCount = Number(log.reportCount) || 1;
+            if (reportCount > 1 && Array.isArray(log.reportedAt) && log.reportedAt.length) {
+                popup += '<b>Reported ' + reportCount + ' times:</b> ' + log.reportedAt.map(function (value) { return esc(formatAdminDate(value)); }).join(', ') + '<br>';
+            }
 
             // Status
             const hasNotified = (log.notifiedBrands && log.notifiedBrands.length > 0) || log.notifiedLga;
@@ -1463,7 +1468,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadLogs() {
         try {
             const resp = await fetch('api_logs.php');
-            const logs = await resp.json();
+            const logs = groupTrolleyLogs(await resp.json());
             adminLogs = logs;
             const tbody = document.getElementById('admin-logs-body');
             tbody.innerHTML = '';
@@ -1487,6 +1492,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         btn.dataset.brand = brand;
                         btn.dataset.targetRowId = rowId;
                         btn.type = 'button';
+                        if (brands.indexOf(brand) === 0 && typeof appendReportCountBadge === 'function') {
+                            appendReportCountBadge(btn, log.reportCount);
+                        }
                         brandGroup.appendChild(btn);
                     });
                 } else { brandGroup.textContent = 'N/A'; }
@@ -1586,40 +1594,46 @@ document.addEventListener('DOMContentLoaded', () => {
             const detailCell = document.createElement('td');
             detailCell.colSpan = 4;
 
-            const conditions = (typeof logData.conditions === 'object' && logData.conditions !== null) ? logData.conditions : {};
-            const brandConditions = conditions[brand] || [];
-            const comments = logData.comments || '';
-
             let html = '<div class="detail-content">';
             html += '<h4>Details for ' + esc(brand) + ' Trolley</h4>';
-            if (brandConditions.length > 0) {
-                html += '<span class="conditions_yes"><strong>Conditions Reported:</strong> ' + esc(brandConditions.join(', ')) + '</span>';
-            } else {
-                html += '<span class="no-details">No specific conditions reported.</span>';
-            }
-            if (comments) {
-                html += '<span class="add_comments"><strong>General Comments:</strong> ' + esc(comments).replace(/\n/g, '<br>') + '</span>';
-            }
-
-            // Status -- only if notified or collected
-            const hasNotifiedBrands = logData.notifiedBrands && logData.notifiedBrands.length > 0;
-            const hasNotifiedLga = logData.notifiedLga;
+            const chain = Array.isArray(logData.chain) && logData.chain.length ? logData.chain : [logData];
+            chain.forEach(function (report, index) {
+                html += chain.length > 1 ? '<div class="report-history-item">' : '';
+                if (chain.length > 1) {
+                    const stamp = report.serverTimestampUTC || report.timestamp || '';
+                    const when = stamp ? (formatAdminDate(stamp) + ' ' + formatAdminTime(stamp)).trim() : '';
+                    html += '<span class="report_status"><strong>' + (report.originalReportId ? 'Re-report' : 'Report') + ' ' + (index + 1) + ':</strong> ' + esc(when) + '</span>';
+                }
+                const conditions = (typeof report.conditions === 'object' && report.conditions !== null) ? report.conditions : {};
+                const brandConditions = conditions[brand] || [];
+                const comments = report.comments || '';
+                if (brandConditions.length > 0) {
+                    html += '<span class="conditions_yes"><strong>Conditions Reported:</strong> ' + esc(brandConditions.join(', ')) + '</span>';
+                } else if (chain.length === 1 || !report.originalReportId) {
+                    html += '<span class="no-details">No specific conditions reported.</span>';
+                }
+                if (comments) {
+                    html += '<span class="add_comments"><strong>General Comments:</strong> ' + esc(comments).replace(/\n/g, '<br>') + '</span>';
+                }
+                const statusParts = [];
+                const d = formatAdminDate(report.serverTimestampUTC);
+                if (report.notifiedBrands && report.notifiedBrands.length > 0) {
+                    statusParts.push('Reported to ' + report.notifiedBrands.map(esc).join(', ') + (d !== 'N/A' ? ' at ' + d : ''));
+                }
+                if (report.notifiedLga && report.lgaName) {
+                    statusParts.push('Reported to ' + esc(report.lgaName) + (d !== 'N/A' ? ' at ' + d : ''));
+                }
+                if (statusParts.length > 0) {
+                    html += '<span class="report_status"><strong>Status:</strong> ' + statusParts.join('; ') + '</span>';
+                } else if (chain.length > 1 && report.originalReportId) {
+                    html += '<span class="no-details">Reported again.</span>';
+                }
+                html += chain.length > 1 ? '</div>' : '';
+            });
             const isCollected = logData.collectedBy && !logData.collectionReversed;
-            let statusParts = [];
-            if (hasNotifiedBrands) {
-                const d = formatAdminDate(logData.serverTimestampUTC);
-                statusParts.push('Reported to ' + logData.notifiedBrands.join(', ') + (d !== 'N/A' ? ' at ' + d : ''));
-            }
-            if (hasNotifiedLga && logData.lgaName) {
-                const d = formatAdminDate(logData.serverTimestampUTC);
-                statusParts.push('Reported to ' + esc(logData.lgaName) + (d !== 'N/A' ? ' at ' + d : ''));
-            }
             if (isCollected) {
                 const d = logData.collectedAt ? formatAdminDate(logData.collectedAt) : '';
-                statusParts.push('Reported as "collected" by ' + esc(logData.collectedBy) + (d ? ' at ' + d : ''));
-            }
-            if (statusParts.length > 0) {
-                html += '<span class="report_status"><strong>Status:</strong> ' + statusParts.join('; ') + '</span>';
+                html += '<span class="report_status"><strong>Status:</strong> Reported as "collected" by ' + esc(logData.collectedBy) + (d ? ' at ' + d : '') + '</span>';
             }
 
             html += '</div>';
@@ -1641,7 +1655,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const act = btn.dataset.act;
 
         if (act === 'delete') {
-            if (!confirm('Delete report #' + id + '? This cannot be undone.')) return;
+            const deleting = adminLogs.find(function (log) { return Number(log.id) === Number(id); });
+            const extra = deleting && Number(deleting.reportCount) > 1 ? ' and its re-reports' : '';
+            if (!confirm('Delete report #' + id + extra + '? This cannot be undone.')) return;
             try {
                 const resp = await adminPost('delete', { id: Number(id) });
                 const result = await resp.json();

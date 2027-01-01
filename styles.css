@@ -352,6 +352,7 @@ button.full-width { width: 100%; }
 
 /* --- Brand Toggle Buttons (used in tables) --- */
 .brand-toggle {
+    position: relative;
     padding: 5px 8px;
     border-radius: 4px;
     color: #fff;
@@ -363,6 +364,22 @@ button.full-width { width: 100%; }
     min-width: 40px;
     text-align: center;
     display: inline-block;
+}
+.brand-toggle.has-report-count { margin-top: 6px; margin-right: 6px; }
+.report-count-badge {
+    position: absolute;
+    top: -7px;
+    right: -8px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+    font-weight: 700;
 }
 .brand-toggle:hover { background-color: var(--brand-button-hover-bg, #5a6268); }
 .brand-toggle[data-brand="Coles"] { background-color: var(--coles-bg); }
@@ -392,6 +409,14 @@ button.full-width { width: 100%; }
 .detail-content strong { color: var(--highlight); margin-right: 5px; }
 .no-details { font-style: italic; color: #aaa; display: inline; }
 .report_status { display: inline; margin-bottom: 5px; font-size: 0.95em; line-height: 1.4; margin-right: 5px; }
+.report-history-item {
+    display: block;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-color);
+}
+.report-history-item:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.report-history-item span { display: block; }
 
 
 /* --- Error States --- */

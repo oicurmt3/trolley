@@ -407,10 +407,29 @@ function reportRowToArray(array $row) {
  */
 function deleteReport(PDO $db, int $id) {
     try {
-        $stmt = $db->prepare("DELETE FROM reports WHERE id = :id");
+        ensureReportsOriginalColumn($db);
+        $db->beginTransaction();
+        $lookup = $db->prepare('SELECT original_report_id FROM reports WHERE id = :id');
+        $lookup->execute([':id' => $id]);
+        $row = $lookup->fetch();
+        if (!$row) {
+            $db->rollBack();
+            return false;
+        }
+        $parent = $row['original_report_id'];
+        if ($parent === null || $parent === '') {
+            $child = $db->prepare('DELETE FROM reports WHERE original_report_id = :id');
+            $child->execute([':id' => $id]);
+        }
+        $stmt = $db->prepare('DELETE FROM reports WHERE id = :id');
         $stmt->execute([':id' => $id]);
-        return $stmt->rowCount() > 0;
+        $deleted = $stmt->rowCount() > 0;
+        $db->commit();
+        return $deleted;
     } catch (PDOException $e) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
         error_log('PHP Database Error: Delete failed: ' . $e->getMessage());
         return false;
     }

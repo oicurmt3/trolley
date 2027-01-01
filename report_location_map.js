@@ -98,7 +98,7 @@
             .replace(/'/g, '&#39;');
     }
 
-    function formatShortDate(value) {
+    function formatPopupDate(value) {
         if (!value) {
             return '';
         }
@@ -106,7 +106,26 @@
         if (isNaN(date.getTime())) {
             return '';
         }
-        return date.toLocaleDateString('en-AU', { timeZone: 'Australia/Perth', dateStyle: 'short' });
+        return date.toLocaleDateString('en-AU', {
+            timeZone: 'Australia/Perth',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        });
+    }
+
+    function reportedDateLabels(report) {
+        var source = Array.isArray(report.reportedAt) && report.reportedAt.length
+            ? report.reportedAt
+            : [report.lastReportedUTC || report.serverTimestampUTC];
+        var labels = [];
+        source.forEach(function (value) {
+            var label = formatPopupDate(value);
+            if (label) {
+                labels.push(label);
+            }
+        });
+        return labels;
     }
 
     function primaryBrand(brands) {
@@ -134,17 +153,13 @@
 
     function popupHtml(report) {
         var brands = Array.isArray(report.brands) ? report.brands.map(escapeHtml).join(', ') : 'Unknown';
-        var count = Number(report.reportCount) || 1;
-        var last = formatShortDate(report.lastReportedUTC || report.serverTimestampUTC);
-        var place = [report.suburb, report.state].filter(Boolean).map(escapeHtml).join(', ');
+        var dates = reportedDateLabels(report);
+        var count = dates.length || Number(report.reportCount) || 1;
         var html = '<div class="recent-trolley-popup">';
         html += '<b>Brand(s):</b> ' + brands + '<br>';
-        html += '<b>Reported:</b> ' + escapeHtml(String(count)) + (count === 1 ? ' time' : ' times');
-        if (last) {
-            html += '<br><b>Last seen:</b> ' + escapeHtml(last);
-        }
-        if (place) {
-            html += '<br><b>Location:</b> ' + place;
+        html += '<b>Reported ' + escapeHtml(String(count)) + (count === 1 ? ' time' : ' times') + ':</b>';
+        if (dates.length) {
+            html += ' ' + dates.map(escapeHtml).join(', ');
         }
         html += '<button type="button" class="recent-report-again" data-report-id="' + escapeHtml(String(report.id)) + '">Report again</button>';
         html += '</div>';

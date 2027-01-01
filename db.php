@@ -570,11 +570,24 @@ function getRecentHomeReports(PDO $db, int $ageDays): array
         ORDER BY last_reported_utc DESC
     ");
     $stmt->execute([':cutoff' => $cutoff]);
+    $dateStmt = $db->prepare("
+        SELECT server_timestamp_utc
+        FROM reports
+        WHERE id = :id OR original_report_id = :id
+        ORDER BY server_timestamp_utc ASC, id ASC
+    ");
     $out = [];
     foreach ($stmt->fetchAll() as $row) {
         $id = (int)$row['id'];
         if (reportIsCollected($db, $id)) {
             continue;
+        }
+        $reportedAt = [];
+        $dateStmt->execute([':id' => $id]);
+        foreach ($dateStmt->fetchAll() as $dateRow) {
+            if (!empty($dateRow['server_timestamp_utc'])) {
+                $reportedAt[] = (string)$dateRow['server_timestamp_utc'];
+            }
         }
         $out[] = [
             'id' => $id,
@@ -586,6 +599,7 @@ function getRecentHomeReports(PDO $db, int $ageDays): array
             'serverTimestampUTC' => $row['server_timestamp_utc'],
             'reportCount' => (int)$row['report_count'],
             'lastReportedUTC' => $row['last_reported_utc'],
+            'reportedAt' => $reportedAt,
         ];
     }
     return $out;

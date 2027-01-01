@@ -1,9 +1,9 @@
 {
     "generated": "2027-01-01",
-    "source": "Spudshed store list supplied for the WA trolley map. Addresses are the listed store addresses. Map pins are WGS84 coordinates for those stores.",
+    "source": "Spudshed WA store list supplied for the trolley map: 16 Perth metro stores and 6 regional stores. Addresses are the listed store addresses, except Wanneroo which is the Spudshed at 37-39 Prindiville Drive, Wangara. Map pins are WGS84 coordinates for those stores.",
     "state": "WA",
-    "count": 8,
-    "geocoded": 8,
+    "count": 22,
+    "geocoded": 22,
     "stores": [
         {
             "name": "Spudshed Albany",
@@ -16,8 +16,18 @@
             "precision": "store"
         },
         {
+            "name": "Spudshed Australind",
+            "address": "Cnr Forrest Hwy & Paris Rd",
+            "suburb": "Australind",
+            "postcode": "6233",
+            "state": "WA",
+            "latitude": -33.2712226,
+            "longitude": 115.7517213,
+            "precision": "store"
+        },
+        {
             "name": "Spudshed Baldivis",
-            "address": "120 Kerosene Lane",
+            "address": "120 Kerosene Ln",
             "suburb": "Baldivis",
             "postcode": "6171",
             "state": "WA",
@@ -27,7 +37,7 @@
         },
         {
             "name": "Spudshed Ballajura",
-            "address": "Shop 1, 225 Illawarra Crescent South",
+            "address": "225 Illawarra Cres S",
             "suburb": "Ballajura",
             "postcode": "6066",
             "state": "WA",
@@ -36,8 +46,8 @@
             "precision": "store"
         },
         {
-            "name": "Spudshed Bentley Plaza",
-            "address": "Bentley Shopping Plaza, 1140 Albany Hwy",
+            "name": "Spudshed Bentley",
+            "address": "1140 Albany Hwy",
             "suburb": "Bentley",
             "postcode": "6102",
             "state": "WA",
@@ -56,8 +66,58 @@
             "precision": "store"
         },
         {
+            "name": "Spudshed Butler",
+            "address": "Cnr Butler Blvd & Marmion Ave",
+            "suburb": "Butler",
+            "postcode": "6036",
+            "state": "WA",
+            "latitude": -31.6381737,
+            "longitude": 115.6924543,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Ellenbrook",
+            "address": "151 The Promenade",
+            "suburb": "Ellenbrook",
+            "postcode": "6069",
+            "state": "WA",
+            "latitude": -31.778257,
+            "longitude": 115.9639456,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Innaloo",
+            "address": "37 Ellen Stirling Blvd",
+            "suburb": "Innaloo",
+            "postcode": "6018",
+            "state": "WA",
+            "latitude": -31.8994268,
+            "longitude": 115.8012012,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Jandakot",
+            "address": "630 Karel Ave",
+            "suburb": "Jandakot",
+            "postcode": "6164",
+            "state": "WA",
+            "latitude": -32.0902806,
+            "longitude": 115.8705796,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Joondalup",
+            "address": "Cnr Joondalup Dr & Sundew Rise",
+            "suburb": "Edgewater",
+            "postcode": "6027",
+            "state": "WA",
+            "latitude": -31.7566103,
+            "longitude": 115.7707967,
+            "precision": "store"
+        },
+        {
             "name": "Spudshed Kalgoorlie",
-            "address": "Hannans Boulevard Shopping Centre, 89 Graeme Street",
+            "address": "89 Graeme St",
             "suburb": "Karlkurla",
             "postcode": "6430",
             "state": "WA",
@@ -76,8 +136,88 @@
             "precision": "store"
         },
         {
+            "name": "Spudshed Mandurah",
+            "address": "566 Pinjarra Rd",
+            "suburb": "Furnissdale",
+            "postcode": "6209",
+            "state": "WA",
+            "latitude": -32.5490832,
+            "longitude": 115.7739448,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Midland",
+            "address": "2/7 Clayton St",
+            "suburb": "Midland",
+            "postcode": "6056",
+            "state": "WA",
+            "latitude": -31.896666,
+            "longitude": 116.0167683,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Morley",
+            "address": "243-253 Walter Rd W",
+            "suburb": "Morley",
+            "postcode": "6062",
+            "state": "WA",
+            "latitude": -31.8950402,
+            "longitude": 115.8944663,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Northam",
+            "address": "115 Fitzgerald St E",
+            "suburb": "Northam",
+            "postcode": "6401",
+            "state": "WA",
+            "latitude": -31.651686,
+            "longitude": 116.674294,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Spearwood",
+            "address": "432 Rockingham Rd",
+            "suburb": "Spearwood",
+            "postcode": "6163",
+            "state": "WA",
+            "latitude": -32.115701,
+            "longitude": 115.7833445,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Stirling",
+            "address": "478 Wanneroo Rd",
+            "suburb": "Westminster",
+            "postcode": "6061",
+            "state": "WA",
+            "latitude": -31.8630324,
+            "longitude": 115.8292451,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Thornlie",
+            "address": "Spencer Rd",
+            "suburb": "Thornlie",
+            "postcode": "6108",
+            "state": "WA",
+            "latitude": -32.0556928,
+            "longitude": 115.9628318,
+            "precision": "store"
+        },
+        {
+            "name": "Spudshed Wanneroo",
+            "address": "37-39 Prindiville Drive",
+            "suburb": "Wangara",
+            "postcode": "6065",
+            "state": "WA",
+            "latitude": -31.7904885,
+            "longitude": 115.8214782,
+            "precision": "store"
+        },
+        {
             "name": "Spudshed Waterford",
-            "address": "Village Green, 230 Manning Rd",
+            "address": "230 Manning Rd",
             "suburb": "Karawara",
             "postcode": "6152",
             "state": "WA",

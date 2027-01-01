@@ -7,7 +7,7 @@
 
 ## 1. Introduction
 
-WA Trolley Report is a community-driven web application for reporting abandoned shopping trolleys across Western Australia. The application follows a single-file architecture pattern with vanilla HTML/CSS/JS on the frontend and PHP on the backend, with JSON flat-file storage.
+WA Trolley Report is a community-driven web application for reporting abandoned shopping trolleys across Western Australia. The frontend is vanilla HTML/CSS/JS and the backend is procedural PHP. Reports are stored in SQLite.
 
 This document provides a comprehensive technical overview of the application's architecture, data flow, components, and design decisions.
 
@@ -38,7 +38,7 @@ This document provides a comprehensive technical overview of the application's a
       |-- Reverse geocode via Nominatim API --> suburb, state
       |-- Lookup suburb --> LGA key (suburb_lga_mapping.json)
       |-- Lookup LGA key --> LGA name + email (lga_contact_details.json)
-      |-- Append to trolley_logs.json (file-locked write)
+      |-- Save to SQLite (`trolley_data.db`)
       |-- Return enriched log entry as JSON response
       |
       v
@@ -60,8 +60,9 @@ This document provides a comprehensive technical overview of the application's a
 | Backend API                | `log_trolley.php`          | Validation, geocoding, LGA lookup, data persistence |
 | Log Viewer                 | `view_logs.php`            | Sortable, paginated table of all reports            |
 | All-brands Map             | `map_view.html`            | Leaflet map with clustered markers (all brands)     |
-| Brand Maps (x9)            | `map_<brand>.html`         | Leaflet map filtered to a single brand              |
-| Data Store                 | `trolley_logs.json`        | JSON array of all report entries                    |
+| Brand Map                  | `map_brand.html`           | Leaflet map filtered to a single brand (`?brand=`)  |
+| Public reads               | `api_logs.php`             | Report list for the map and log viewer              |
+| Data Store                 | `trolley_data.db`          | SQLite database of all report entries               |
 | Suburb-to-LGA Mapping      | `suburb_lga_mapping.json`  | Array of `{Suburb, LGAKey}` objects                 |
 | LGA Contact Details         | `lga_contact_details.json` | Object keyed by LGA name with `{LGAFullName, Email}` |
 | Legacy LGA Emails           | `lga_emails.json`          | Alternate suburb-to-LGA-email mapping (not actively used by log_trolley.php) |
@@ -86,16 +87,16 @@ This document provides a comprehensive technical overview of the application's a
 
 ### 3.2 Server Side (log_trolley.php)
 
-1. CORS headers set (permissive `*` origin)
-2. Request method validated (POST only; OPTIONS handled for preflight)
-3. JSON payload decoded and validated (latitude, longitude, timestamp, brands required)
+1. CORS restricted to sandgroper.net
+2. Request method validated. GET returns a CSRF token. POST requires that token. OPTIONS is handled for preflight
+3. JSON payload decoded and validated. A normal report needs latitude, longitude, timestamp, and brands. Report again sends `originalReportId` and the server copies the original location and brands
 4. Latitude/longitude validated with `FILTER_VALIDATE_FLOAT`
 5. **Reverse Geocoding** -- Nominatim API called with coordinates; extracts `suburb`, `state` from address response
 6. **LGA Lookup** (two-step):
    - Step 1: Search `suburb_lga_mapping.json` for matching suburb (case-insensitive) to get `LGAKey`
    - Step 2: Look up `LGAKey` in `lga_contact_details.json` to get `LGAFullName` and `Email`
 7. Final log entry constructed by merging client data with server-enriched fields (`suburb`, `state`, `lgaName`, `lgaEmail`, `serverTimestampUTC`)
-8. Entry appended to `trolley_logs.json` using file locking (`LOCK_EX`) with truncate-and-rewrite strategy
+8. Entry saved to SQLite. A Report again row stores `original_report_id` pointing at the first report
 9. JSON response returned with `{status, message, logData}` -- `logData` contains the full enriched entry
 
 ### 3.3 Email Prompt Flow
@@ -116,9 +117,9 @@ This document provides a comprehensive technical overview of the application's a
 
 ## 4. Data Storage
 
-### 4.1 trolley_logs.json
+### 4.1 SQLite reports
 
-A JSON array where each element is a report object:
+Live reports are stored in `trolley_data.db`. Public pages read them through `api_logs.php` and `api_recent_reports.php`. Each report object looks like:
 
 ```json
 {
@@ -177,42 +178,49 @@ Legacy mapping file -- array of `{Suburb, LGA, Email}` objects. Not actively use
 
 - Leaflet.js 1.9.4 with OpenStreetMap tiles
 - MarkerClusterGroup for performance with large datasets
-- Fetches `trolley_logs.json` and creates markers for all valid entries
+- Fetches `api_logs.php` and creates markers for all valid entries
 - Popup content includes brand(s), date, location, conditions, comments
 - Auto-fits bounds to marker cluster extent
-- Links to per-brand map pages via brand-coloured buttons
+- Links to `map_brand.html?brand=...` via brand-coloured buttons
+- Mouse drag pan uses `map_mouse_pan.js`
+- Reports at or above the admin red-dot age render as red dots
 
-### 5.2 Brand-Specific Maps (map_<brand>.html)
+### 5.2 Brand map (`map_brand.html`)
 
 - Same Leaflet/MarkerCluster stack
-- Filters `trolley_logs.json` to entries containing the target brand
+- Reads `?brand=` and loads that brand from `api_logs.php`
 - Uses brand-specific marker colours
 - Includes clickable popup with detail expansion
-- Each map page includes navigation links to the report form, list view, and other brand maps
+- Old URLs such as `map_coles.html` redirect here
+
+### 5.3 Home report map
+
+- `index.html` loads `report_location_map.js`
+- Recent uncollected trolleys come from `api_recent_reports.php`
+- Round badges use brand colours and short codes
+- Tapping a badge opens details and **Report again**
+- Tapping a badge does not move the new-report pin
+- Admin sets the recent age (default 14 days; 0 hides the badges)
 
 
 ## 6. Security Considerations
 
 - **Input validation** -- server-side validation of latitude (float), longitude (float), timestamp (required), brands (array, non-empty)
 - **XSS protection** -- HTML entities escaped in `view_logs.php` and map popups via manual `<`/`>` replacement and `escapeHtml()` function
-- **CORS** -- currently set to `*` (permissive); should be restricted to `sandgroper.net` in production
-- **File locking** -- `LOCK_EX` used during JSON file writes to prevent race conditions
-- **Rate limiting** -- client-side cookie-based (20 submissions per 12 hours); bypassable but provides basic abuse prevention
-- **No authentication** -- by design; anonymous reporting
-- **IP logging** -- commented out in current codebase (`$finalLogEntry['ipAddress']` line)
+- **CORS** -- restricted to sandgroper.net
+- **CSRF** -- POST to `log_trolley.php` requires `X-CSRF-Token` from the GET session
+- **Rate limiting** -- client cookie cap (20 per 12 hours) and a server hashed-IP cap
+- **Database** -- `trolley_data.db` is blocked from direct web access
+- **No reporter authentication** -- anonymous reporting by design; admin tools use a separate login
 - **Nominatim User-Agent** -- custom User-Agent with contact email as required by Nominatim usage policy
 
 
 ## 7. Known Issues and Limitations
 
 1. **Nominatim rate limiting** -- error log shows repeated 403/509 responses when Nominatim blocks requests for usage policy violations; submissions succeed but suburb/state/LGA fields are null
-2. **JSON flat-file scaling** -- `trolley_logs.json` grows unbounded; entire file is read/rewritten on each submission; will degrade at thousands of entries
-3. **No server-side rate limiting** -- cookie-based rate limiting is client-side only and easily bypassed
-4. **No CSRF protection** -- form submissions have no token verification
-5. **Permissive CORS** -- `Access-Control-Allow-Origin: *` allows any origin to POST
-6. **No data backup** -- single JSON file with no automated backup or rotation
-7. **LGA coverage** -- suburb-to-LGA mapping only covers Perth metropolitan area; interstate submissions (e.g., Wallsend, NSW) produce "No LGAKey found" warnings
-8. **Brand email addresses hardcoded** -- stored in client-side JavaScript; requires code changes to update
+2. **No automated database backup** -- `trolley_data.db` needs a manual or hosting backup
+3. **LGA coverage** -- suburb-to-LGA mapping only covers Perth metropolitan area; interstate submissions (e.g., Wallsend, NSW) produce "No LGAKey found" warnings
+4. **Brand contacts** -- reporter email buttons load brand contacts from the server; a missing contact hides that email button
 
 
 ## 8. Accessibility

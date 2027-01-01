@@ -669,10 +669,20 @@
                 throw new Error(message);
             }
             fetchCsrfToken();
+            if (result.brandContacts) {
+                const serverEmails = {};
+                for (const [key, info] of Object.entries(result.brandContacts)) {
+                    serverEmails[key] = mailtoRecipients(info.email || '');
+                }
+                brandEmailAddresses = serverEmails;
+            }
             if (locationFeedback) {
                 locationFeedback.textContent = 'Reported again. This trolley is still marked as seen.';
             }
             await loadRecentReports();
+            if (result.logData) {
+                displayTrolleyEmailPrompt(result.logData);
+            }
         }
 
         if (typeof initReportLocationMap === 'function') {
@@ -1111,6 +1121,9 @@
 
 
             body += `\n\nDetails:`;
+            if (submissionData.originalReportId) {
+                body += `\n• This trolley was reported again and is still there.`;
+            }
             body += `\n• Brand(s): ${trolleyBrandInfo}`;
             // Use submissionData.timestamp (original client timestamp) for 'Reported on' for user consistency
             body += `\n• Date/Time: ${formatDateForEmail(submissionData.timestamp, false)}`; // Client's local time preferred for "Reported on"
@@ -1184,8 +1197,13 @@
             const modalTitle = emailPromptModal.querySelector('.modal-header h2');
             const modalPara = emailPromptModal.querySelector('.modal-body > p');
 
-            if(modalTitle) modalTitle.textContent = "Email This Report?";
-            if(modalPara) modalPara.innerHTML = "Would you like to email this report to the trolley owner(s) and/or the local council?";
+            if (submissionData.originalReportId) {
+                if(modalTitle) modalTitle.textContent = "Email This Report Again?";
+                if(modalPara) modalPara.innerHTML = "This trolley was reported again. Would you like to email the brand owner(s) and/or the local council?";
+            } else {
+                if(modalTitle) modalTitle.textContent = "Email This Report?";
+                if(modalPara) modalPara.innerHTML = "Would you like to email this report to the trolley owner(s) and/or the local council?";
+            }
 
             submissionSummaryModalDiv.textContent = '';
             function appendSummaryLine(label, value) {

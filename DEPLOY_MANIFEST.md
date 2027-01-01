@@ -90,6 +90,8 @@ includes/schema_migrate.php
 db.php
 log_trolley.php
 api_logs.php
+api_recent_reports.php
+api_map_settings.php
 api_notifications.php
 api_collections.php
 brand_portal.php
@@ -110,6 +112,9 @@ map_view.html
 map_brand.html
 map_my_location.css
 map_my_location.js
+report_location_map.js
+map_mouse_pan.js
+map_marker_age.js
 privacy.html
 terms.html
 faq.html

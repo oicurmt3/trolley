@@ -14,7 +14,7 @@ Returns `{ "ageDays": 14, "reports": [ ... ] }`. Each report has `id`, `latitude
 
 ### POST /log_trolley.php
 
-Submit a new trolley report. The server validates input, performs reverse geocoding, looks up LGA details, and appends the enriched entry to `trolley_logs.json`.
+Submit a new trolley report. The server validates input, performs reverse geocoding, looks up LGA details, and saves the enriched entry in SQLite. `GET /log_trolley.php` returns the CSRF token the POST must send in `X-CSRF-Token`.
 
 #### Request
 
@@ -31,10 +31,10 @@ Submit a new trolley report. The server validates input, performs reverse geocod
 
 | Field        | Type     | Required | Description                                              |
 |--------------|----------|----------|----------------------------------------------------------|
-| `latitude`   | string   | Yes      | GPS latitude (decimal degrees, e.g. `"-32.038275"`)       |
-| `longitude`  | string   | Yes      | GPS longitude (decimal degrees, e.g. `"115.909398"`)      |
+| `latitude`   | string   | Yes*     | GPS latitude (decimal degrees, e.g. `"-32.038275"`). Optional on Report again |
+| `longitude`  | string   | Yes*     | GPS longitude (decimal degrees, e.g. `"115.909398"`). Optional on Report again |
 | `timestamp`  | string   | Yes      | ISO 8601 local timestamp (`YYYY-MM-DDTHH:MM:SS`)          |
-| `brands`     | string[] | Yes      | Array of brand names (min 1). Valid values: `"Coles"`, `"Woolworths"`, `"Aldi"`, `"IGA"`, `"Kmart"`, `"BigW"`, `"Bunnings"`, `"Spudshed"`, `"Other"` |
+| `brands`     | string[] | Yes*     | Array of brand names (min 1). Optional on Report again, which reuses the original brands. Valid values: `"Coles"`, `"Woolworths"`, `"Aldi"`, `"IGA"`, `"Kmart"`, `"BigW"`, `"Bunnings"`, `"Spudshed"`, `"Other"` |
 | `conditions`  | object   | No       | Object keyed by brand name, each value is an array of condition strings |
 | `comments`   | string   | No       | Free-text comments (max 200 characters, enforced client-side) |
 | `originalReportId` | integer | No  | When set, this is a **Report again** submission. The server uses the original report's location and brands. The original must be uncollected and inside the recent-report age. |
@@ -115,13 +115,7 @@ The following fields are added by the server before saving and are included in t
 
 #### CORS
 
-The endpoint returns the following CORS headers:
-
-```
-Access-Control-Allow-Origin: *
-Access-Control-Allow-Methods: POST, OPTIONS
-Access-Control-Allow-Headers: Content-Type
-```
+CORS allows `https://sandgroper.net` and `https://www.sandgroper.net`. Allowed methods are GET, POST, and OPTIONS. Allowed headers include `Content-Type` and `X-CSRF-Token`.
 
 `OPTIONS` requests are handled for preflight and return `200`.
 
@@ -143,21 +137,21 @@ GET https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&l
 ---
 
 
-### GET /trolley_logs.json
+### GET /api_logs.php
 
-Retrieve all trolley report entries. This is a static JSON file served directly by the web server.
+Retrieve trolley report entries from SQLite.
 
 **Method:** `GET`
 **Content-Type:** `application/json`
 
-**Response:** JSON array of log entry objects (see data schema above).
+Optional query parameters: `brand`, `after`, `before`, `limit`, `offset`.
 
-**Cache Busting:** Client-side code appends `?_=<timestamp>` to prevent browser caching.
+**Response:** JSON array of log entry objects (see data schema below).
 
 **Example:**
 
 ```
-GET /trolley/trolley_logs.json?_=1712956230000
+GET /trolley/api_logs.php?brand=Coles
 ```
 
 ---
@@ -227,6 +221,8 @@ Retrieve LGA contact details (name and email).
 | `lgaName`                  | string|null | Yes      | Server   | From LGA contact details lookup     |
 | `lgaEmail`                 | string|null | Yes      | Server   | From LGA contact details lookup     |
 | `serverTimestampUTC`       | string      | No       | Server   | ISO 8601 / ATOM format (UTC)        |
+| `id`                       | integer     | No       | Server   | Report id used by Report again and the home-map badges |
+| `originalReportId`         | integer     | Yes      | Server   | Set on a re-report; points at the first report |
 
 ### Condition Values
 
@@ -255,18 +251,16 @@ Valid brand strings for the `brands` array:
 
 ## Rate Limiting
 
-Rate limiting is enforced **client-side only** via cookies:
+The form also keeps a client cookie cap:
 
 | Cookie Name                     | Purpose                                    |
 |---------------------------------|--------------------------------------------|
 | `trolley_submissions_v2`        | Counter of submissions in current window    |
 | `trolley_first_submission_v2`   | Timestamp (ms) of first submission in window|
 
-- **Window:** 12 hours
-- **Limit:** 20 submissions per window
-- **Reset:** Cookies expire after 12 hours; counter resets when window expires
-
-**Important:** This is bypassable by clearing cookies. There is no server-side rate limiting.
+- **Client window:** 12 hours, 20 submissions. Report again counts toward this cap.
+- **Server:** `log_trolley.php` limits submissions per hashed IP (25 per hour).
+- **CSRF:** POST requires `X-CSRF-Token` from `GET /log_trolley.php`.
 
 
 ---

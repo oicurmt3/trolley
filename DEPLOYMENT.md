@@ -116,25 +116,26 @@ Most configuration is inline in source files. Key values to update for a new dep
 
 After deployment, test each page:
 
-1. `index.html` -- GPS capture, form submission, email modal
+1. `index.html` -- GPS or map pin, recent badges, Report again, form submission, email modal
 2. `view_logs.php` -- table loads, sorting, pagination, detail expand
-3. `map_view.html` -- markers render, clusters work, popups show
-4. `map_<brand>.html` -- brand filtering works
-5. `log_trolley.php` -- POST returns 200 with `logData`
-6. `privacy.html`, `terms.html`, `faq.html` -- pages render
+3. `map_view.html` -- markers render, clusters work, popups show, mouse drag pans
+4. `map_brand.html?brand=Coles` -- brand filtering works; old `map_coles.html` redirects here
+5. `log_trolley.php` -- GET returns a CSRF token; POST with that token returns 200 with `logData`
+6. `api_recent_reports.php` -- returns `ageDays` and recent uncollected reports
+7. `privacy.html`, `terms.html`, `faq.html` -- pages render
 
 
 ## Rollback
 
-To roll back, replace the deployed files with previous versions. Data continuity depends on `trolley_logs.json` -- back it up before any deployment.
+To roll back, replace the deployed files with previous versions. Data continuity depends on `trolley_data.db` -- back it up before any deployment. Do not overwrite the live database with an empty file.
 
 ```bash
 # Backup current data
-scp user@server:/public_html/trolley/trolley_logs.json ./trolley_logs_backup_$(date +%Y%m%d).json
+scp user@server:/public_html/trolley/trolley_data.db ./trolley_data_backup_$(date +%Y%m%d).db
 
 # Deploy previous version
 scp -r trolley_v1.2/ user@server:/public_html/trolley/
 
 # Restore data if needed
-scp ./trolley_logs_backup_20260405.json user@server:/public_html/trolley/trolley_logs.json
+scp ./trolley_data_backup_20260405.db user@server:/public_html/trolley/trolley_data.db
 ```

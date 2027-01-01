@@ -26,7 +26,7 @@ Your phone will ask for permission to share your location. You must allow this f
 
 Once permission is granted, the app displays your coordinates (latitude and longitude) and the current date/time.
 
-The report map also shows recent uncollected trolleys as round badges in the brand colours, labelled with the brand code such as **CO**, **WO**, or **SP**. A number on the badge is how many times that trolley has been reported. Tap a badge, then tap **Report again** and confirm if the trolley is still there. That saves another report for the same trolley and updates the count. The admin sets how many days a trolley stays on this map. The default is 14 days.
+The report map also shows recent uncollected trolleys as round badges in the brand colours, labelled with the brand code such as **CO**, **WO**, or **SP**. A number on the badge is how many times that trolley has been reported. Tap a badge, then tap **Report again** and confirm if the trolley is still there. That saves another report for the same trolley and updates the count. You can then email the brand owner or local council, the same way as after a new report. The admin sets how many days a trolley stays on this map. The default is 14 days.
 
 **Important:** Do not use this from your home or any location you do not want to share publicly. The GPS coordinates you submit are visible to everyone on the public map and list.
 
@@ -140,6 +140,9 @@ No. This adds the report to the public log and map. The optional email feature l
 
 **Q: Can I delete a report?**
 There is no self-service delete. Contact info@sandgroper.net with the approximate date, time, and location of the report.
+
+**Q: What are the round badges on the report map?**
+They are recent uncollected trolleys. Tap a badge, then tap **Report again** if the trolley is still there. The number on the badge is how many times that trolley has been reported.
 
 **Q: Why does it say "Geolocation not supported" or "Permission denied"?**
 Your browser must support the Geolocation API and you must allow location access. Ensure you are using HTTPS (not HTTP) and that location services are enabled on your device.

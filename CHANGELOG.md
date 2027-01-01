@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Admin setting for how many days a trolley stays on the home map (default 14; 0 hides them)
 - `api_recent_reports.php` and `reports.original_report_id` so re-reports stay linked to the first report
 - Desktop mouse-drag pan fallback on the public maps
+- After **Report again**, the email prompt offers the brand owner and local council
 
 ### Changed
 - Public maps can pan by mouse drag as well as touch

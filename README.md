@@ -11,7 +11,7 @@ Live at: [https://sandgroper.net/trolley/](https://sandgroper.net/trolley/)
 
 Abandoned shopping trolleys are a persistent urban problem across Perth and regional WA. This app provides a simple "3-tap" reporting workflow:
 
-1. **Tap** "Get Trolley Location" (captures GPS coordinates and timestamp)
+1. **Set the location** with "Get Trolley Location", a map tap, a dragged pin, or **Report again** on a recent trolley
 2. **Tap** the trolley brand(s) found (Coles, Woolworths, Aldi, IGA, Kmart, Big W, Bunnings, Spudshed, Other)
 3. **Tap** "Submit Now"
 
@@ -41,7 +41,7 @@ After submission, users can optionally email the report to the trolley's brand o
 | Layer       | Technology                                                    |
 |-------------|---------------------------------------------------------------|
 | Frontend    | Vanilla HTML5, CSS3, JavaScript (ES6+)                        |
-| Backend     | PHP 7.4+                                                      |
+| Backend     | PHP 8+                                                        |
 | Data Store  | SQLite (`trolley_data.db`); public reads via `api_logs.php`   |
 | Geocoding   | Nominatim (OpenStreetMap) reverse geocoding API               |
 | Maps        | Leaflet.js 1.9.4 + Leaflet.markercluster 1.4.1               |
@@ -88,9 +88,11 @@ trolley/
 
 Key settings in `log_trolley.php`:
 
-- `$jsonLogFileName` -- output log filename (default: `trolley_logs.json`)
 - `$nominatimUserAgent` -- User-Agent string for Nominatim API requests (must comply with their usage policy)
 - `$nominatimBaseUrl` -- Nominatim API endpoint
+- `$rateLimitMaxRequests` / `$rateLimitWindowSeconds` -- server submission cap
+
+Admin map settings (Logs tab): red-dot age, and how many days recent trolleys stay on the home map (default 14; 0 hides them).
 
 Key settings in `index.html` (JavaScript):
 

@@ -274,9 +274,7 @@ Functions are defined in the global scope, initialised on `DOMContentLoaded`.
 ### Data Loading
 
 #### `fetchLogs()`
-Async function that fetches `trolley_logs.json`, assigns stable row IDs, sorts the data, and renders the table.
-
-**Cache busting:** Appends `?_=<timestamp>` to the fetch URL.
+Async function that fetches `api_logs.php`, assigns stable row IDs, sorts the data, and renders the table.
 
 **Error handling:** Displays error message in `#error-loading` div on failure.
 
@@ -410,7 +408,7 @@ All functions defined within a single `DOMContentLoaded` listener.
 ---
 
 #### `loadMarkers()`
-Async function that fetches `trolley_logs.json` and creates Leaflet markers for all entries with valid coordinates.
+Async function that fetches `api_logs.php` and creates Leaflet markers for all entries with valid coordinates. Reports older than the admin red-dot age render as red dots. Desktop mouse drag pan is handled by `map_mouse_pan.js`.
 
 **Marker popups include:** Brand(s), reported date/time, suburb/state, conditions, comments.
 

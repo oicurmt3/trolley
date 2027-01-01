@@ -18,6 +18,9 @@ Glossary of terms, abbreviations, data values, and domain-specific vocabulary us
 | Trolley Spotter     | An anonymous user who submits a trolley report                                                            |
 | Nominatim           | OpenStreetMap's free geocoding service used for reverse geocoding                                          |
 | MarkerCluster       | A Leaflet.js plugin that groups nearby map markers into clusters for performance and readability            |
+| Recent trolley      | An uncollected report shown as a round brand badge on the home map while it is inside the admin age limit |
+| Report again        | A new report linked to an existing recent trolley. It reuses that trolley's location and brands and raises the report count |
+| Red dot             | A public-map marker used when a report is at least as old as the admin red-dot age |
 
 
 ## Brand Identifiers

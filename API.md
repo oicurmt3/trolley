@@ -8,9 +8,13 @@ This document provides a concise usage guide for integrating with the Trolley Re
 ## Submit a Trolley Report
 
 ```
+GET /log_trolley.php
 POST /log_trolley.php
 Content-Type: application/json
+X-CSRF-Token: <token from the GET response>
 ```
+
+A POST also needs a same-site session cookie from that GET. The browser flow already does this.
 
 ### Minimal Request
 
@@ -103,15 +107,15 @@ Returns `{ "ageDays": 14, "reports": [ ... ] }`. Each report includes `id`, coor
 ## Read All Reports
 
 ```
-GET /trolley_logs.json
+GET /api_logs.php
 ```
 
-Returns a JSON array of all report objects. Append `?_=<timestamp>` to bust cache.
+Returns a JSON array of all report objects. Optional filters: `brand`, `after`, `before`, `limit`, `offset`.
 
 ### Example (cURL)
 
 ```bash
-curl -s "https://sandgroper.net/trolley/trolley_logs.json?_=$(date +%s)" | python3 -m json.tool
+curl -s "https://sandgroper.net/trolley/api_logs.php" | python3 -m json.tool
 ```
 
 
@@ -183,8 +187,9 @@ async function submitTrolleyReport(lat, lon, brands) {
 
 ## Notes
 
-- **CORS:** The endpoint allows `*` origin (any domain can POST)
-- **Rate limiting:** Client-side only (cookie-based, 20/12hrs) -- no server-side enforcement
-- **Geocoding:** Server enriches with suburb/state/LGA via Nominatim; may return `null` if rate-limited by Nominatim
-- **File storage:** Reports stored as flat JSON array; no database
-- **No authentication:** The API is open and requires no API key or token
+- **CORS:** Restricted to `sandgroper.net`
+- **CSRF:** POST requires `X-CSRF-Token` from `GET /log_trolley.php` and the matching session cookie
+- **Rate limiting:** Client cookie cap (20 per 12 hours) plus a server hashed-IP limit
+- **Geocoding:** Server enriches with suburb/state/LGA via Nominatim; may return `null` if rate-limited by Nominatim. Report again skips a new geocode and copies the original suburb, state, and LGA
+- **Storage:** Reports are saved in SQLite (`trolley_data.db`). Public reads use `api_logs.php` and `api_recent_reports.php`
+- **No reporter accounts:** Submitting a report needs the CSRF session token. Admin tools use a separate login

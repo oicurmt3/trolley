@@ -1,12 +1,12 @@
 # Deployment Guide -- WA Trolley Report
 
-**Target Environment:** Shared hosting (Apache) with PHP 7.4+
+**Target Environment:** Shared hosting (Apache) with PHP 8+
 **Current Production URL:** `https://sandgroper.net/trolley/`
 
 
 ## Prerequisites
 
-- Web server with PHP 7.4+ (Apache recommended; nginx with PHP-FPM also works)
+- Web server with PHP 8+ (Apache recommended; nginx with PHP-FPM also works)
 - `file_get_contents()` enabled for external URLs (for Nominatim API calls)
 - `allow_url_fopen = On` in `php.ini`
 - SSL/TLS certificate (HTTPS required for Geolocation API in modern browsers)
@@ -23,16 +23,12 @@ Upload all project files to your target directory. The expected structure is:
 |-- log_trolley.php
 |-- view_logs.php
 |-- map_view.html
-|-- map_coles.html
-|-- map_woolworths.html
-|-- map_aldi.html
-|-- map_iga.html
-|-- map_kmart.html
-|-- map_bigw.html
-|-- map_bunnings.html
-|-- map_spudshed.html
-|-- map_other.html
-|-- trolley_logs.json
+|-- map_brand.html
+|-- api_logs.php
+|-- api_recent_reports.php
+|-- report_location_map.js
+|-- map_mouse_pan.js
+|-- trolley_data.db
 |-- suburb_lga_mapping.json
 |-- lga_contact_details.json
 |-- lga_emails.json
@@ -46,15 +42,14 @@ All paths in the application are relative, so the app will work in any subdirect
 
 ## Step 2: Set File Permissions
 
-The PHP process needs to read and write the JSON log file and read the mapping files.
+The PHP process needs to read and write the SQLite database and read the mapping files.
 
 ```bash
 # Make the trolley directory writable (for error_log)
 chmod 755 /path/to/trolley/
 
-# Data file -- read/write for PHP, readable by web server
-chmod 664 /path/to/trolley/trolley_logs.json
-chown www-data:www-data /path/to/trolley/trolley_logs.json
+# SQLite database -- read/write for PHP, blocked from the web by .htaccess
+chmod 664 /path/to/trolley/trolley_data.db
 
 # Mapping files -- read-only
 chmod 644 /path/to/trolley/suburb_lga_mapping.json
@@ -71,13 +66,7 @@ On shared hosting (cPanel), the user and PHP process typically run as the same u
 
 ## Step 3: Initialise the Data File
 
-If deploying fresh, create an empty `trolley_logs.json`:
-
-```bash
-echo "[]" > /path/to/trolley/trolley_logs.json
-```
-
-If migrating, upload your existing `trolley_logs.json` with all existing entries.
+On a fresh deploy, the first submission creates `trolley_data.db`. On an existing site, leave the live database in place and do not upload a local copy over it.
 
 
 ## Step 4: Verify PHP Configuration
@@ -176,7 +165,7 @@ You may want to prevent direct browsing of certain files:
 </FilesMatch>
 ```
 
-**Note:** `trolley_logs.json` must remain publicly accessible as it is fetched by the frontend.
+**Note:** Public pages read reports from `api_logs.php` and `api_recent_reports.php`. Keep `trolley_data.db` blocked from the web.
 
 ### Enable Compression
 
@@ -192,7 +181,7 @@ You may want to prevent direct browsing of certain files:
 <FilesMatch "\.(html|css|js)$">
     Header set Cache-Control "public, max-age=3600"
 </FilesMatch>
-<FilesMatch "trolley_logs\.json$">
+<FilesMatch "\.(html|php)$">
     Header set Cache-Control "no-cache, must-revalidate"
 </FilesMatch>
 ```
@@ -203,21 +192,21 @@ You may want to prevent direct browsing of certain files:
 | Symptom                                   | Likely Cause                                          | Fix                                                    |
 |-------------------------------------------|-------------------------------------------------------|--------------------------------------------------------|
 | GPS says "Permission denied"              | HTTPS not configured or user denied permission         | Ensure HTTPS is active; user must grant location access |
-| Submissions fail with 500 error            | `trolley_logs.json` not writable                       | Check file/directory permissions                        |
+| Submissions fail with 500 error            | `trolley_data.db` not writable                         | Check file/directory permissions                        |
 | Suburb/State/LGA are null in responses     | Nominatim API blocked (403/509)                        | Check error_log; comply with Nominatim usage policy     |
-| Map shows no markers                       | `trolley_logs.json` is empty or inaccessible           | Verify file exists and is valid JSON array               |
+| Map shows no markers                       | `api_logs.php` failed or the database is empty         | Check the API response and `trolley_data.db`            |
 | Email links do not open                    | No `mailto:` handler on device                         | Manual copy fallback is provided in the modal           |
-| Brand maps show no data                    | No entries for that brand in `trolley_logs.json`       | Expected behaviour for brands with zero reports         |
+| Brand maps show no data                    | No reports for that brand                              | Expected behaviour for brands with zero reports         |
+| Home map shows no recent badges            | Admin recent age is 0, or no uncollected recent reports | Check admin Logs settings and `api_recent_reports.php` |
 
 
 ## Production Hardening Checklist
 
-- [ ] Restrict CORS origin in `log_trolley.php` from `*` to your domain
+- [ ] Confirm CORS stays limited to sandgroper.net
 - [ ] Enable HTTPS redirect via `.htaccess` or server config
 - [ ] Set `display_errors = Off` in PHP
-- [ ] Implement server-side rate limiting (e.g., per-IP throttle)
-- [ ] Add CSRF token to form submission
-- [ ] Set up automated backup for `trolley_logs.json`
+- [ ] Confirm server-side rate limiting and the CSRF token are active
+- [ ] Set up automated backup for `trolley_data.db`
 - [ ] Monitor `error_log` for Nominatim blocks
 - [ ] Consider Content Security Policy (CSP) headers
 - [ ] Restrict direct access to `error_log` and `lga_emails.json`

@@ -10,16 +10,16 @@
 
 WA Trolley Report is a community web app for reporting abandoned shopping trolleys across Western Australia. Users submit GPS-tagged reports via a mobile-friendly form, optionally emailing brand owners and local councils. All reports are publicly viewable on an interactive map and sortable list.
 
-The app runs on shared hosting with no database, no frameworks, and no build step. All frontend pages are self-contained single-file HTML with inline CSS and JS. The backend is a single PHP file that handles validation, geocoding, and JSON file storage.
+The app runs on shared hosting with SQLite, no frameworks, and no build step. Reports are saved by `log_trolley.php`. Public maps and the list read `api_logs.php`. The home report map reads `api_recent_reports.php`.
 
 
 ## 2. Current State
 
 **Status:** Live and operational.
 
-**As built (January 2027):** Reports are stored in SQLite (`trolley_data.db`). The home report map loads recent uncollected trolleys from `api_recent_reports.php` and shows them as round brand badges. **Report again** posts `originalReportId` to `log_trolley.php` and links the new row with `original_report_id`. Admin sets the recent-trolley age (default 14 days, 0 hides the badges) and the age at which public-map markers become red dots. Public maps load `map_mouse_pan.js` so a desktop mouse drag can pan the map.
+**As built (January 2027):** Reports are stored in SQLite (`trolley_data.db`). The home report map loads recent uncollected trolleys from `api_recent_reports.php` and shows them as round brand badges. **Report again** posts `originalReportId` to `log_trolley.php`, links the new row with `original_report_id`, and then opens the email prompt so the reporter can email the brand. Admin sets the recent-trolley age (default 14 days, 0 hides the badges) and the age at which public-map markers become red dots. Public maps load `map_mouse_pan.js` so a desktop mouse drag can pan the map.
 
-**Data volume:** ~100+ reports in `trolley_logs.json` (as of early 2026).
+**Data volume:** Reports live in `trolley_data.db`. `trolley_logs.json` is a legacy snapshot and is not the live write target.
 
 **Known operational issue:** Nominatim (OpenStreetMap) intermittently blocks requests with 403/509 errors. When this happens, submissions still succeed but suburb, state, and LGA fields are `null`. The error log shows this has occurred periodically since April 2025. This does not cause data loss -- it only affects the richness of the geocoded data.
 
@@ -27,14 +27,10 @@ The app runs on shared hosting with no database, no frameworks, and no build ste
 
 | Item                          | Severity | Notes                                                    |
 |-------------------------------|----------|----------------------------------------------------------|
-| CORS set to `*`               | Medium   | Should be restricted to `sandgroper.net`                  |
-| No server-side rate limiting   | Medium   | Cookie-based only; trivially bypassed                     |
-| No CSRF token                 | Medium   | Form POST has no anti-forgery protection                  |
-| JSON flat-file scaling         | Low      | Entire file read/rewritten per submission; OK for now     |
-| IP address logging commented out | Info   | Line exists but is commented out in `log_trolley.php`     |
 | `lga_emails.json` unused       | Info     | Legacy file; not referenced by any active code            |
 | Inline styles in some places   | Info     | A few `style=""` attributes remain in JS-generated HTML   |
-| Brand emails hardcoded client-side | Low  | `brandEmailAddresses` in `index.html` JS; requires code edit to update |
+| Brand emails loaded from server config | Info | `index.html` starts with fallbacks, then loads brand contacts from `log_trolley.php` |
+| Legacy brand map URLs          | Info     | `map_coles.html` and the other old brand pages redirect to `map_brand.html` |
 
 
 ## 3. Architecture at a Glance
@@ -42,20 +38,21 @@ The app runs on shared hosting with no database, no frameworks, and no build ste
 ```
 Frontend (browser)              Backend (server)                Storage (filesystem)
 ------------------              ----------------                --------------------
-index.html                      log_trolley.php                 trolley_logs.json
-  - Form + GPS capture            - Input validation              - JSON array of reports
-  - Brand/condition selection      - Nominatim reverse geocode
-  - POST to backend                - LGA lookup (2-step)         suburb_lga_mapping.json
-  - Email prompt modal             - File-locked JSON append       - Suburb -> LGA key
-  - Rate limiting (cookies)        - Returns enriched logData
-                                                                 lga_contact_details.json
-view_logs.php                                                      - LGA key -> name + email
-  - Fetches trolley_logs.json
+index.html                      log_trolley.php                 trolley_data.db
+  - Form, GPS, or map pin         - CSRF + rate limit             - SQLite reports
+  - Recent brand badges           - Nominatim reverse geocode
+  - Report again                  - LGA lookup (2-step)         suburb_lga_mapping.json
+  - Email prompt modal            - SQLite insert                 - Suburb -> LGA key
+  - Rate limiting (cookies)       - Returns enriched logData
+                                api_recent_reports.php          lga_contact_details.json
+view_logs.php                     - Recent uncollected trolleys   - LGA key -> name + email
+  - Fetches api_logs.php
   - Sortable paginated table
 
-map_view.html / map_<brand>.html
+map_view.html / map_brand.html
   - Leaflet.js + MarkerCluster
-  - Fetches trolley_logs.json
+  - Fetches api_logs.php
+  - map_mouse_pan.js for desktop drag
 ```
 
 
@@ -68,22 +65,21 @@ map_view.html / map_<brand>.html
 | `index.html`       | HTML | 72 KB | Report form (single-file: HTML + CSS + JS)      |
 | `log_trolley.php`  | PHP  | 11 KB | Backend API endpoint                            |
 | `view_logs.php`    | PHP  | 28 KB | Log viewer page (server-rendered HTML + client JS) |
-| `map_view.html`    | HTML | 18 KB | All-brands interactive map                      |
-| `map_coles.html`   | HTML | 33 KB | Coles-only filtered map                         |
-| `map_woolworths.html` | HTML | 33 KB | Woolworths-only filtered map                 |
-| `map_aldi.html`    | HTML | 33 KB | Aldi-only filtered map                          |
-| `map_iga.html`     | HTML | 33 KB | IGA-only filtered map                           |
-| `map_kmart.html`   | HTML | 33 KB | Kmart-only filtered map                         |
-| `map_bigw.html`    | HTML | 33 KB | Big W-only filtered map                         |
-| `map_bunnings.html`| HTML | 33 KB | Bunnings-only filtered map                      |
-| `map_spudshed.html`| HTML | 33 KB | Spudshed-only filtered map                      |
-| `map_other.html`   | HTML | 33 KB | Other brands filtered map                       |
+| `map_view.html`    | HTML |       | All-brands interactive map                      |
+| `map_brand.html`   | HTML |       | Brand-filtered map (`?brand=Coles` and others)  |
+| `report_location_map.js` | JS |    | Home report map, recent badges, Report again    |
+| `map_mouse_pan.js` | JS |         | Desktop mouse pan fallback for public maps      |
+| `api_logs.php`     | PHP  |       | Public report reads from SQLite                 |
+| `api_recent_reports.php` | PHP |  | Recent uncollected trolleys for the home map |
+| `admin.php`        | PHP  |       | Admin login, logs, collections, map age settings |
+| `map_<brand>.html` | HTML |       | Legacy redirects to `map_brand.html`            |
 
 ### Data Files
 
 | File                       | Format | Description                            | Writable |
 |----------------------------|--------|----------------------------------------|----------|
-| `trolley_logs.json`        | JSON   | All report entries (main data store)    | Yes      |
+| `trolley_data.db`          | SQLite | All report entries (main data store)    | Yes      |
+| `trolley_logs.json`        | JSON   | Legacy snapshot; not the live write target | No    |
 | `suburb_lga_mapping.json`  | JSON   | Suburb name to LGA key lookup (~359 entries) | No  |
 | `lga_contact_details.json` | JSON   | LGA key to full name + email (30 LGAs)  | No      |
 | `lga_emails.json`          | JSON   | Legacy suburb/LGA/email mapping (unused) | No     |
@@ -94,7 +90,7 @@ map_view.html / map_<brand>.html
 |----------------|----------------------|
 | `privacy.html` | Privacy policy        |
 | `terms.html`   | Terms and conditions  |
-| `faq.html`     | FAQ (9 questions)     |
+| `faq.html`     | FAQ, including recent map badges and Report again |
 
 ### Other
 
@@ -124,8 +120,9 @@ No server-side dependencies. No `composer.json`, no `package.json`, no build too
 2. **index.html (JS):** Add the brand's email address to the `brandEmailAddresses` object.
 3. **view_logs.php:** Add brand colour CSS variables. Add entry in `customBrandText` object for the 2-letter abbreviation.
 4. **map_view.html:** No changes needed (it displays all brands automatically).
-5. **Create `map_brandname.html`:** Duplicate an existing brand map file and update the target brand filter and page title.
-6. **map_view.html:** Add a brand link button in `.brand-links`.
+5. **map_brand.html:** Add the brand to the allowed brand list and colours.
+6. **map_view.html:** Add a brand link button in `.brand-links` pointing at `map_brand.html?brand=...`.
+7. **Home badges:** Add the short code and colours in `report_location_map.js`.
 
 ### Update a Brand Email Address
 
@@ -153,7 +150,7 @@ In `view_logs.php`, change the `itemsPerPage` constant (currently `30`).
 
 - **Provider:** Shared hosting (cPanel-based)
 - **Server path:** `/home/perthrel/sandgroper.net/trolley/` (visible in error log paths)
-- **PHP version:** 7.4+ (check with hosting provider)
+- **PHP version:** 8+ (check with hosting provider)
 - **SSL:** Active (required for Geolocation API)
 - **Domain:** sandgroper.net
 - **Subdirectory:** /trolley/
@@ -163,15 +160,15 @@ All paths in the code are relative, so the app is portable to any subdirectory.
 
 ## 8. Backup and Recovery
 
-There is no automated backup system. The critical file to back up is `trolley_logs.json` -- it contains all report data.
+There is no automated backup system. The critical file to back up is `trolley_data.db` -- it contains all report data. Copy the WAL/SHM sidecars too if they are present.
 
 **Manual backup:**
 
 ```bash
-cp trolley_logs.json trolley_logs_backup_$(date +%Y%m%d).json
+cp trolley_data.db trolley_data_backup_$(date +%Y%m%d).db
 ```
 
-**Recovery:** Replace `trolley_logs.json` with the backup file. Ensure it is valid JSON (array format).
+**Recovery:** Replace `trolley_data.db` with the backup file. Keep the database blocked from the web by `.htaccess`.
 
 
 ## 9. Monitoring
@@ -188,13 +185,10 @@ Check `error_log` periodically for:
 
 These are documented observations, not commitments:
 
-- **Database migration:** If report volume grows significantly, migrating from JSON flat-file to MySQL/SQLite would improve write performance and enable querying
-- **Server-side rate limiting:** Per-IP throttling would prevent abuse that bypasses client-side cookies
-- **CSRF protection:** Adding a token to the form would prevent cross-site submission attacks
-- **Nominatim caching:** Caching geocode results for recently-seen coordinates would reduce API calls and avoid rate limiting
-- **Admin interface:** A simple authenticated page for viewing/deleting reports and managing LGA data
 - **Photo upload:** Allowing users to attach a photo of the trolley
 - **Regional expansion:** Extending suburb/LGA mapping beyond Perth metro
+
+CSRF, server rate limiting, Nominatim caching, SQLite storage, and the admin page are already in place.
 
 
 ## 11. Documentation Index

@@ -42,8 +42,9 @@ Upload these from your local clone (match PR branch) into the live `trolley/` di
 - `index.html`, `styles.css`, `favicon.svg`
 - `view_logs.php`, `map_view.html`, `map_brand.html`
 - `map_my_location.js`, `map_my_location.css`
-- `log_trolley.php`, `api_logs.php`, `api_notifications.php`, `api_collections.php`
+- `log_trolley.php`, `api_logs.php`, `api_recent_reports.php`, `api_map_settings.php`, `api_notifications.php`, `api_collections.php`
 - `admin.php`, `brand_portal.php`, `db.php`
+- `report_location_map.js`, `map_mouse_pan.js`
 - `privacy.html`, `terms.html`, `faq.html`
 
 **Legacy map stubs** (keep — they 302 to `map_brand.html`)

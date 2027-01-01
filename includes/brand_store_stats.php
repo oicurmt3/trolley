@@ -116,11 +116,14 @@ function brand_store_stat_nearest_index(array $stores, float $latitude, float $l
 
 /**
  * @param list<array<string, mixed>> $reports
- * @return list<array<string, mixed>>
+ * @return array{brands: list<array<string, mixed>>, overallAvgDistanceKm: float|null, overallCount: int, overallRereportCount: int}
  */
 function brand_store_stats_from_reports(array $reports): array
 {
     $out = [];
+    $overallCount = 0;
+    $overallRereportCount = 0;
+    $overallDistanceSum = 0.0;
 
     foreach (brand_store_stat_files() as $brand => $filename) {
         $stores = brand_store_stat_load($filename);
@@ -172,9 +175,12 @@ function brand_store_stats_from_reports(array $reports): array
             $storeRows[$nearestIndex]['distanceSumKm'] += $distanceKm;
             $brandReports++;
             $brandDistanceSum += $distanceKm;
+            $overallCount++;
+            $overallDistanceSum += $distanceKm;
             if ($isRereport) {
                 $storeRows[$nearestIndex]['rereportCount']++;
                 $brandRereports++;
+                $overallRereportCount++;
             }
         }
 
@@ -206,5 +212,10 @@ function brand_store_stats_from_reports(array $reports): array
         ];
     }
 
-    return $out;
+    return [
+        'brands' => $out,
+        'overallAvgDistanceKm' => $overallCount > 0 ? round($overallDistanceSum / $overallCount, 2) : null,
+        'overallCount' => $overallCount,
+        'overallRereportCount' => $overallRereportCount,
+    ];
 }

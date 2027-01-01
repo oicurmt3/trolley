@@ -235,7 +235,10 @@ if ($isAuthenticated && isset($_GET['action'])) {
             'last30Days' => $last30Days,
             'todayPerth' => $todayPerth,
             'conditionCounts' => $conditionCounts,
-            'brandStoreStats' => $brandStoreStats
+            'brandStoreStats' => $brandStoreStats['brands'],
+            'overallNearestStoreAvgKm' => $brandStoreStats['overallAvgDistanceKm'],
+            'overallNearestStoreCount' => $brandStoreStats['overallCount'],
+            'overallNearestStoreRereportCount' => $brandStoreStats['overallRereportCount']
         ]);
         exit;
     }
@@ -884,10 +887,12 @@ if ($isAuthenticated && isset($_GET['action'])) {
         .bar-value { margin-left: 6px; font-size: 0.8em; color: #aaa; }
 
         .store-stats-note { font-size: 0.85em; color: #aaa; margin: 0 0 12px; }
+        .stat-grid.store-overall-grid { grid-template-columns: 1fr; }
         .store-brand-block { margin-bottom: 22px; }
         .store-brand-block h3 { margin: 10px 0 8px; font-size: 1em; }
         .store-stats-table { margin-bottom: 0; }
         .store-stats-table td.num, .store-stats-table th.num { text-align: right; white-space: nowrap; }
+        .store-stats-table tr.store-stats-total td { font-weight: bold; }
         #tab-stats .log-table-container { min-height: min-content; }
 
         /* Toast notification */
@@ -922,6 +927,7 @@ if ($isAuthenticated && isset($_GET['action'])) {
                 box-sizing: border-box;
             }
             .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-grid.store-overall-grid { grid-template-columns: 1fr; }
             table { font-size: 0.8em; }
             th, td { padding: 6px; }
             .bar-label { width: 70px; font-size: 0.75em; }
@@ -1013,6 +1019,9 @@ if ($isAuthenticated && isset($_GET['action'])) {
         <div id="daily-chart" class="bar-chart"></div>
         <h2>Closest store statistics</h2>
         <p class="store-stats-note">Each report, including re-reports, is counted against the closest listed store of that brand. Average distance is from the report pin to that store. Closest store is location context only, not proof of ownership. Other has no store list.</p>
+        <div class="stat-grid store-overall-grid">
+            <div class="stat-card"><div class="stat-value" id="stat-overall-store-km">-</div><div class="stat-label">Avg distance to nearest store</div></div>
+        </div>
         <h3>By brand</h3>
         <div class="log-table-container">
             <table class="store-stats-table">
@@ -1428,7 +1437,8 @@ document.addEventListener('DOMContentLoaded', () => {
             renderBarChart('condition-chart', data.conditionCounts, 10);
 
             renderBarChart('daily-chart', data.last30Days || {}, 30);
-            renderBrandStoreStats(data.brandStoreStats || []);
+            document.getElementById('stat-overall-store-km').textContent = formatStoreKm(data.overallNearestStoreAvgKm);
+            renderBrandStoreStats(data.brandStoreStats || [], data);
         } catch (e) { console.error('Stats load error:', e); }
 
         // Also load collection stats into the same tab
@@ -1466,11 +1476,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return Number(value).toFixed(2) + ' km';
     }
 
-    function renderBrandStoreStats(rows) {
+    function renderBrandStoreStats(rows, totals) {
         const summary = document.getElementById('brand-store-summary-body');
         const details = document.getElementById('brand-store-details');
         summary.innerHTML = '';
         details.innerHTML = '';
+        totals = totals || {};
 
         if (!rows.length) {
             summary.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#aaa;">No store statistics yet.</td></tr>';
@@ -1521,6 +1532,14 @@ document.addEventListener('DOMContentLoaded', () => {
             block.appendChild(wrap);
             details.appendChild(block);
         });
+
+        const totalTr = document.createElement('tr');
+        totalTr.className = 'store-stats-total';
+        totalTr.innerHTML = '<td>All brands</td>'
+            + '<td class="num">' + Number(totals.overallNearestStoreCount || 0) + '</td>'
+            + '<td class="num">' + Number(totals.overallNearestStoreRereportCount || 0) + '</td>'
+            + '<td class="num">' + formatStoreKm(totals.overallNearestStoreAvgKm) + '</td>';
+        summary.appendChild(totalTr);
     }
 
     // --- Load Logs ---

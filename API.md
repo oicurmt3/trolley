@@ -65,6 +65,8 @@ A POST also needs a same-site session cookie from that GET. The browser flow alr
 }
 ```
 
+An IGA report can also include `logData.nearestIgaStore` with the likely nearest listed store. That store is location context only.
+
 ### Error Responses
 
 | Code | Cause                                        |

@@ -24,6 +24,15 @@ Upload all project files to your target directory. The expected structure is:
 |-- view_logs.php
 |-- map_view.html
 |-- map_brand.html
+|-- iga_store_layer.js
+|-- iga_wa_stores.json
+|-- coles_wa_stores.json
+|-- woolworths_wa_stores.json
+|-- aldi_wa_stores.json
+|-- spudshed_wa_stores.json
+|-- kmart_wa_stores.json
+|-- bunnings_wa_stores.json
+|-- bigw_wa_stores.json
 |-- api_logs.php
 |-- api_recent_reports.php
 |-- report_location_map.js

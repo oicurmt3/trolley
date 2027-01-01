@@ -12,6 +12,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `api_recent_reports.php` and `reports.original_report_id` so re-reports stay linked to the first report
 - Desktop mouse-drag pan fallback on the public maps
 - After **Report again**, the email prompt offers the brand owner and local council
+- Brand maps show listed store pins and nearest-store labels for IGA, Coles, Woolworths, Aldi, Spudshed, Kmart, Bunnings, and Big W
+- Public list groups a re-reported trolley and shows every report in the detail panel
 
 ### Changed
 - Public maps can pan by mouse drag as well as touch

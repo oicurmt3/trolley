@@ -44,7 +44,7 @@ Upload these from your local clone (match PR branch) into the live `trolley/` di
 - `map_my_location.js`, `map_my_location.css`
 - `log_trolley.php`, `api_logs.php`, `api_recent_reports.php`, `api_map_settings.php`, `api_notifications.php`, `api_collections.php`
 - `admin.php`, `brand_portal.php`, `db.php`
-- `report_location_map.js`, `map_mouse_pan.js`
+- `report_location_map.js`, `map_mouse_pan.js`, `iga_store_layer.js`
 - `privacy.html`, `terms.html`, `faq.html`
 
 **Legacy map stubs** (keep — they 302 to `map_brand.html`)
@@ -56,6 +56,7 @@ Upload these from your local clone (match PR branch) into the live `trolley/` di
 - `brand_contacts.example.json` (template only — **not** `brand_contacts.json` on existing sites)
 - `trolley_logs.example.json` (template only — **not** `trolley_logs.json`)
 - `lga_contact_details.json`, `suburb_lga_mapping.json` (upload only if you intend to replace council mapping data)
+- `iga_wa_stores.json`, `coles_wa_stores.json`, `woolworths_wa_stores.json`, `aldi_wa_stores.json`, `spudshed_wa_stores.json`, `kmart_wa_stores.json`, `bunnings_wa_stores.json`, `bigw_wa_stores.json`
 
 **Maintenance scripts (blocked from web by `.htaccess`)**
 

@@ -63,6 +63,8 @@ curl -s https://yourdomain.com/trolley/api_logs.php | head -c 80
 | `view_logs.php`            | No       | Yes    | Log viewer                      |
 | `map_view.html`            | No       | Yes    | All-brands map                  |
 | `map_brand.html`           | No       | Yes    | Consolidated per-brand map      |
+| `iga_store_layer.js`       | No       | Yes    | Brand store overlay             |
+| `*_wa_stores.json`         | No       | Yes    | Listed store pins for brand maps |
 | `map_<brand>.html` (x9)   | No       | Yes    | Legacy redirects to map_brand   |
 | `trolley_data.db`          | Yes      | No     | SQLite store (blocked by .htaccess) |
 | `trolley_logs.json`        | No*      | Yes*   | Legacy snapshot; maps use api_logs.php |

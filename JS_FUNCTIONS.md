@@ -448,9 +448,11 @@ Escapes HTML special characters to prevent XSS in map popups.
 ---
 
 
-## map_<brand>.html (Brand Maps)
+## map_brand.html (Brand Maps)
 
-Each brand map file follows the same structure as `map_view.html` with one key difference: markers are filtered to only include log entries where the `brands` array contains the target brand.
+Legacy `map_<brand>.html` files redirect to `map_brand.html?brand=...`. The brand map follows the same structure as `map_view.html` with one key difference: markers are filtered to only include log entries where the `brands` array contains the target brand.
+
+For IGA, Coles, Woolworths, Aldi, Spudshed, Kmart, Bunnings, and Big W, `iga_store_layer.js` also loads the matching store JSON, draws store pins, and adds a nearest-store label. That label is location context only.
 
 ### Additional Functions (per-brand maps)
 

@@ -17,7 +17,7 @@ The app runs on shared hosting with SQLite, no frameworks, and no build step. Re
 
 **Status:** Live and operational.
 
-**As built (January 2027):** Reports are stored in SQLite (`trolley_data.db`). The home report map loads recent uncollected trolleys from `api_recent_reports.php` and shows them as round brand badges. **Report again** posts `originalReportId` to `log_trolley.php`, links the new row with `original_report_id`, and then opens the email prompt so the reporter can email the brand. Admin sets the recent-trolley age (default 14 days, 0 hides the badges) and the age at which public-map markers become red dots. Public maps load `map_mouse_pan.js` so a desktop mouse drag can pan the map.
+**As built (January 2027):** Reports are stored in SQLite (`trolley_data.db`). The home report map loads recent uncollected trolleys from `api_recent_reports.php` and shows them as round brand badges. **Report again** posts `originalReportId` to `log_trolley.php`, links the new row with `original_report_id`, and then opens the email prompt so the reporter can email the brand. The public list groups a re-reported trolley into one row and shows every report in the detail panel. Admin sets the recent-trolley age (default 14 days, 0 hides the badges) and the age at which public-map markers become red dots. Public maps load `map_mouse_pan.js` so a desktop mouse drag can pan the map. Brand maps for IGA, Coles, Woolworths, Aldi, Spudshed, Kmart, Bunnings, and Big W load `iga_store_layer.js` and the matching `*_wa_stores.json` file, draw store pins, and show a nearest-store label. Coles uses **Nearest Coles**; the others use **Likely nearest …**. That label is location context only. An IGA submit response can include `nearestIgaStore` for the email prompt.
 
 **Data volume:** Reports live in `trolley_data.db`. `trolley_logs.json` is a legacy snapshot and is not the live write target.
 
@@ -53,6 +53,7 @@ map_view.html / map_brand.html
   - Leaflet.js + MarkerCluster
   - Fetches api_logs.php
   - map_mouse_pan.js for desktop drag
+  - Brand maps load iga_store_layer.js and *_wa_stores.json
 ```
 
 
@@ -67,6 +68,7 @@ map_view.html / map_brand.html
 | `view_logs.php`    | PHP  | 28 KB | Log viewer page (server-rendered HTML + client JS) |
 | `map_view.html`    | HTML |       | All-brands interactive map                      |
 | `map_brand.html`   | HTML |       | Brand-filtered map (`?brand=Coles` and others)  |
+| `iga_store_layer.js` | JS |       | Brand store overlay and nearest-store helpers   |
 | `report_location_map.js` | JS |    | Home report map, recent badges, Report again    |
 | `map_mouse_pan.js` | JS |         | Desktop mouse pan fallback for public maps      |
 | `api_logs.php`     | PHP  |       | Public report reads from SQLite                 |
@@ -83,6 +85,14 @@ map_view.html / map_brand.html
 | `suburb_lga_mapping.json`  | JSON   | Suburb name to LGA key lookup (~359 entries) | No  |
 | `lga_contact_details.json` | JSON   | LGA key to full name + email (30 LGAs)  | No      |
 | `lga_emails.json`          | JSON   | Legacy suburb/LGA/email mapping (unused) | No     |
+| `iga_wa_stores.json`       | JSON   | Listed IGA stores (202)                 | No     |
+| `coles_wa_stores.json`     | JSON   | Listed Coles stores (99)                | No     |
+| `woolworths_wa_stores.json`| JSON   | Listed Woolworths stores (117)          | No     |
+| `aldi_wa_stores.json`      | JSON   | Listed Aldi stores (54)                 | No     |
+| `spudshed_wa_stores.json`  | JSON   | Listed Spudshed stores (22)             | No     |
+| `kmart_wa_stores.json`     | JSON   | Listed Kmart stores (30)                | No     |
+| `bunnings_wa_stores.json`  | JSON   | Listed Bunnings stores (38)             | No     |
+| `bigw_wa_stores.json`      | JSON   | Listed Big W stores (17)                | No     |
 
 ### Content Pages
 
@@ -123,6 +133,7 @@ No server-side dependencies. No `composer.json`, no `package.json`, no build too
 5. **map_brand.html:** Add the brand to the allowed brand list and colours.
 6. **map_view.html:** Add a brand link button in `.brand-links` pointing at `map_brand.html?brand=...`.
 7. **Home badges:** Add the short code and colours in `report_location_map.js`.
+8. **Store overlay (optional):** Add a `*_wa_stores.json` file and register the brand in `iga_store_layer.js`. Add pin and legend colours in `map_brand.html`. The nearest-store label is location context only.
 
 ### Update a Brand Email Address
 

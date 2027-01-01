@@ -21,6 +21,8 @@ Glossary of terms, abbreviations, data values, and domain-specific vocabulary us
 | Recent trolley      | An uncollected report shown as a round brand badge on the home map while it is inside the admin age limit |
 | Report again        | A new report linked to an existing recent trolley. It reuses that trolley's location and brands and raises the report count |
 | Red dot             | A public-map marker used when a report is at least as old as the admin red-dot age |
+| Store pin           | A listed store shown on a brand map. Tapping it shows the store name and address |
+| Nearest store       | The closest listed store to a reported trolley. Location context only, not proof of ownership |
 
 
 ## Brand Identifiers

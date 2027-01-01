@@ -68,7 +68,7 @@ After a successful submission, a popup appears asking if you want to email the r
 
 ### Email Brand Owners
 
-The popup shows an **"Email [Brand]"** button for each brand you reported. Tapping this opens your phone's email app with a pre-filled email addressed to that brand's customer service.
+The popup shows an **"Email [Brand]"** button for each brand you reported. Tapping this opens your phone's email app with a pre-filled email addressed to that brand's customer service. An IGA email can also include the likely nearest listed IGA store. That store is location context only, not proof the trolley belongs to that shop.
 
 ### Email Your Local Council (LGA)
 
@@ -95,7 +95,7 @@ Tap **"No, Thanks / All Done"** to close the popup. Your report has already been
 
 Navigate to [view_logs.php](https://sandgroper.net/trolley/view_logs.php) or tap the **"List"** button on the report form.
 
-The list shows all submitted reports in a table with three columns:
+The list shows submitted reports in a table with three columns. A trolley that has been reported again is grouped into one row, with a count of how many times it has been reported.
 
 - **Brand** -- coloured buttons showing which brands were reported (abbreviated: CO = Coles, WO = Woolworths, etc.)
 - **Date** -- when the report was submitted
@@ -103,7 +103,7 @@ The list shows all submitted reports in a table with three columns:
 
 **Sorting:** Tap the "Brand" or "Date" column header to sort ascending or descending.
 
-**Details:** Tap a brand button in any row to expand the detail panel showing the trolley's condition and any comments.
+**Details:** Tap a brand button in any row to expand the detail panel. The panel shows the trolley's condition and comments. If the trolley was reported more than once, the panel lists every report.
 
 **Pagination:** Use the Previous/Next buttons at the bottom to navigate through pages (30 entries per page).
 
@@ -116,6 +116,8 @@ The map shows all reported trolleys as markers. When many trolleys are close tog
 ### Brand-Specific Maps
 
 From the map view, you can tap brand buttons (CO, WO, AL, IG, KM, BI, BU, SP, Other) to see a map filtered to only that brand's reports.
+
+Brand maps for IGA, Coles, Woolworths, Aldi, Spudshed, Kmart, Bunnings, and Big W also show listed store pins. Tap a store pin to see the store name and address. A trolley report on those maps can show the nearest listed store. Coles uses **Nearest Coles**. The other store maps use **Likely nearest** and the brand name. That line is location context only. It does not prove the trolley belongs to that shop. The Other map does not show store pins.
 
 
 ## Rate Limits

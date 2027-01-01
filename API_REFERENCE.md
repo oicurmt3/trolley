@@ -112,6 +112,7 @@ The following fields are added by the server before saving and are included in t
 | `lgaName`            | string|null | LGA full name from `lga_contact_details.json`                |
 | `lgaEmail`           | string|null | LGA email address from `lga_contact_details.json`            |
 | `serverTimestampUTC` | string      | Server-generated UTC timestamp in ISO 8601 / ATOM format     |
+| `nearestIgaStore`    | object      | Present on an IGA report when a listed store can be matched. Includes `name`, `address`, `suburb`, and distance. Location context only, not proof of ownership |
 
 #### CORS
 

@@ -27,6 +27,7 @@ After submission, users can optionally email the report to the trolley's brand o
 - **Email integration** -- generates pre-filled `mailto:` links for brand owners and LGA councils
 - **Public log viewer** -- sortable, paginated table of all reports (`view_logs.php`)
 - **Interactive maps** -- Leaflet.js maps with marker clustering for all reports and per-brand filtered views
+- **Brand store pins** -- brand maps for IGA, Coles, Woolworths, Aldi, Spudshed, Kmart, Bunnings, and Big W show listed store pins and a nearest-store label. That label is location context only, not proof of trolley ownership
 - **Recent trolleys on the home map** -- uncollected reports inside the admin age limit appear as round brand badges; tap a badge to report that trolley again and see how many times it has been reported
 - **Aged map markers** -- admin can turn reports older than a set number of days into red dots
 - **Mouse and touch map pan** -- public maps pan by drag on desktop and phone
@@ -60,6 +61,15 @@ trolley/
 |-- view_logs.php               # Public log viewer (sortable table with pagination)
 |-- map_view.html               # Interactive map -- all brands (Leaflet + MarkerCluster)
 |-- map_brand.html              # Brand-filtered map (`?brand=Coles` and the other brands)
+|-- iga_store_layer.js          # Brand store overlay and nearest-store helpers
+|-- iga_wa_stores.json          # Listed IGA stores (202)
+|-- coles_wa_stores.json        # Listed Coles stores (99)
+|-- woolworths_wa_stores.json   # Listed Woolworths stores (117)
+|-- aldi_wa_stores.json         # Listed Aldi stores (54)
+|-- spudshed_wa_stores.json     # Listed Spudshed stores (22)
+|-- kmart_wa_stores.json        # Listed Kmart stores (30)
+|-- bunnings_wa_stores.json     # Listed Bunnings stores (38)
+|-- bigw_wa_stores.json         # Listed Big W stores (17)
 |-- report_location_map.js      # Home report map, recent badges, and Report again
 |-- map_mouse_pan.js            # Desktop mouse pan fallback for public maps
 |-- trolley_data.db             # SQLite data store (not web-accessible)

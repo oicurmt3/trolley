@@ -97,7 +97,8 @@ This document provides a comprehensive technical overview of the application's a
    - Step 2: Look up `LGAKey` in `lga_contact_details.json` to get `LGAFullName` and `Email`
 7. Final log entry constructed by merging client data with server-enriched fields (`suburb`, `state`, `lgaName`, `lgaEmail`, `serverTimestampUTC`)
 8. Entry saved to SQLite. A Report again row stores `original_report_id` pointing at the first report
-9. JSON response returned with `{status, message, logData}` -- `logData` contains the full enriched entry
+9. An IGA report can include `nearestIgaStore` from `iga_wa_stores.json`. That store is location context for the email prompt
+10. JSON response returned with `{status, message, logData}` -- `logData` contains the full enriched entry
 
 ### 3.3 Email Prompt Flow
 
@@ -192,6 +193,10 @@ Legacy mapping file -- array of `{Suburb, LGA, Email}` objects. Not actively use
 - Uses brand-specific marker colours
 - Includes clickable popup with detail expansion
 - Old URLs such as `map_coles.html` redirect here
+- For IGA, Coles, Woolworths, Aldi, Spudshed, Kmart, Bunnings, and Big W, `iga_store_layer.js` loads the matching `*_wa_stores.json` file, draws store pins, and adds a nearest-store label to each report
+- Coles uses `Nearest Coles`. The other store maps use `Likely nearest` plus the brand name
+- The nearest-store label is location context only, not proof of trolley ownership
+- The Other map does not load a store overlay
 
 ### 5.3 Home report map
 

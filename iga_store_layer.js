@@ -19,7 +19,7 @@
             pinText: 'CO',
             listedLabel: 'Coles store',
             legendLabel: 'Coles store',
-            nearestLabel: 'Likely nearest Coles',
+            nearestLabel: 'Nearest Coles',
             pinClass: 'brand-store-pin store-coles'
         },
         Woolworths: {

@@ -27,6 +27,9 @@ After submission, users can optionally email the report to the trolley's brand o
 - **Email integration** -- generates pre-filled `mailto:` links for brand owners and LGA councils
 - **Public log viewer** -- sortable, paginated table of all reports (`view_logs.php`)
 - **Interactive maps** -- Leaflet.js maps with marker clustering for all reports and per-brand filtered views
+- **Recent trolleys on the home map** -- uncollected reports inside the admin age limit appear as round brand badges; tap a badge to report that trolley again and see how many times it has been reported
+- **Aged map markers** -- admin can turn reports older than a set number of days into red dots
+- **Mouse and touch map pan** -- public maps pan by drag on desktop and phone
 - **Rate limiting** -- cookie-based client cap plus server hashed-IP limit (`rate_limits.json`)
 - **SQLite storage** -- writes via `log_trolley.php`; public reads via `api_logs.php`
 - **Mobile-first design** -- dark theme, responsive layout, 44px+ touch targets
@@ -50,20 +53,16 @@ After submission, users can optionally email the report to the trolley's brand o
 
 ```
 trolley/
-|-- index.html                  # Main report form (HTML/CSS/JS single-file)
+|-- index.html                  # Main report form and recent-trolley map
 |-- log_trolley.php             # Backend API -- receives, validates, geocodes, saves reports
+|-- api_recent_reports.php      # Recent uncollected trolleys for the home map
+|-- api_logs.php                # Public report reads
 |-- view_logs.php               # Public log viewer (sortable table with pagination)
 |-- map_view.html               # Interactive map -- all brands (Leaflet + MarkerCluster)
-|-- map_coles.html              # Brand-filtered map -- Coles only
-|-- map_woolworths.html         # Brand-filtered map -- Woolworths only
-|-- map_aldi.html               # Brand-filtered map -- Aldi only
-|-- map_iga.html                # Brand-filtered map -- IGA only
-|-- map_kmart.html              # Brand-filtered map -- Kmart only
-|-- map_bigw.html               # Brand-filtered map -- Big W only
-|-- map_bunnings.html           # Brand-filtered map -- Bunnings only
-|-- map_spudshed.html           # Brand-filtered map -- Spudshed only
-|-- map_other.html              # Brand-filtered map -- Other brands
-|-- trolley_logs.json           # Data store -- array of all log entries
+|-- map_brand.html              # Brand-filtered map (`?brand=Coles` and the other brands)
+|-- report_location_map.js      # Home report map, recent badges, and Report again
+|-- map_mouse_pan.js            # Desktop mouse pan fallback for public maps
+|-- trolley_data.db             # SQLite data store (not web-accessible)
 |-- suburb_lga_mapping.json     # Lookup: suburb name -> LGA key
 |-- lga_contact_details.json    # Lookup: LGA key -> full name + email
 |-- lga_emails.json             # Legacy/alternate suburb-to-LGA-email mapping

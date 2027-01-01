@@ -55,7 +55,8 @@ This document provides a comprehensive technical overview of the application's a
 
 | Component                  | File                       | Role                                              |
 |----------------------------|----------------------------|----------------------------------------------------|
-| Report Form                | `index.html`               | Main UI -- GPS capture, brand/condition selection, submission |
+| Report Form                | `index.html`               | Main UI -- GPS or map pin, recent trolley badges, Report again, brand/condition selection, submission |
+| Recent reports API         | `api_recent_reports.php`   | Uncollected trolleys inside the admin recent-report age |
 | Backend API                | `log_trolley.php`          | Validation, geocoding, LGA lookup, data persistence |
 | Log Viewer                 | `view_logs.php`            | Sortable, paginated table of all reports            |
 | All-brands Map             | `map_view.html`            | Leaflet map with clustered markers (all brands)     |
@@ -73,7 +74,7 @@ This document provides a comprehensive technical overview of the application's a
 
 ### 3.1 Client Side (index.html)
 
-1. User taps "Get Trolley Location" -- triggers `navigator.geolocation.getCurrentPosition()` with `enableHighAccuracy: true`, `timeout: 10000ms`, `maximumAge: 0`
+1. User taps "Get Trolley Location", taps the report map, or drags the pin. Recent badges can also start a **Report again** submission for an existing trolley. GPS uses `navigator.geolocation.getCurrentPosition()` with `enableHighAccuracy: true`, `timeout: 10000ms`, `maximumAge: 0`
 2. On success, latitude and longitude are stored in hidden inputs; timestamp is formatted as ISO 8601 (`YYYY-MM-DDTHH:MM:SS`)
 3. User selects brand(s) via multi-select button grid; each selection toggles `.active` class and reveals the brand's condition section
 4. User optionally selects conditions per brand and adds comments (max 200 chars)

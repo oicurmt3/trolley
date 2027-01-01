@@ -79,6 +79,27 @@ All error responses follow the format:
 ```
 
 
+## Report a recent trolley again
+
+Send the same POST to `/log_trolley.php` with `originalReportId` set to the first report's id, plus a current `timestamp`. The server reuses that trolley's saved location and brands.
+
+```json
+{
+  "originalReportId": 296,
+  "timestamp": "2027-01-01T14:55:00"
+}
+```
+
+The trolley must still be uncollected and inside the admin recent-report age. The response `logData.originalReportId` is the first report id.
+
+## Recent trolleys for the home map
+
+```
+GET /api_recent_reports.php
+```
+
+Returns `{ "ageDays": 14, "reports": [ ... ] }`. Each report includes `id`, coordinates, `brands`, `reportCount`, and `lastReportedUTC`. `ageDays` 0 returns an empty list.
+
 ## Read All Reports
 
 ```

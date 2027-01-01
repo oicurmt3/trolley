@@ -25,8 +25,8 @@
         <h2>1. Collection of Personal Information (APP 3 & 5)</h2>
         <p>We collect information that you provide directly when you use the Service to report an abandoned trolley. The types of information collected include:</p>
         <ul>
-            <li><strong>Location Data:</strong> Latitude and longitude coordinates provided by your device's GPS when you use the "Get Trolley Location" feature.</li>
-            <li><span class="warning"><strong>IMPORTANT:</strong> The form gets your location when you click the "Get Trolley Location" button, so do not submit the form from your home or any location you aren't comfortable sharing publicly.</span></li>
+            <li><strong>Location Data:</strong> Latitude and longitude coordinates provided by your device's GPS when you use "Get Trolley Location", or set by tapping the report map or dragging the pin. A <strong>Report again</strong> submission reuses the saved location of the trolley you selected.</li>
+            <li><span class="warning"><strong>IMPORTANT:</strong> The location saved with a report is public, so do not submit a location you aren't comfortable sharing.</span></li>
             <li><strong>Timestamp Information:</strong> The date and time provided by your device when using the location feature (client-side timestamp), and the server-side timestamp (UTC) when the log is recorded.</li>
             <li><strong>Trolley Details:</strong> The trolley brand(s) and condition(s) you select for each brand.</li>
             <li><strong>User Comments:</strong> Any additional comments you voluntarily provide in the comments field. <span class="warning">We advise against including any personally identifiable information in the comments field.</span></li>
@@ -34,7 +34,7 @@
             <li><strong>Technical Information:</strong> When you submit a report, your IP address is used only on the server for abuse prevention. It is not stored in the public report list, not shown on map pages, and not included in reporter-composed emails. For rate limiting, the server stores a one-way SHA-256 hash of the IP (with a server-side salt) in <code>rate_limits.json</code>; raw IP addresses are not written there. Expired rate-limit entries are removed automatically. That file is blocked from direct web access.</li>
             <li><strong>Cookies:</strong> We use browser cookies (`trolley_submissions_v2`, `trolley_first_submission_v2`) to manage submission frequency (rate limiting) and prevent abuse of the Service. These cookies store non-personally identifiable information related to submission counts and timestamps on your device.</li>
         </ul>
-        <p>Collection of location data requires your interaction with the "Get Trolley Location" button. Other information is collected upon submission of the report form.</p>
+        <p>Location is collected when you use "Get Trolley Location", set the pin on the report map, or confirm <strong>Report again</strong>. Other information is collected upon submission of the report form.</p>
         <p><span class="warning">By using the Service and submitting a report, you consent to the collection of this information as described.</span></p>
 
         <h2>2. Use and Disclosure of Information (APP 6)</h2>

@@ -17,6 +17,8 @@ The app runs on shared hosting with no database, no frameworks, and no build ste
 
 **Status:** Live and operational.
 
+**As built (January 2027):** Reports are stored in SQLite (`trolley_data.db`). The home report map loads recent uncollected trolleys from `api_recent_reports.php` and shows them as round brand badges. **Report again** posts `originalReportId` to `log_trolley.php` and links the new row with `original_report_id`. Admin sets the recent-trolley age (default 14 days, 0 hides the badges) and the age at which public-map markers become red dots. Public maps load `map_mouse_pan.js` so a desktop mouse drag can pan the map.
+
 **Data volume:** ~100+ reports in `trolley_logs.json` (as of early 2026).
 
 **Known operational issue:** Nominatim (OpenStreetMap) intermittently blocks requests with 403/509 errors. When this happens, submissions still succeed but suburb, state, and LGA fields are `null`. The error log shows this has occurred periodically since April 2025. This does not cause data loss -- it only affects the richness of the geocoded data.

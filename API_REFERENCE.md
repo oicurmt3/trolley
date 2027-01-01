@@ -6,6 +6,12 @@
 
 ## Endpoints
 
+### GET /api_recent_reports.php
+
+Public list of uncollected trolleys for the home report map.
+
+Returns `{ "ageDays": 14, "reports": [ ... ] }`. Each report has `id`, `latitude`, `longitude`, `brands`, `suburb`, `state`, `serverTimestampUTC`, `reportCount`, and `lastReportedUTC`. A trolley stays in the list if it, or a later re-report, falls inside `ageDays`. `ageDays` 0 returns no reports.
+
 ### POST /log_trolley.php
 
 Submit a new trolley report. The server validates input, performs reverse geocoding, looks up LGA details, and appends the enriched entry to `trolley_logs.json`.
@@ -31,6 +37,7 @@ Submit a new trolley report. The server validates input, performs reverse geocod
 | `brands`     | string[] | Yes      | Array of brand names (min 1). Valid values: `"Coles"`, `"Woolworths"`, `"Aldi"`, `"IGA"`, `"Kmart"`, `"BigW"`, `"Bunnings"`, `"Spudshed"`, `"Other"` |
 | `conditions`  | object   | No       | Object keyed by brand name, each value is an array of condition strings |
 | `comments`   | string   | No       | Free-text comments (max 200 characters, enforced client-side) |
+| `originalReportId` | integer | No  | When set, this is a **Report again** submission. The server uses the original report's location and brands. The original must be uncollected and inside the recent-report age. |
 
 **Example Request Body:**
 

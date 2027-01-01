@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
+## [Unreleased] - 2027-01
+
+### Added
+- Home report map shows recent uncollected trolleys as round brand-colour badges, with a report count and **Report again**
+- Admin setting for how many days a trolley stays on the home map (default 14; 0 hides them)
+- `api_recent_reports.php` and `reports.original_report_id` so re-reports stay linked to the first report
+- Desktop mouse-drag pan fallback on the public maps
+
+### Changed
+- Public maps can pan by mouse drag as well as touch
+- Aged reports can show as red dots after the admin day count
+
 ## [Unreleased] - 2026-11 (GitHub sync / hardening)
 
 ### Security

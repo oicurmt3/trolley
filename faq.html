@@ -36,17 +36,22 @@
 
         <div class="faq-item">
             <p class="faq-question">Q: What information is collected when I make a report?</p>
-            <p class="faq-answer">A: We collect the location (latitude/longitude) and timestamp from your device when you click "Get Trolley Location". When you submit the report, we also collect the selected trolley brand(s), selected condition(s) for each brand, and any comments you add. Your IP address is logged by the server for security and diagnostic purposes. The system also attempts to determine the suburb, state, and Local Government Area (LGA) based on the GPS coordinates through reverse geocoding. This location information is then used to help identify the relevant LGA email address for the optional email prompt. Please see our <a href="privacy.html">Privacy Policy</a> for full details.</p>
+            <p class="faq-answer">A: We collect the location (latitude/longitude) and timestamp when you tap "Get Trolley Location", tap the report map, or drag the pin onto the trolley. When you submit the report, we also collect the selected trolley brand(s), selected condition(s) for each brand, and any comments you add. If you tap <strong>Report again</strong> on a recent trolley, the new report uses that trolley's saved location and brands. Your IP address is used on the server for abuse prevention. The system also attempts to determine the suburb, state, and Local Government Area (LGA) based on the GPS coordinates through reverse geocoding. This location information is then used to help identify the relevant LGA email address for the optional email prompt. Please see our <a href="privacy.html">Privacy Policy</a> for full details.</p>
         </div>
 
         <div class="faq-item">
             <p class="faq-question">Q: Is the information I submit made public?</p>
-            <p class="faq-answer">A: Yes. The location (latitude/longitude), derived suburb and state, timestamp, brand(s), condition(s), and comments you submit are displayed on the public "List" page (`view_logs.php`) and "Map" pages (`map_view.html` and brand-specific maps). Your IP address is not displayed publicly. If you choose to use the email prompt feature, the report details (excluding your IP address) will be shared with the selected brand owner(s) and/or LGA. <span class="warning"><strong>IMPORTANT:</strong> The form gets your location when you click the "Get Trolley Location" button, so do not submit the form from your home or any location you aren't comfortable sharing publicly.</span></p>
+            <p class="faq-answer">A: Yes. The location (latitude/longitude), derived suburb and state, timestamp, brand(s), condition(s), and comments you submit are displayed on the public "List" page (`view_logs.php`) and "Map" pages (`map_view.html` and brand-specific maps). Recent uncollected reports also appear as round brand badges on the home report map. Your IP address is not displayed publicly. If you choose to use the email prompt feature, the report details (excluding your IP address) will be shared with the selected brand owner(s) and/or LGA. <span class="warning"><strong>IMPORTANT:</strong> The form records the trolley location you set, so do not submit a location you aren't comfortable sharing publicly.</span></p>
         </div>
 
         <div class="faq-item">
             <p class="faq-question">Q: How does the "Email This Report" feature work?</p>
             <p class="faq-answer">A: After you successfully submit a trolley report, a modal will appear asking if you'd like to email the report. If you choose to proceed, the system will provide options to send an email to the reported trolley brand(s) and/or the relevant Local Government Area (LGA). The email will be pre-filled with the details of your report, such as location, brands, conditions, and comments. You will need to use your own email client to send the email. The accuracy of the brand or LGA email addresses is not guaranteed.</p>
+        </div>
+
+        <div class="faq-item">
+            <p class="faq-question">Q: What are the round badges on the report map?</p>
+            <p class="faq-answer">A: Round badges are uncollected trolleys reported within the recent period set by the site admin (14 days unless changed). The letters are the brand code, such as CO, WO, or SP, in that brand's colours. A number on the badge is how many times that trolley has been reported. Tap a badge to see the details, then tap <strong>Report again</strong> and confirm if the trolley is still there. Report again uses the saved location and brands, and it counts toward the same submission limit.</p>
         </div>
 
         <div class="faq-item">

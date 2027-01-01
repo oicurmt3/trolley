@@ -20,11 +20,13 @@ You must be physically at the same location as the trolley. The app uses your ph
 
 ### Step 2: Get the Location
 
-Open [https://sandgroper.net/trolley/](https://sandgroper.net/trolley/) on your phone and tap **"Get Trolley Location"**.
+Open [https://sandgroper.net/trolley/](https://sandgroper.net/trolley/) on your phone and tap **"Get Trolley Location"**. You can also tap the map or drag the pin onto the trolley.
 
 Your phone will ask for permission to share your location. You must allow this for the app to work.
 
 Once permission is granted, the app displays your coordinates (latitude and longitude) and the current date/time.
+
+The report map also shows recent uncollected trolleys as round badges in the brand colours, labelled with the brand code such as **CO**, **WO**, or **SP**. A number on the badge is how many times that trolley has been reported. Tap a badge, then tap **Report again** and confirm if the trolley is still there. That saves another report for the same trolley and updates the count. The admin sets how many days a trolley stays on this map. The default is 14 days.
 
 **Important:** Do not use this from your home or any location you do not want to share publicly. The GPS coordinates you submit are visible to everyone on the public map and list.
 
@@ -109,7 +111,7 @@ The list shows all submitted reports in a table with three columns:
 
 Navigate to [map_view.html](https://sandgroper.net/trolley/map_view.html) or tap the **"Map"** button on the report form.
 
-The map shows all reported trolleys as markers. When many trolleys are close together, they are grouped into numbered clusters. Tap a cluster to zoom in. Tap an individual marker to see the report details.
+The map shows all reported trolleys as markers. When many trolleys are close together, they are grouped into numbered clusters. Tap a cluster to zoom in. Tap an individual marker to see the report details. Drag the map to pan it. Older reports can appear as red dots when the admin has set an age for that.
 
 ### Brand-Specific Maps
 
